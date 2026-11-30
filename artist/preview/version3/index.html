@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<!--
+Template Name: Artist - Digital Artist & Illustrator Portfolio Template
+Version: 3.0.0
+Author: Kamleshyadav
+Website:
+Purchase:
+Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
+-->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artist - Digital Artist &amp; Illustrator Portfolio Template</title>
+    <meta name="description" content="Artist V3 - animated portfolio template for digital artists, illustrators and creative studios.">
+    <link rel="shortcut icon" type="image/ico" href="assets/images/favicon.ico">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/vendor/lenis.css">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="is-loading">
+
+    <!-- Preloader Start -->
+    <div class="hs3_preloader" aria-hidden="true">
+        <div class="hs3_pre_panel hs3_pre_top"></div>
+        <div class="hs3_pre_panel hs3_pre_bottom"></div>
+        <div class="hs3_pre_inner">
+            <div class="hs3_pre_logo"><span>Artist</span><i>.</i></div>
+            <div class="hs3_pre_count"><span class="js-count">0</span><small>%</small></div>
+            <div class="hs3_pre_line"><span class="js-pre-line"></span></div>
+        </div>
+    </div>
+    <!-- Preloader End -->
+
+    <!-- Custom Cursor -->
+    <div class="hs3_cursor hs3_cursor_dot"></div>
+    <div class="hs3_cursor hs3_cursor_ring"><span class="hs3_cursor_label"></span></div>
+
+    <!-- Header Start -->
+    <header class="hs3_header">
+        <div class="hs3_header_inner">
+            <a href="index.html" class="hs3_logo" data-cursor>Artist<i>.</i></a>
+
+            <nav class="hs3_nav d-none d-lg-block">
+                <ul>
+                    <li class="active"><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li class="has_sub">
+                        <a href="portfolio.html">Portfolio <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                        <ul class="hs3_sub">
+                            <li><a href="portfolio.html">Portfolio</a></li>
+                            <li><a href="works.html">Selected Works</a></li>
+                            <li><a href="single-portfolio.html">Single Portfolio</a></li>
+                        </ul>
+                    </li>
+                    <li class="has_sub">
+                        <a href="blog.html">Blog <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                        <ul class="hs3_sub">
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="single-blog.html">Single Blog</a></li>
+                        </ul>
+                    </li>
+                    <li class="has_sub">
+                        <a href="testimonials.html">Pages <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                        <ul class="hs3_sub">
+                            <li><a href="testimonials.html">Testimonials</a></li>
+                            <li><a href="search.html">Search</a></li>
+                            <li><a href="error.html">404 Error</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="hs3_header_right">
+                <a href="contact.html" class="hs3_btn hs3_btn_sm d-none d-md-inline-flex" data-magnetic data-cursor>
+                    <span>Let's Collaborate</span>
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+                <button class="hs3_menu_btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#hs3Menu" aria-label="Open menu" data-magnetic data-cursor>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-end hs3_offcanvas" tabindex="-1" id="hs3Menu">
+        <div class="offcanvas-header">
+            <span class="hs3_logo">Artist<i>.</i></span>
+            <button type="button" class="hs3_close" data-bs-dismiss="offcanvas" aria-label="Close" data-cursor>&times;</button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="hs3_big_menu">
+                <li><a href="index.html" data-bs-dismiss="offcanvas"><small>01</small>Home</a></li>
+                <li><a href="about.html" data-bs-dismiss="offcanvas"><small>02</small>About</a></li>
+                <li><a href="services.html" data-bs-dismiss="offcanvas"><small>03</small>Services</a></li>
+                <li><a href="portfolio.html" data-bs-dismiss="offcanvas"><small>04</small>Portfolio</a></li>
+                <li><a href="blog.html" data-bs-dismiss="offcanvas"><small>05</small>Blog</a></li>
+                <li><a href="testimonials.html" data-bs-dismiss="offcanvas"><small>06</small>Testimonials</a></li>
+                <li><a href="contact.html" data-bs-dismiss="offcanvas"><small>07</small>Contact</a></li>
+            </ul>
+            <p class="hs3_off_mail">hello@artist.com</p>
+        </div>
+    </div>
+
+    <main class="hs3_main">
+
+        <!-- Banner Start -->
+        <section class="hs3_banner" id="home">
+            <!-- Smoky cloud backdrop (pre-rendered textures, GPU friendly) -->
+            <div class="hs3_clouds" aria-hidden="true">
+                <div class="hs3_cloud hs3_cloud_a"></div>
+            </div>
+                        <div class="hs3_banner_glow"></div>
+
+            
+            <!-- Side social (stays inside the banner, not fixed) -->
+            <aside class="hs3_social d-none d-xl-flex">
+        <span class="hs3_social_line"></span>
+        <a href="#" aria-label="Behance" data-cursor>B&euml;</a>
+        <a href="#" aria-label="Dribbble" data-cursor>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10" /><path d="M8.5 3.5c3 3.5 5.5 8 6.5 16.5M2.5 11c5 .3 10-.7 14.5-4.5M5 18.5c3-4 8-5.5 15-4" /></svg>
+        </a>
+        <a href="#" aria-label="Instagram" data-cursor>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
+        </a>
+        <a href="#" aria-label="YouTube" data-cursor>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z" /></svg>
+        </a>
+        <span class="hs3_social_line"></span>
+    </aside>
+
+            <div class="hs3_art_wrap" aria-hidden="true">
+                <div class="hs3_art_stack js-art">
+                    <!-- Scene 1 -->
+                    <div class="hs3_art hs3_scene_1 is-active">
+                        <img class="l-moon" data-depth="-26" src="assets/images/banner/moon.webp" alt="">
+                        <img class="l-woman" data-depth="12" src="assets/images/banner/woman.webp" alt="Digital art portrait">
+                        <img class="l-ribbon" data-depth="34" src="assets/images/banner/ribbon.webp" alt="">
+                        <img class="l-castle" data-depth="22" src="assets/images/banner/castle-1.webp" alt="">
+                    </div>
+                    <!-- Scene 2 -->
+                    <div class="hs3_art hs3_scene_2 hs3_art_static">
+                        <img class="l-static" data-src="assets/images/banner/slide-2.webp" alt="Artist painting a sunset landscape at her easel">
+                    </div>
+                    <!-- Scene 3 (new castle test) -->
+                    <div class="hs3_art hs3_scene_3 hs3_art_static">
+                        <img class="l-static" data-src="assets/images/banner/slide-3.webp" alt="Artist painting a lakeside sunset at her easel">
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-fluid hs3_container">
+                <div class="hs3_slides">
+
+                    <article class="hs3_slide is-active">
+                        <p class="hs3_eyebrow js-in"><span>Digital Artist / Illustrator</span><i></i></p>
+                        <h1 class="hs3_title">
+                            <span class="line"><span class="inner">A World</span></span>
+                            <span class="line"><span class="inner">Beyond</span></span>
+                            <span class="line"><span class="inner"><em>Imagination</em><b>.</b></span></span>
+                        </h1>
+                        <p class="hs3_lead js-in">Exploring fantasy, characters and visual worlds through digital art and illustration.</p>
+                        <div class="hs3_actions js-in">
+                            <a href="#works" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>Explore Artwork</span>
+                                <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                            <a href="#showreel" class="hs3_play" data-bs-toggle="modal" data-bs-target="#hs3Reel" data-cursor data-cursor-label="Play">
+                                <span class="hs3_play_icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.2v11.6a.5.5 0 00.77.42l9-5.8a.5.5 0 000-.84l-9-5.8A.5.5 0 004 2.2z" /></svg></span>
+                                <span class="hs3_play_text">Watch Showreel</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="hs3_slide">
+                        <p class="hs3_eyebrow js-in"><span>Character Design</span><i></i></p>
+                        <h1 class="hs3_title">
+                            <span class="line"><span class="inner">Faces of</span></span>
+                            <span class="line"><span class="inner">Forgotten</span></span>
+                            <span class="line"><span class="inner"><em>Mythologies</em><b>.</b></span></span>
+                        </h1>
+                        <p class="hs3_lead js-in">Portraits shaped by folklore, light and a little bit of impossible colour.</p>
+                        <div class="hs3_actions js-in">
+                            <a href="#works" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>Explore Artwork</span>
+                                <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                            <a href="#showreel" class="hs3_play" data-bs-toggle="modal" data-bs-target="#hs3Reel" data-cursor data-cursor-label="Play">
+                                <span class="hs3_play_icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.2v11.6a.5.5 0 00.77.42l9-5.8a.5.5 0 000-.84l-9-5.8A.5.5 0 004 2.2z" /></svg></span>
+                                <span class="hs3_play_text">Watch Showreel</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="hs3_slide">
+                        <p class="hs3_eyebrow js-in"><span>Digital Artist / Illustrator</span><i></i></p>
+                        <h1 class="hs3_title">
+                            <span class="line"><span class="inner">A World</span></span>
+                            <span class="line"><span class="inner">Beyond</span></span>
+                            <span class="line"><span class="inner"><em>Imagination</em><b>.</b></span></span>
+                        </h1>
+                        <p class="hs3_lead js-in">Exploring fantasy, characters and visual worlds through digital art and illustration.</p>
+                        <div class="hs3_actions js-in">
+                            <a href="#works" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>Explore Artwork</span>
+                                <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                            <a href="#showreel" class="hs3_play" data-bs-toggle="modal" data-bs-target="#hs3Reel" data-cursor data-cursor-label="Play">
+                                <span class="hs3_play_icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.2v11.6a.5.5 0 00.77.42l9-5.8a.5.5 0 000-.84l-9-5.8A.5.5 0 004 2.2z" /></svg></span>
+                                <span class="hs3_play_text">Watch Showreel</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- Slide counter + progress -->
+            <div class="hs3_pager">
+                <span class="hs3_pager_num"><b class="js-cur">01</b> / <span>03</span></span>
+                <div class="hs3_pager_bars">
+                    <button type="button" aria-label="Slide 1" data-cursor><i></i></button>
+                    <button type="button" aria-label="Slide 2" data-cursor><i></i></button>
+                    <button type="button" aria-label="Slide 3" data-cursor><i></i></button>
+                </div>
+            </div>
+
+            <a href="#marquee" class="hs3_scroll d-none d-md-flex" data-cursor>
+                <span>Scroll</span><i></i>
+                <svg width="22" height="30" viewBox="0 0 22 30" fill="none"><rect x="1" y="1" width="20" height="28" rx="10" stroke="currentColor" stroke-width="1.5" /><circle class="dot" cx="11" cy="9" r="2" fill="currentColor" /></svg>
+            </a>
+        </section>
+        <!-- Banner End -->
+
+        <!-- Marquee Start -->
+        <section class="hs3_marquee" id="marquee">
+            <div class="hs3_marquee_track">
+                <div class="hs3_marquee_row">
+                    <span>Illustration</span><b>&#10022;</b><span>Concept Art</span><b>&#10022;</b><span>Character Design</span><b>&#10022;</b><span>Book Covers</span><b>&#10022;</b><span>Digital Painting</span><b>&#10022;</b>
+                </div>
+                <div class="hs3_marquee_row" aria-hidden="true">
+                    <span>Illustration</span><b>&#10022;</b><span>Concept Art</span><b>&#10022;</b><span>Character Design</span><b>&#10022;</b><span>Book Covers</span><b>&#10022;</b><span>Digital Painting</span><b>&#10022;</b>
+                </div>
+            </div>
+        </section>
+        <!-- Marquee End -->
+
+        <!-- About Start -->
+        <section class="hs3_about" id="about">
+            <div class="hs3_about_wrap">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5">
+                        <div class="hs3_arch js-arch">
+                            <div class="hs3_arch_frame">
+                                <div class="hs3_arch_in">
+                                    <img class="hs3_arch_img" src="assets/images/about/about-main.webp" alt="Fantasy castle painting" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="hs3_flower_w js-flower">
+                                <img class="hs3_flower" src="assets/images/about/about-flower.webp" alt="" aria-hidden="true" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <p class="hs3_label js-split-fade">About the artist</p>
+                        <h2 class="hs3_h2 js-split">Painting worlds<br>that <em>feel</em> alive.</h2>
+                        <p class="hs3_p js-fade">With over a decade of experience, I craft characters, creatures<br class="d-none d-lg-block"> and cinematic landscapes for games, publishers and brands.<br class="d-none d-lg-block"> Every piece starts as a feeling &mdash; and ends as a place you want to step into.</p>
+                        <div class="hs3_divider js-fade"><i></i><svg width="38" height="30" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3c4 4 5.5 9 0 17-5.5-8-4-13 0-17z"/><path d="M19 20C14 20 8 17 6 9c5 0 9 3 13 11zM19 20c5 0 11-3 13-11-5 0-9 3-13 11z"/><path d="M19 22c-6 1-12-1-17-6 2 7 8 11 17 11s15-4 17-11c-5 5-11 7-17 6z"/></svg><i></i></div>
+                        <div class="row g-0 hs3_stats">
+                            <div class="col-4 hs3_stat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><h3><span class="js-num" data-to="12">0</span>+</h3><p>Years of Craft</p></div>
+                            <div class="col-4 hs3_stat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg><h3><span class="js-num" data-to="340">0</span>+</h3><p>Artworks</p></div>
+                            <div class="col-4 hs3_stat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5c0 6.1-8 11-8 11z"/></svg><h3><span class="js-num" data-to="85">0</span>+</h3><p>Happy Clients</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About End -->
+
+        <!-- Works Start -->
+        <section class="hs3_works" id="works">
+            <div class="hs3_wk_top hs3_container_in">
+                <div class="hs3_head">
+                    <div>
+                        <p class="hs3_label">Selected works</p>
+                        <h2 class="hs3_h2 js-split">Fresh from the <em>studio</em></h2>
+                    </div>
+                    <div class="hs3_wk_counter" aria-live="polite">
+                        <span class="cur"><b class="js-wk-cur">01</b></span>
+                        <span class="sep">/</span>
+                        <span class="tot">06</span>
+                        <small>Slide</small>
+                    </div>
+                </div>
+            </div>
+            <!-- pinned stage: scroll moves the track one card at a time -->
+            <div class="hs3_wk_stage">
+                <div class="hs3_wk_track">
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-1.webp" alt="Sunset valley oil painting" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">01</span><h4>Golden Valley</h4><span class="c">Landscape</span></div>
+                    </a>
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-2.webp" alt="Portrait with white and pink flowers" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">02</span><h4>Monsoon Muse</h4><span class="c">Portrait</span></div>
+                    </a>
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-3.webp" alt="Still life with blue vase and peonies" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">03</span><h4>Blue Vase Bloom</h4><span class="c">Still Life</span></div>
+                    </a>
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-4.webp" alt="Lantern, books and coffee still life" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">04</span><h4>Lantern &amp; Books</h4><span class="c">Still Life</span></div>
+                    </a>
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-5.webp" alt="Portrait with a saffron shawl" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">05</span><h4>Saffron Smile</h4><span class="c">Portrait</span></div>
+                    </a>
+                    <a href="#" class="hs3_wk_card" data-cursor data-cursor-label="View">
+                        <div class="hs3_wk_img"><img src="assets/images/works/work-6.webp" alt="Painter studio window with easel" loading="lazy"></div>
+                        <div class="hs3_wk_meta"><span class="n">06</span><h4>Studio Window</h4><span class="c">Interior</span></div>
+                    </a>
+                </div>
+            </div>
+            <div class="hs3_wk_foot hs3_container_in">
+                <span class="hs3_wk_bar"><i class="js-wk-bar"></i></span>
+                <span class="hs3_wk_hint">Scroll</span>
+            </div>
+        </section>
+        <!-- Works End -->
+        
+
+        <!-- Services Start -->
+        <section class="hs3_services" id="services">
+            <div class="hs3_sv_wrap">
+                <div class="row g-5">
+                    <div class="col-xl-4">
+                        <div class="hs3_sv_side">
+                            <p class="hs3_label">What I do</p>
+                            <h2 class="hs3_h2 js-split">Art made for <em>every</em> story.</h2>
+                            <p class="hs3_p js-fade">From a single portrait to a full visual world, I take on projects of every size and shape. Tell me what you imagine and I will paint it.</p>
+                            <a href="contact.html" class="hs3_btn hs3_btn_lg js-fade" data-magnetic data-cursor><span>Start a project</span><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        </div>
+                    </div>
+                    <div class="col-xl-8">
+                        <ul class="hs3_sv_list">
+                    <li class="js-sv">
+                        <a href="contact.html" class="hs3_sv_row" data-cursor data-cursor-label="Enquire">
+                            <span class="n">01</span>
+                            <span class="thumb"><img src="assets/images/works/work-1.webp" alt="" loading="lazy"></span>
+                            <span class="body"><h4>Concept Art</h4><p>Worlds, environments and key scenes that give games, films and books a look to build on.</p></span>
+                            <span class="tags">Environments · Key art · Mood boards</span>
+                            <span class="go"><svg width="26" height="26" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="js-sv">
+                        <a href="contact.html" class="hs3_sv_row" data-cursor data-cursor-label="Enquire">
+                            <span class="n">02</span>
+                            <span class="thumb"><img src="assets/images/works/work-2.webp" alt="" loading="lazy"></span>
+                            <span class="body"><h4>Portrait &amp; Character Design</h4><p>Expressive characters and portraits with a hand-painted feel and a story in every face.</p></span>
+                            <span class="tags">Characters · Portraits · Turnarounds</span>
+                            <span class="go"><svg width="26" height="26" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="js-sv">
+                        <a href="contact.html" class="hs3_sv_row" data-cursor data-cursor-label="Enquire">
+                            <span class="n">03</span>
+                            <span class="thumb"><img src="assets/images/works/work-3.webp" alt="" loading="lazy"></span>
+                            <span class="body"><h4>Digital Illustration</h4><p>Rich, colourful illustrations for brands, campaigns, packaging and editorial use.</p></span>
+                            <span class="tags">Brand art · Packaging · Posters</span>
+                            <span class="go"><svg width="26" height="26" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="js-sv">
+                        <a href="contact.html" class="hs3_sv_row" data-cursor data-cursor-label="Enquire">
+                            <span class="n">04</span>
+                            <span class="thumb"><img src="assets/images/works/work-4.webp" alt="" loading="lazy"></span>
+                            <span class="body"><h4>Book &amp; Editorial Covers</h4><p>Cover art and spreads that capture the mood of a manuscript before the first page.</p></span>
+                            <span class="tags">Covers · Spreads · Magazines</span>
+                            <span class="go"><svg width="26" height="26" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="js-sv">
+                        <a href="contact.html" class="hs3_sv_row" data-cursor data-cursor-label="Enquire">
+                            <span class="n">05</span>
+                            <span class="thumb"><img src="assets/images/works/work-6.webp" alt="" loading="lazy"></span>
+                            <span class="body"><h4>Custom Commissions</h4><p>One-of-a-kind paintings made just for you, from first sketch to print-ready file.</p></span>
+                            <span class="tags">Gifts · Prints · Collectors</span>
+                            <span class="go"><svg width="26" height="26" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </a>
+                    </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services End -->
+
+        <!-- Process Start -->
+        <section class="hs3_process" id="process">
+            <div class="hs3_pc_amb" aria-hidden="true">
+                <img class="hs3_pc_smoke" src="assets/images/banner/smoke-2.webp" alt="">
+                <img class="hs3_pc_flower js-pc-flower" src="assets/images/about/about-flower.webp" alt="">
+            </div>
+            <div class="hs3_pc_wrap">
+                <p class="hs3_label">My process</p>
+                <h2 class="hs3_h2 js-split">From Spark to <em>Masterpiece</em></h2>
+                <p class="hs3_pc_sub js-fade">A simple and creative process that turns ideas into stunning visual stories.</p>
+                <div class="hs3_pc_row">
+                    <article class="hs3_pc js-pc" data-cursor>
+                        <span class="hs3_pc_badge">01</span>
+                        <div class="hs3_pc_icon">
+                            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8a16 16 0 00-9 29.2c1.6 1.2 2.5 2.7 2.5 4.6V44h13v-2.2c0-1.9.9-3.4 2.5-4.6A16 16 0 0032 8z"/><path d="M26 50h12M28 56h8M32 2v2M10 14l1.5 1.5M54 14l-1.5 1.5M4 32h2M58 32h2"/><path d="M28 30l4 5 4-5" opacity=".7"/></svg>
+                            <img src="assets/images/process/icon-1.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+                        </div>
+                        <h4>Discover</h4>
+                        <i class="hs3_pc_rule"></i>
+                        <p>We discuss your idea, story and visual mood to set a clear direction.</p>
+                        <i class="hs3_pc_link"><b></b></i>
+                    </article>
+                    <article class="hs3_pc js-pc" data-cursor>
+                        <span class="hs3_pc_badge">02</span>
+                        <div class="hs3_pc_icon">
+                            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="36" height="44" rx="3"/><path d="M15 12v44M20 22l5-6 5 6v10H20zM30 22l4-4v14M24 32v-5h2v5"/><path d="M52 10l5 5-22 22-7 2 2-7z"/><path d="M48 14l5 5"/></svg>
+                            <img src="assets/images/process/icon-2.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+                        </div>
+                        <h4>Sketch</h4>
+                        <i class="hs3_pc_rule"></i>
+                        <p>We create quick sketches and compositions to find the best visual approach.</p>
+                        <i class="hs3_pc_link"><b></b></i>
+                    </article>
+                    <article class="hs3_pc js-pc" data-cursor>
+                        <span class="hs3_pc_badge">03</span>
+                        <div class="hs3_pc_icon">
+                            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8C17 8 7 18 7 31c0 12 9 21 20 21 4 0 5-3 3-6-2-3-1-6 3-6h8c8 0 14-3 14-10C55 16 45 8 32 8z"/><circle cx="20" cy="28" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="41" cy="20" r="3"/><circle cx="47" cy="30" r="3"/></svg>
+                            <img src="assets/images/process/icon-3.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+                        </div>
+                        <h4>Paint</h4>
+                        <i class="hs3_pc_rule"></i>
+                        <p>We add colour, light and detail to bring the world and characters to life.</p>
+                        <i class="hs3_pc_link"><b></b></i>
+                    </article>
+                    <article class="hs3_pc js-pc" data-cursor>
+                        <span class="hs3_pc_badge">04</span>
+                        <div class="hs3_pc_icon">
+                            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="32" rx="3"/><path d="M8 38l12-11 9 8 7-6 12 11"/><circle cx="36" cy="22" r="3.5"/><path d="M16 50h32a4 4 0 004-4V22"/><circle cx="50" cy="46" r="9" fill="rgba(255,123,97,.15)"/><path d="M45.5 46l3.5 3.5 6-7"/></svg>
+                            <img src="assets/images/process/icon-4.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+                        </div>
+                        <h4>Deliver</h4>
+                        <i class="hs3_pc_rule"></i>
+                        <p>You receive high-quality, print-ready files with full usage rights.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- Process End -->
+
+        <!-- Case Studies Start -->
+        <section class="hs3_wv hs3_wv1" id="case-studies">
+            <div class="hs3_wv_wrap">
+                <div class="hs3_head">
+                    <div><p class="hs3_label">Case studies</p><h2 class="hs3_h2 js-split">Stories behind the <em>work</em></h2></div>
+                    <div class="hs3_wv_ctr"><b class="js-ctr">01</b><span>/ 06</span></div>
+                </div>
+                <div class="hs3_dk">
+                    <div class="hs3_dk_left">
+                        <div class="hs3_dk_info is-on"><span class="n">01</span><h3>Golden Valley: a concept world</h3><span class="hs3_chip">Concept Art</span><p class="meta"><b>Nova Games</b> &middot; 2026</p><p>A full visual language for an indie game: colour scripts, environments and key scenes, delivered two weeks early.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">02</span><h3>The Monsoon Muse cover</h3><span class="hs3_chip">Book Cover</span><p class="meta"><b>Moonlit Press</b> &middot; 2026</p><p>Cover art for a romance novel that captured the mood of the manuscript. The book hit the bestseller list in its first month.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">03</span><h3>Bloom campaign</h3><span class="hs3_chip">Brand Illustration</span><p class="meta"><b>Studio Saffron</b> &middot; 2025</p><p>A set of floral paintings for a spring campaign. The limited prints sold out in under a week.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">04</span><h3>Lantern Tales</h3><span class="hs3_chip">Editorial Series</span><p class="meta"><b>Lumen Studio</b> &middot; 2025</p><p>Six warm still-life illustrations for a lifestyle brand, used across packaging, web and print.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">05</span><h3>Saffron cover story</h3><span class="hs3_chip">Magazine Cover</span><p class="meta"><b>Palette Magazine</b> &middot; 2025</p><p>A portrait commissioned for the cover and inner spread, the best-received issue of the year.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">06</span><h3>The Studio commission</h3><span class="hs3_chip">Private Commission</span><p class="meta"><b>Private collector</b> &middot; 2024</p><p>A large painting of the artist's own studio corner, made for a collector's hallway and framed by hand.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                    </div>
+                    <div class="hs3_dk_stage">
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-1.webp" alt="Sunset valley oil painting" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-2.webp" alt="Portrait with white and pink flowers" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-3.webp" alt="Still life with blue vase and peonies" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-4.webp" alt="Lantern, books and coffee still life" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-5.webp" alt="Portrait with a saffron shawl" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-6.webp" alt="Painter studio window with easel" loading="lazy"></a>
+                    </div>
+                </div>
+                <div class="hs3_dk_foot"><span class="hs3_wk_bar"><i class="js-bar"></i></span><span class="hs3_wk_hint">Scroll</span></div>
+            </div>
+        </section>
+        <!-- Case Studies End -->
+
+        <!-- Testimonials Start -->
+        <section class="hs3_testi" id="testimonials">
+            <div class="hs3_tm_wrap">
+                <div class="hs3_head">
+                    <div>
+                        <p class="hs3_label">Testimonials</p>
+                        <h2 class="hs3_h2 js-split">Kind words from <em>clients</em></h2>
+                    </div>
+                    <div class="hs3_tm_score js-fade">
+                        <b><span class="js-tm-num" data-to="4.9" data-dec="1">0</span><i>/5</i></b>
+                        <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <small>from 85+ happy clients</small>
+                    </div>
+                </div>
+                <div class="row g-4 hs3_tm_row">
+                    <div class="col-md-6 col-xl-4">
+                        <figure class="hs3_tm js-tm">
+                            <span class="q" aria-hidden="true">&ldquo;</span>
+                            <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <blockquote>Working with her felt effortless. The cover art captured the mood of my novel better than I could ever describe it.</blockquote>
+                            <figcaption><span class="av">EM</span><span><b>Elena Marsh</b><small>Author, Moonlit Press</small></span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <figure class="hs3_tm js-tm">
+                            <span class="q" aria-hidden="true">&ldquo;</span>
+                            <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <blockquote>Concept pieces that gave our whole team a shared world to build on. Delivered early, and absolutely stunning.</blockquote>
+                            <figcaption><span class="av">DR</span><span><b>Daniel Reyes</b><small>Art Director, Nova Games</small></span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <figure class="hs3_tm js-tm">
+                            <span class="q" aria-hidden="true">&ldquo;</span>
+                            <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <blockquote>Our campaign needed a painter's touch and that is exactly what we got. The prints sold out within a week.</blockquote>
+                            <figcaption><span class="av">PN</span><span><b>Priya Nair</b><small>Founder, Studio Saffron</small></span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials End -->
+
+        <!-- Prints Start -->
+        <section class="hs3_wv hs3_prints" id="prints">
+            <div class="hs3_wv_wrap">
+                <div class="hs3_head">
+                    <div><p class="hs3_label">Prints &amp; Collections</p><h2 class="hs3_h2 js-split">Take a piece <em>home</em></h2></div>
+                    <p class="hs3_p hs3_prints_note js-fade">Limited-edition prints of the paintings you have just seen. Click a frame to see sizes and prices.</p>
+                </div>
+                <div class="hs3_wl">
+                    <a href="#" class="hs3_wl_item hs3_wl_1" data-i="0" data-speed="-3" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-1.webp" alt="Golden Valley print" loading="lazy"></span>
+                        <span class="lb"><b>01</b>Golden Valley<small>Landscape &middot; from $60</small></span>
+                    </a>
+                    <a href="#" class="hs3_wl_item hs3_wl_2" data-i="1" data-speed="4" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-2.webp" alt="Monsoon Muse print" loading="lazy"></span>
+                        <span class="lb"><b>02</b>Monsoon Muse<small>Portrait &middot; from $70</small></span>
+                    </a>
+                    <a href="#" class="hs3_wl_item hs3_wl_3" data-i="2" data-speed="-5" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-3.webp" alt="Blue Vase Bloom print" loading="lazy"></span>
+                        <span class="lb"><b>03</b>Blue Vase Bloom<small>Still Life &middot; from $60</small></span>
+                    </a>
+                    <a href="#" class="hs3_wl_item hs3_wl_4" data-i="3" data-speed="3" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-4.webp" alt="Lantern & Books print" loading="lazy"></span>
+                        <span class="lb"><b>04</b>Lantern &amp; Books<small>Still Life &middot; from $55</small></span>
+                    </a>
+                    <a href="#" class="hs3_wl_item hs3_wl_5" data-i="4" data-speed="-4" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-5.webp" alt="Saffron Smile print" loading="lazy"></span>
+                        <span class="lb"><b>05</b>Saffron Smile<small>Portrait &middot; from $70</small></span>
+                    </a>
+                    <a href="#" class="hs3_wl_item hs3_wl_6" data-i="5" data-speed="5" data-cursor data-cursor-label="View">
+                        <span class="fr"><img src="assets/images/works/work-6.webp" alt="Studio Window print" loading="lazy"></span>
+                        <span class="lb"><b>06</b>Studio Window<small>Interior &middot; from $65</small></span>
+                    </a>
+                </div>
+                <div class="row g-4 hs3_perks"><div class="col-md-4"><div class="hs3_perk js-rv"><b>Museum-grade paper</b><p>Giclee prints on 300gsm archival cotton paper.</p></div></div><div class="col-md-4"><div class="hs3_perk js-rv"><b>Signed &amp; numbered</b><p>Every print is hand-signed with an edition number.</p></div></div><div class="col-md-4"><div class="hs3_perk js-rv"><b>Ships worldwide</b><p>Rolled in a tube or flat-packed, tracked to your door.</p></div></div></div>
+            </div>
+            <div class="hs3_lb" aria-hidden="true">
+                <button type="button" class="hs3_close js-lb-x" aria-label="Close" data-cursor>&times;</button>
+                <button type="button" class="hs3_lb_nav prev js-lb-p" aria-label="Previous" data-cursor>&#8592;</button>
+                <button type="button" class="hs3_lb_nav next js-lb-n" aria-label="Next" data-cursor>&#8594;</button>
+                <figure class="hs3_lb_fig">
+                    <img src="" alt="">
+                    <figcaption>
+                        <span class="hs3_chip js-lb-c"></span>
+                        <h3 class="js-lb-t"></h3>
+                        <p class="js-lb-x2"></p>
+                        <div class="hs3_lb_buy"><span><small>Sizes</small><b class="js-lb-sizes"></b></span><span><small>From</small><b class="js-lb-price"></b></span></div>
+                        <a href="contact.html" class="hs3_btn" data-cursor><span>Enquire to buy</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <small class="js-lb-i hs3_lb_idx"></small>
+                    </figcaption>
+                </figure>
+                <script type="application/json" class="js-lb-data">[{"t": "Golden Valley", "c": "Landscape", "x": "Sunset over a misty valley, built from thick textured oil strokes.", "s": "assets/images/works/work-1.webp", "p": "$60", "z": "A4 · A3 · A2"}, {"t": "Monsoon Muse", "c": "Portrait", "x": "A quiet portrait with white and pink blossoms caught in wet, dark hair.", "s": "assets/images/works/work-2.webp", "p": "$70", "z": "A4 · A3 · A2"}, {"t": "Blue Vase Bloom", "c": "Still Life", "x": "Peonies, oranges and a blue-and-white vase in warm afternoon light.", "s": "assets/images/works/work-3.webp", "p": "$60", "z": "A4 · A3 · A2"}, {"t": "Lantern & Books", "c": "Still Life", "x": "An old lantern, stacked books and morning coffee on a worn table.", "s": "assets/images/works/work-4.webp", "p": "$55", "z": "A4 · A3"}, {"t": "Saffron Smile", "c": "Portrait", "x": "A glance over the shoulder, wrapped in saffron and soft blue light.", "s": "assets/images/works/work-5.webp", "p": "$70", "z": "A4 · A3 · A2"}, {"t": "Studio Window", "c": "Interior", "x": "The painter's corner: window light, brushes and an unfinished landscape.", "s": "assets/images/works/work-6.webp", "p": "$65", "z": "A4 · A3 · A2"}]</script>
+            </div>
+        </section>
+        <!-- Prints End -->
+
+        <!-- Journal Start -->
+        <section class="hs3_jv hs3_jv4" id="journal">
+            <div class="hs3_jv_wrap">
+                <div class="hs3_head">
+                    <div><p class="hs3_label">Journal</p><h2 class="hs3_h2 js-split">Notes from the <em>desk</em></h2></div>
+                    <a href="blog.html" class="hs3_btn hs3_btn_ghost" data-magnetic data-cursor><span>All articles</span></a>
+                </div>
+                <div class="hs3_jr_list">
+                    <a href="#" class="hs3_jr js-jc" data-img="assets/images/works/work-2.webp" data-cursor data-cursor-label="Read">
+                        <span class="n">01</span>
+                        <h4>How I paint light on skin</h4>
+                        <span class="c">Tutorial</span>
+                        <span class="d">Nov 2026</span>
+                        <span class="go"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a href="#" class="hs3_jr js-jc" data-img="assets/images/works/work-1.webp" data-cursor data-cursor-label="Read">
+                        <span class="n">02</span>
+                        <h4>Colour scripts for fantasy worlds</h4>
+                        <span class="c">Inspiration</span>
+                        <span class="d">Oct 2026</span>
+                        <span class="go"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a href="#" class="hs3_jr js-jc" data-img="assets/images/works/work-4.webp" data-cursor data-cursor-label="Read">
+                        <span class="n">03</span>
+                        <h4>Brushes, textures and happy accidents</h4>
+                        <span class="c">Behind the Scenes</span>
+                        <span class="d">Sep 2026</span>
+                        <span class="go"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a href="#" class="hs3_jr js-jc" data-img="assets/images/works/work-6.webp" data-cursor data-cursor-label="Read">
+                        <span class="n">04</span>
+                        <h4>Inside the studio: a quiet morning</h4>
+                        <span class="c">Behind the Scenes</span>
+                        <span class="d">Aug 2026</span>
+                        <span class="go"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a href="#" class="hs3_jr js-jc" data-img="assets/images/works/work-3.webp" data-cursor data-cursor-label="Read">
+                        <span class="n">05</span>
+                        <h4>Why still life still matters</h4>
+                        <span class="c">Inspiration</span>
+                        <span class="d">Jul 2026</span>
+                        <span class="go"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                </div>
+            </div>
+            <div class="hs3_jfloat" aria-hidden="true"><img src="" alt=""></div>
+        </section>
+        <!-- Journal End -->
+
+    </main>
+
+    <!-- Footer / Contact Start -->
+    <footer class="hs3_footer" id="contact">
+        <div class="container hs3_container_in text-center">
+            <p class="hs3_label">Have a project in mind?</p>
+            <h2 class="hs3_big js-split">Let's create <em>something</em> unforgettable.</h2>
+            <a href="mailto:hello@artist.com" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>hello@artist.com</span>
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <div class="hs3_copy">&copy; 2026 Artist. All rights reserved.</div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Showreel Modal -->
+    <div class="modal fade hs3_modal" id="hs3Reel" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="hs3_close" data-bs-dismiss="modal" aria-label="Close" data-cursor>&times;</button>
+                <div class="ratio ratio-16x9">
+                    <iframe data-src="https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1" title="Showreel" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor JS -->
+    <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/vendor/gsap.min.js"></script>
+    <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script src="assets/js/vendor/lenis.min.js"></script>
+    <!-- Theme JS -->
+    <script src="assets/js/custom.js"></script>
+</body>
+
+</html>
