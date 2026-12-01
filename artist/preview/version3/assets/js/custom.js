@@ -31,23 +31,28 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
             /*-----------------------------------------------------
                 Function Calling
             -----------------------------------------------------*/
-            this.smoothScroll();
-            this.headerState();
-            this.customCursor();
-            this.magnetic();
-            this.hasBanner = !!$('.hs3_banner');
-            if (this.hasBanner) {
-                this.bannerPrepare();
-                this.cloudDrift();
-                this.bgLumen();
-                this.bannerParallax();
-                this.bannerSlider();
-            } else {
-                this.innerPrepare();
+            // preloader always runs, even if a page-specific init throws, so it can never hang at 0%
+            try {
+                this.smoothScroll();
+                this.headerState();
+                this.customCursor();
+                this.magnetic();
+                this.hasBanner = !!$('.hs3_banner');
+                if (this.hasBanner) {
+                    this.bannerPrepare();
+                    this.cloudDrift();
+                    this.bgLumen();
+                    this.bannerParallax();
+                    this.bannerSlider();
+                } else {
+                    this.innerPrepare();
+                }
+                this.showreelModal();
+                this.scrollAnimations();
+                this.innerPages();
+            } catch (err) {
+                if (window.console) { console.error(err); }
             }
-            this.showreelModal();
-            this.scrollAnimations();
-            this.innerPages();
             this.preLoader();
         },
 
@@ -85,19 +90,47 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                 gsap.from(g.children, { autoAlpha: 0, y: 60, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: g, start: 'top 88%' } });
             });
 
-            // portfolio filter
-            var chips = $$('.hs3_pf_filter button'), cards = $$('.hs3_pf_card');
+            // portfolio: category filter + pagination (9 per page)
+            var chips = $$('.hs3_pf_filter button'), cards = $$('.hs3_pf_card'), pagi = $('.js-pagi'), PER = 9, curF = 'all', curP = 1;
+            var renderPf = function(animate) {
+                var list = cards.filter(function(c) { return curF === 'all' || c.getAttribute('data-cat') === curF; });
+                var pages = Math.max(1, Math.ceil(list.length / PER));
+                curP = Math.min(curP, pages);
+                var show = list.slice((curP - 1) * PER, curP * PER);
+                cards.forEach(function(c) { c.style.display = show.indexOf(c) > -1 ? '' : 'none'; });
+                if (pagi) {
+                    var html = '';
+                    if (pages > 1) {
+                        for (var i = 1; i <= pages; i++) { html += '<a href="#" data-p="' + i + '" class="' + (i === curP ? 'is-on' : '') + '" data-cursor>' + i + '</a>'; }
+                        if (curP < pages) { html += '<a href="#" data-p="' + (curP + 1) + '" data-cursor>Next</a>'; }
+                    }
+                    pagi.innerHTML = html;
+                }
+                if (animate) { gsap.fromTo(show, { autoAlpha: 0, y: 40, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: .8, ease: 'expo.out', stagger: .07, overwrite: true }); }
+                ScrollTrigger.refresh();
+            };
             chips.forEach(function(b) {
                 b.addEventListener('click', function() {
                     chips.forEach(function(c) { c.classList.toggle('is-on', c === b); });
-                    var f = b.getAttribute('data-f'), show = [];
-                    cards.forEach(function(c) {
-                        var ok = f === 'all' || c.getAttribute('data-cat') === f;
-                        c.style.display = ok ? '' : 'none';
-                        if (ok) { show.push(c); }
-                    });
-                    gsap.fromTo(show, { autoAlpha: 0, y: 40, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: .8, ease: 'expo.out', stagger: .07, overwrite: true });
-                    ScrollTrigger.refresh();
+                    curF = b.getAttribute('data-f'); curP = 1; renderPf(true);
+                });
+            });
+            if (pagi) {
+                pagi.addEventListener('click', function(e) {
+                    var a = e.target.closest('a'); if (!a) { return; }
+                    e.preventDefault(); curP = +a.getAttribute('data-p'); renderPf(true);
+                    var top = $('.hs3_pf_filter'); if (top) { if (self.lenis) { self.lenis.scrollTo(top, { offset: -120 }); } else { top.scrollIntoView({ behavior: 'smooth' }); } }
+                });
+            }
+            if (cards.length) { renderPf(false); }
+
+            // belief cards: cursor spotlight
+            $$('.hs3_gl').forEach(function(card) {
+                if (!$('.rule_art', card)) { return; }
+                card.addEventListener('pointermove', function(e) {
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
                 });
             });
 
@@ -113,7 +146,7 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
             var tl = $$('.js-tl');
             if (tl.length) {
                 tl.forEach(function(el, i) {
-                    gsap.from(el, { autoAlpha: 0, x: (i % 2 ? 60 : -60), duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+                    gsap.from(el, window.innerWidth > 991 ? { autoAlpha: 0, x: (i % 2 ? 60 : -60), duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } } : { autoAlpha: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
                 });
                 var line = $('.hs3_tl_fill');
                 if (line) { gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.hs3_tl', start: 'top 70%', end: 'bottom 60%', scrub: true } }); }
@@ -122,6 +155,8 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
             // contact form (posts to ajaxmail.php)
             var form = $('.js-form');
             if (form) {
+                var qs = new URLSearchParams(location.search), sbj = qs.get('subject'), sf = $('input[name=subject]', form);
+                if (sbj && sf) { sf.value = sbj; }
                 var note = $('.js-form-note', form), btn = $('button[type=submit]', form);
                 var say = function(msg, ok) { note.textContent = msg; note.className = 'js-form-note ' + (ok ? 'is-ok' : 'is-err'); };
                 form.addEventListener('submit', function(e) {
@@ -451,7 +486,10 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
 
             gsap.to(state, { v: 88, duration: 2, ease: 'power2.out', onUpdate: render, onComplete: function() { minDone = true; finish(); } });
             if (document.readyState === 'complete') { loaded = true; finish(); }
-            else { window.addEventListener('load', function() { loaded = true; finish(); }); }
+            else {
+                window.addEventListener('load', function() { loaded = true; finish(); });
+                setTimeout(function() { loaded = true; finish(); }, 6000); // don't wait forever on slow assets
+            }
 
             function reveal() {
                 var tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
@@ -638,8 +676,30 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                 gsap.set(words, { yPercent: 110 });
                 gsap.to(words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: el, start: 'top 85%' } });
             });
+            // paragraphs: reveal line by line with the same mask as the headlines
+            $$('p.js-fade, .hs3_tl_lead').forEach(function(el) {
+                var words = self.splitWords(el), lines = [], tops = [];
+                words.forEach(function(w) {
+                    var t = Math.round(w.parentNode.offsetTop), k = tops.indexOf(t);
+                    if (k < 0) { tops.push(t); k = tops.length - 1; }
+                    lines.push(k);
+                });
+                gsap.set(words, { yPercent: 110 });
+                gsap.to(words, { yPercent: 0, duration: 1.1, ease: 'expo.out', delay: function(i) { return lines[i] * .12; }, scrollTrigger: { trigger: el, start: 'top 90%' } });
+            });
             $$('.js-split-fade, .js-fade').forEach(function(el) {
+                if (el.tagName === 'P') { return; }
                 gsap.from(el, { autoAlpha: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+            });
+
+            // section labels slide in; card text follows its card
+            $$('.hs3_main .hs3_label').forEach(function(el) {
+                gsap.from(el, { autoAlpha: 0, x: -28, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+            });
+            $$('.hs3_gl, .hs3_tl_card .body').forEach(function(box) {
+                if (!box.classList.contains('body') && !$('.rule_art', box)) { return; }
+                var kids = box.classList.contains('body') ? box.children : [$('h4', box), $('p', box)];
+                gsap.from(kids, { autoAlpha: 0, y: 26, duration: 1, ease: 'expo.out', stagger: .12, delay: .3, scrollTrigger: { trigger: box, start: 'top 88%' } });
             });
 
             // about arch: frame fades up, painting drifts inside the frame while scrolling
@@ -743,13 +803,27 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                     });
                 }
                 var lb = $('.hs3_lb', wl), lbData = JSON.parse($('.js-lb-data', wl).textContent), lbI = 0;
+                var lbSizes = [], lbSize = 'A4', lbFrame = 'Unframed';
+                var MULT = { A4: 1, A3: 1.7, A2: 2.6 }, FRAME = { Unframed: 0, Black: 30, Oak: 35 };
+                var lbPrice = function(d) {
+                    var base = parseInt(String(d.p).replace('$', ''), 10) || 0;
+                    var total = Math.round((base * (MULT[lbSize] || 1) + (FRAME[lbFrame] || 0)) / 5) * 5;
+                    $('.js-lb-price', lb).textContent = '$' + total;
+                    var q = 'subject=' + encodeURIComponent(d.t + ' print (' + lbSize + ', ' + lbFrame.toLowerCase() + ', $' + total + ')');
+                    $('.js-lb-buy', lb).setAttribute('href', 'contact.html?' + q);
+                };
                 var lbShow = function(i) {
                     lbI = (i + lbData.length) % lbData.length;
                     var d = lbData[lbI], im = $('img', lb);
                     im.src = d.s; im.alt = d.t;
                     $('.js-lb-c', lb).textContent = d.c; $('.js-lb-t', lb).textContent = d.t; $('.js-lb-x2', lb).textContent = d.x;
                     $('.js-lb-i', lb).textContent = ('0' + (lbI + 1)).slice(-2) + ' / ' + ('0' + lbData.length).slice(-2);
-                    $('.js-lb-sizes', lb).textContent = d.z; $('.js-lb-price', lb).textContent = d.p;
+                    lbSizes = d.z.split(' \u00b7 '); lbSize = lbSizes[0]; lbFrame = 'Unframed';
+                    $('.js-lb-sz', lb).innerHTML = lbSizes.map(function(z, k) { return '<button type="button" data-v="' + z + '" class="' + (k ? '' : 'is-on') + '" data-cursor>' + z + '</button>'; }).join('');
+                    $$('.js-lb-fr button', lb).forEach(function(bt) { bt.classList.toggle('is-on', bt.getAttribute('data-v') === 'Unframed'); });
+                    lbPrice(d);
+                    $('.js-lb-ed', lb).textContent = 'Edition of ' + d.e + ' \u00b7 ' + d.l + ' left';
+                    $('.js-lb-bar', lb).style.width = Math.round((d.e - d.l) / d.e * 100) + '%';
                     gsap.fromTo($('.hs3_lb_fig', lb), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, ease: 'expo.out', overwrite: true });
                 };
                 var lbOpen = function(i) {
@@ -762,6 +836,15 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                 };
                 wlItems.forEach(function(it) {
                     it.addEventListener('click', function(e) { e.preventDefault(); lbOpen(+it.getAttribute('data-i')); });
+                });
+                lb.addEventListener('click', function(e) {
+                    var bt = e.target.closest ? e.target.closest('.js-lb-sz button, .js-lb-fr button') : null;
+                    if (!bt) { return; }
+                    var grp = bt.parentNode;
+                    $$('button', grp).forEach(function(x) { x.classList.toggle('is-on', x === bt); });
+                    if (grp.classList.contains('js-lb-sz')) { lbSize = bt.getAttribute('data-v'); } else { lbFrame = bt.getAttribute('data-v'); }
+                    lbPrice(lbData[lbI]);
+                    gsap.fromTo($('.js-lb-price', lb), { y: 8, autoAlpha: .3 }, { y: 0, autoAlpha: 1, duration: .4, ease: 'expo.out', overwrite: true });
                 });
                 $('.js-lb-x', lb).addEventListener('click', lbClose);
                 $('.js-lb-p', lb).addEventListener('click', function() { lbShow(lbI - 1); });

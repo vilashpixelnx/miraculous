@@ -14,7 +14,9 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Artist - Digital Artist &amp; Illustrator Portfolio Template</title>
     <meta name="description" content="Artist V3 - animated portfolio template for digital artists, illustrators and creative studios.">
-    <link rel="shortcut icon" type="image/ico" href="assets/images/favicon.ico">
+    <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
     <!-- Vendor CSS -->
     <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
@@ -47,7 +49,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
         <div class="hs3_header_inner">
             <a href="index.html" class="hs3_logo" data-cursor>Artist<i>.</i></a>
 
-            <nav class="hs3_nav d-none d-lg-block">
+            <nav class="hs3_nav d-none d-xl-block">
                 <ul>
                     <li class="active"><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -68,9 +70,8 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                         </ul>
                     </li>
                     <li class="has_sub">
-                        <a href="testimonials.html">Pages <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                        <a href="search.html">Pages <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
                         <ul class="hs3_sub">
-                            <li><a href="testimonials.html">Testimonials</a></li>
                             <li><a href="search.html">Search</a></li>
                             <li><a href="error.html">404 Error</a></li>
                         </ul>
@@ -104,8 +105,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                 <li><a href="services.html" data-bs-dismiss="offcanvas"><small>03</small>Services</a></li>
                 <li><a href="portfolio.html" data-bs-dismiss="offcanvas"><small>04</small>Portfolio</a></li>
                 <li><a href="blog.html" data-bs-dismiss="offcanvas"><small>05</small>Blog</a></li>
-                <li><a href="testimonials.html" data-bs-dismiss="offcanvas"><small>06</small>Testimonials</a></li>
-                <li><a href="contact.html" data-bs-dismiss="offcanvas"><small>07</small>Contact</a></li>
+                <li><a href="contact.html" data-bs-dismiss="offcanvas"><small>06</small>Contact</a></li>
             </ul>
             <p class="hs3_off_mail">hello@artist.com</p>
         </div>
@@ -147,14 +147,14 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                         <img class="l-ribbon" data-depth="34" src="assets/images/banner/ribbon.webp" alt="">
                         <img class="l-castle" data-depth="22" src="assets/images/banner/castle-1.webp" alt="">
                     </div>
-                    <!-- Scene 2 -->
+                    <!-- HIDDEN FOR NOW (scenes for slides 2 and 3): remove this comment wrapper to bring them back
                     <div class="hs3_art hs3_scene_2 hs3_art_static">
                         <img class="l-static" data-src="assets/images/banner/slide-2.webp" alt="Artist painting a sunset landscape at her easel">
                     </div>
-                    <!-- Scene 3 (new castle test) -->
                     <div class="hs3_art hs3_scene_3 hs3_art_static">
                         <img class="l-static" data-src="assets/images/banner/slide-3.webp" alt="Artist painting a lakeside sunset at her easel">
                     </div>
+                    END HIDDEN -->
                 </div>
             </div>
 
@@ -180,6 +180,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                         </div>
                     </article>
 
+                    <!-- HIDDEN FOR NOW (slides 2 and 3): remove this comment wrapper to bring them back
                     <article class="hs3_slide">
                         <p class="hs3_eyebrow js-in"><span>Character Design</span><i></i></p>
                         <h1 class="hs3_title">
@@ -217,17 +218,16 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                             </a>
                         </div>
                     </article>
+                    END HIDDEN -->
 
                 </div>
             </div>
 
             <!-- Slide counter + progress -->
-            <div class="hs3_pager">
-                <span class="hs3_pager_num"><b class="js-cur">01</b> / <span>03</span></span>
+            <div class="hs3_pager" style="display:none">
+                <span class="hs3_pager_num"><b class="js-cur">01</b> / <span>01</span></span>
                 <div class="hs3_pager_bars">
                     <button type="button" aria-label="Slide 1" data-cursor><i></i></button>
-                    <button type="button" aria-label="Slide 2" data-cursor><i></i></button>
-                    <button type="button" aria-label="Slide 3" data-cursor><i></i></button>
                 </div>
             </div>
 
@@ -470,20 +470,20 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                 </div>
                 <div class="hs3_dk">
                     <div class="hs3_dk_left">
-                        <div class="hs3_dk_info is-on"><span class="n">01</span><h3>Golden Valley: a concept world</h3><span class="hs3_chip">Concept Art</span><p class="meta"><b>Nova Games</b> &middot; 2026</p><p>A full visual language for an indie game: colour scripts, environments and key scenes, delivered two weeks early.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-                        <div class="hs3_dk_info"><span class="n">02</span><h3>The Monsoon Muse cover</h3><span class="hs3_chip">Book Cover</span><p class="meta"><b>Moonlit Press</b> &middot; 2026</p><p>Cover art for a romance novel that captured the mood of the manuscript. The book hit the bestseller list in its first month.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-                        <div class="hs3_dk_info"><span class="n">03</span><h3>Bloom campaign</h3><span class="hs3_chip">Brand Illustration</span><p class="meta"><b>Studio Saffron</b> &middot; 2025</p><p>A set of floral paintings for a spring campaign. The limited prints sold out in under a week.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-                        <div class="hs3_dk_info"><span class="n">04</span><h3>Lantern Tales</h3><span class="hs3_chip">Editorial Series</span><p class="meta"><b>Lumen Studio</b> &middot; 2025</p><p>Six warm still-life illustrations for a lifestyle brand, used across packaging, web and print.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-                        <div class="hs3_dk_info"><span class="n">05</span><h3>Saffron cover story</h3><span class="hs3_chip">Magazine Cover</span><p class="meta"><b>Palette Magazine</b> &middot; 2025</p><p>A portrait commissioned for the cover and inner spread, the best-received issue of the year.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-                        <div class="hs3_dk_info"><span class="n">06</span><h3>The Studio commission</h3><span class="hs3_chip">Private Commission</span><p class="meta"><b>Private collector</b> &middot; 2024</p><p>A large painting of the artist's own studio corner, made for a collector's hallway and framed by hand.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info is-on"><span class="n">01</span><h3>Roadster at Dusk</h3><span class="hs3_chip">Magazine Cover</span><p class="meta"><b>Vintage Motors Club</b> &middot; 2026</p><p>A vintage roadster glowing in the last light, painted for a cover story and a limited print edition.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">02</span><h3>Natya Rhythm series</h3><span class="hs3_chip">Event Poster</span><p class="meta"><b>Kala Mandir Festival</b> &middot; 2026</p><p>A set of festival posters built around a classical dancer. The campaign sold out the opening night.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">03</span><h3>Sunset Gallop</h3><span class="hs3_chip">Brand Illustration</span><p class="meta"><b>Silverline Studio</b> &middot; 2025</p><p>A galloping white horse used as the face of a new brand, across packaging, web and print.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">04</span><h3>Quiet Smile</h3><span class="hs3_chip">Portrait Commission</span><p class="meta"><b>Private collector</b> &middot; 2025</p><p>A warm portrait commissioned as a family gift, painted in oil and framed by hand.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">05</span><h3>Golden Mane</h3><span class="hs3_chip">Game Concept Art</span><p class="meta"><b>Pride Games</b> &middot; 2025</p><p>Key art and colour studies for a lion character, delivered ahead of schedule for a pitch deck.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                        <div class="hs3_dk_info"><span class="n">06</span><h3>Fort Guardian</h3><span class="hs3_chip">Film Key Art</span><p class="meta"><b>Heritage Films</b> &middot; 2024</p><p>A hero portrait with a hill fort behind him, used as key art for a period film campaign.</p><a href="single-portfolio.html" class="hs3_btn hs3_btn_ghost" data-cursor><span>View case study</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                     </div>
                     <div class="hs3_dk_stage">
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-1.webp" alt="Sunset valley oil painting" loading="lazy"></a>
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-2.webp" alt="Portrait with white and pink flowers" loading="lazy"></a>
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-3.webp" alt="Still life with blue vase and peonies" loading="lazy"></a>
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-4.webp" alt="Lantern, books and coffee still life" loading="lazy"></a>
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-5.webp" alt="Portrait with a saffron shawl" loading="lazy"></a>
-                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-6.webp" alt="Painter studio window with easel" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-13.webp" alt="Red vintage car by a lake at sunset" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-7.webp" alt="Classical dancer in a temple hall" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-9.webp" alt="White horse galloping through water" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-10.webp" alt="Young woman resting her chin on her hand" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-11.webp" alt="Lion standing on a rock at sunset" loading="lazy"></a>
+                        <a href="single-portfolio.html" class="hs3_dk_card" data-cursor data-cursor-label="View"><img src="assets/images/works/work-14.webp" alt="Warrior in a turban before a hill fort" loading="lazy"></a>
                     </div>
                 </div>
                 <div class="hs3_dk_foot"><span class="hs3_wk_bar"><i class="js-bar"></i></span><span class="hs3_wk_hint">Scroll</span></div>
@@ -511,7 +511,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                             <span class="q" aria-hidden="true">&ldquo;</span>
                             <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                             <blockquote>Working with her felt effortless. The cover art captured the mood of my novel better than I could ever describe it.</blockquote>
-                            <figcaption><span class="av">EM</span><span><b>Elena Marsh</b><small>Author, Moonlit Press</small></span></figcaption>
+                            <figcaption><img class="av" src="assets/images/u-1.jpg" alt="Elena Marsh" loading="lazy"><span><b>Elena Marsh</b><small>Author, Moonlit Press</small></span></figcaption>
                         </figure>
                     </div>
                     <div class="col-md-6 col-xl-4">
@@ -519,7 +519,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                             <span class="q" aria-hidden="true">&ldquo;</span>
                             <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                             <blockquote>Concept pieces that gave our whole team a shared world to build on. Delivered early, and absolutely stunning.</blockquote>
-                            <figcaption><span class="av">DR</span><span><b>Daniel Reyes</b><small>Art Director, Nova Games</small></span></figcaption>
+                            <figcaption><img class="av" src="assets/images/u-2.jpg" alt="Daniel Reyes" loading="lazy"><span><b>Daniel Reyes</b><small>Art Director, Nova Games</small></span></figcaption>
                         </figure>
                     </div>
                     <div class="col-md-6 col-xl-4">
@@ -527,7 +527,7 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                             <span class="q" aria-hidden="true">&ldquo;</span>
                             <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                             <blockquote>Our campaign needed a painter's touch and that is exactly what we got. The prints sold out within a week.</blockquote>
-                            <figcaption><span class="av">PN</span><span><b>Priya Nair</b><small>Founder, Studio Saffron</small></span></figcaption>
+                            <figcaption><img class="av" src="assets/images/u-3.jpg" alt="Priya Nair" loading="lazy"><span><b>Priya Nair</b><small>Founder, Studio Saffron</small></span></figcaption>
                         </figure>
                     </div>
                 </div>
@@ -544,33 +544,37 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                 </div>
                 <div class="hs3_wl">
                     <a href="#" class="hs3_wl_item hs3_wl_1" data-i="0" data-speed="-3" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-1.webp" alt="Golden Valley print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-1.webp" alt="Golden Valley print" loading="lazy"><span class="pr">$60</span><span class="bd">Bestseller</span></span>
                         <span class="lb"><b>01</b>Golden Valley<small>Landscape &middot; from $60</small></span>
                     </a>
                     <a href="#" class="hs3_wl_item hs3_wl_2" data-i="1" data-speed="4" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-2.webp" alt="Monsoon Muse print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-2.webp" alt="Monsoon Muse print" loading="lazy"><span class="pr">$70</span><span class="bd">Only 12 left</span></span>
                         <span class="lb"><b>02</b>Monsoon Muse<small>Portrait &middot; from $70</small></span>
                     </a>
                     <a href="#" class="hs3_wl_item hs3_wl_3" data-i="2" data-speed="-5" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-3.webp" alt="Blue Vase Bloom print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-3.webp" alt="Blue Vase Bloom print" loading="lazy"><span class="pr">$60</span></span>
                         <span class="lb"><b>03</b>Blue Vase Bloom<small>Still Life &middot; from $60</small></span>
                     </a>
                     <a href="#" class="hs3_wl_item hs3_wl_4" data-i="3" data-speed="3" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-4.webp" alt="Lantern & Books print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-4.webp" alt="Lantern & Books print" loading="lazy"><span class="pr">$55</span></span>
                         <span class="lb"><b>04</b>Lantern &amp; Books<small>Still Life &middot; from $55</small></span>
                     </a>
                     <a href="#" class="hs3_wl_item hs3_wl_5" data-i="4" data-speed="-4" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-5.webp" alt="Saffron Smile print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-5.webp" alt="Saffron Smile print" loading="lazy"><span class="pr">$70</span></span>
                         <span class="lb"><b>05</b>Saffron Smile<small>Portrait &middot; from $70</small></span>
                     </a>
                     <a href="#" class="hs3_wl_item hs3_wl_6" data-i="5" data-speed="5" data-cursor data-cursor-label="View">
-                        <span class="fr"><img src="assets/images/works/work-6.webp" alt="Studio Window print" loading="lazy"></span>
+                        <span class="fr"><img src="assets/images/works/work-6.webp" alt="Studio Window print" loading="lazy"><span class="pr">$65</span></span>
                         <span class="lb"><b>06</b>Studio Window<small>Interior &middot; from $65</small></span>
                     </a>
                 </div>
                 <div class="row g-4 hs3_perks"><div class="col-md-4"><div class="hs3_perk js-rv"><b>Museum-grade paper</b><p>Giclee prints on 300gsm archival cotton paper.</p></div></div><div class="col-md-4"><div class="hs3_perk js-rv"><b>Signed &amp; numbered</b><p>Every print is hand-signed with an edition number.</p></div></div><div class="col-md-4"><div class="hs3_perk js-rv"><b>Ships worldwide</b><p>Rolled in a tube or flat-packed, tracked to your door.</p></div></div></div>
+                <div class="hs3_prints_cta js-rv">
+                    <div><b>Can't find your size?</b><p>Any painting can be printed in a custom size or on canvas. Tell me what you have in mind.</p></div>
+                    <div class="acts"><a href="contact.html?subject=Custom%20print%20request" class="hs3_btn" data-magnetic data-cursor><span>Ask for a custom print</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="portfolio.html" class="hs3_btn hs3_btn_ghost" data-magnetic data-cursor><span>Browse full portfolio</span></a></div>
+                </div>
             </div>
-            <div class="hs3_lb" aria-hidden="true">
+            <div class="hs3_lb" aria-hidden="true" data-lenis-prevent>
                 <button type="button" class="hs3_close js-lb-x" aria-label="Close" data-cursor>&times;</button>
                 <button type="button" class="hs3_lb_nav prev js-lb-p" aria-label="Previous" data-cursor>&#8592;</button>
                 <button type="button" class="hs3_lb_nav next js-lb-n" aria-label="Next" data-cursor>&#8594;</button>
@@ -580,12 +584,14 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
                         <span class="hs3_chip js-lb-c"></span>
                         <h3 class="js-lb-t"></h3>
                         <p class="js-lb-x2"></p>
-                        <div class="hs3_lb_buy"><span><small>Sizes</small><b class="js-lb-sizes"></b></span><span><small>From</small><b class="js-lb-price"></b></span></div>
-                        <a href="contact.html" class="hs3_btn" data-cursor><span>Enquire to buy</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <div class="hs3_lb_opt"><small>Size</small><div class="opts js-lb-sz"></div></div>
+                        <div class="hs3_lb_opt"><small>Frame</small><div class="opts js-lb-fr"><button type="button" class="is-on" data-v="Unframed" data-cursor>Unframed</button><button type="button" data-v="Black" data-cursor>Black frame</button><button type="button" data-v="Oak" data-cursor>Oak frame</button></div></div>
+                        <div class="hs3_lb_total"><span><small>Price</small><b class="js-lb-price"></b></span><span class="ed"><small class="js-lb-ed"></small><i class="bar"><u class="js-lb-bar"></u></i></span></div>
+                        <a href="contact.html" class="hs3_btn js-lb-buy" data-cursor><span>Enquire to buy</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                         <small class="js-lb-i hs3_lb_idx"></small>
                     </figcaption>
                 </figure>
-                <script type="application/json" class="js-lb-data">[{"t": "Golden Valley", "c": "Landscape", "x": "Sunset over a misty valley, built from thick textured oil strokes.", "s": "assets/images/works/work-1.webp", "p": "$60", "z": "A4 · A3 · A2"}, {"t": "Monsoon Muse", "c": "Portrait", "x": "A quiet portrait with white and pink blossoms caught in wet, dark hair.", "s": "assets/images/works/work-2.webp", "p": "$70", "z": "A4 · A3 · A2"}, {"t": "Blue Vase Bloom", "c": "Still Life", "x": "Peonies, oranges and a blue-and-white vase in warm afternoon light.", "s": "assets/images/works/work-3.webp", "p": "$60", "z": "A4 · A3 · A2"}, {"t": "Lantern & Books", "c": "Still Life", "x": "An old lantern, stacked books and morning coffee on a worn table.", "s": "assets/images/works/work-4.webp", "p": "$55", "z": "A4 · A3"}, {"t": "Saffron Smile", "c": "Portrait", "x": "A glance over the shoulder, wrapped in saffron and soft blue light.", "s": "assets/images/works/work-5.webp", "p": "$70", "z": "A4 · A3 · A2"}, {"t": "Studio Window", "c": "Interior", "x": "The painter's corner: window light, brushes and an unfinished landscape.", "s": "assets/images/works/work-6.webp", "p": "$65", "z": "A4 · A3 · A2"}]</script>
+                <script type="application/json" class="js-lb-data">[{"t": "Golden Valley", "c": "Landscape", "x": "Sunset over a misty valley, built from thick textured oil strokes.", "s": "assets/images/works/work-1.webp", "p": "$60", "z": "A4 · A3 · A2", "e": 100, "l": 23}, {"t": "Monsoon Muse", "c": "Portrait", "x": "A quiet portrait with white and pink blossoms caught in wet, dark hair.", "s": "assets/images/works/work-2.webp", "p": "$70", "z": "A4 · A3 · A2", "e": 50, "l": 12}, {"t": "Blue Vase Bloom", "c": "Still Life", "x": "Peonies, oranges and a blue-and-white vase in warm afternoon light.", "s": "assets/images/works/work-3.webp", "p": "$60", "z": "A4 · A3 · A2", "e": 100, "l": 61}, {"t": "Lantern & Books", "c": "Still Life", "x": "An old lantern, stacked books and morning coffee on a worn table.", "s": "assets/images/works/work-4.webp", "p": "$55", "z": "A4 · A3", "e": 75, "l": 40}, {"t": "Saffron Smile", "c": "Portrait", "x": "A glance over the shoulder, wrapped in saffron and soft blue light.", "s": "assets/images/works/work-5.webp", "p": "$70", "z": "A4 · A3 · A2", "e": 100, "l": 48}, {"t": "Studio Window", "c": "Interior", "x": "The painter's corner: window light, brushes and an unfinished landscape.", "s": "assets/images/works/work-6.webp", "p": "$65", "z": "A4 · A3 · A2", "e": 60, "l": 35}]</script>
             </div>
         </section>
         <!-- Prints End -->
@@ -642,14 +648,65 @@ Stack: HTML5, CSS3, Bootstrap 5 (grid/offcanvas), GSAP + ScrollTrigger, Lenis
     </main>
 
     <!-- Footer / Contact Start -->
-    <footer class="hs3_footer" id="contact">
+    <footer class="hs3_footer hs3_footer_rich" id="contact">
         <div class="container hs3_container_in text-center">
             <p class="hs3_label">Have a project in mind?</p>
             <h2 class="hs3_big js-split">Let's create <em>something</em> unforgettable.</h2>
-            <a href="mailto:hello@artist.com" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>hello@artist.com</span>
-                <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-            <div class="hs3_copy">&copy; 2026 Artist. All rights reserved.</div>
+            <div class="hs3_f_cta">
+                <a href="mailto:hello@artist.com" class="hs3_btn hs3_btn_lg" data-magnetic data-cursor><span>hello@artist.com</span>
+                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+                <a href="portfolio.html" class="hs3_btn hs3_btn_lg hs3_btn_ghost" data-magnetic data-cursor><span>View portfolio</span></a>
+            </div>
+        </div>
+
+        <div class="hs3_f_grid_wrap">
+            <div class="hs3_f_grid">
+                <div class="hs3_f_col hs3_f_brand">
+                    <a href="index.html" class="hs3_logo">Artist<i>.</i></a>
+                    <p>Painter and illustrator creating characters, creatures and worlds for authors, studios and collectors.</p>
+                    <div class="hs3_f_social">
+                        <a href="#" aria-label="Behance" data-cursor>B&euml;</a>
+                        <a href="#" aria-label="Instagram" data-cursor><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="Pinterest" data-cursor><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10.6 16.5L12.2 9.8M9.5 12.2c-.5-2.2.9-3.7 2.8-3.7 1.8 0 2.8 1.2 2.8 2.6 0 1.7-1 3-2.3 3-.8 0-1.3-.6-1.1-1.4"/></svg></a>
+                        <a href="#" aria-label="Dribbble" data-cursor><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 3.5c3 3.5 5.5 8 6.5 16.5M2.5 11c5 .3 10-.7 14.5-4.5M5 18.5c3-4 8-5.5 15-4"/></svg></a>
+                    </div>
+                </div>
+                <div class="hs3_f_col">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="hs3_f_col">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="services.html">Concept art</a></li>
+                        <li><a href="services.html">Portraits &amp; characters</a></li>
+                        <li><a href="services.html">Book illustration</a></li>
+                        <li><a href="services.html">Prints &amp; commissions</a></li>
+                    </ul>
+                </div>
+                <div class="hs3_f_col">
+                    <h5>Get in touch</h5>
+                    <ul class="hs3_f_contact">
+                        <li><small>Email</small><a href="mailto:hello@artist.com">hello@artist.com</a></li>
+                        <li><small>Phone</small><a href="tel:+10000000000">+1 000 000 0000</a></li>
+                        <li><small>Studio</small><span>12 Palette Lane, Art District</span></li>
+                        <li><small>Hours</small><span>Mon to Sat, 10am to 6pm</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="hs3_f_bar">
+                <span>&copy; 2026 Artist. All rights reserved.</span>
+                <span class="links"><a href="#">Privacy</a><a href="#">Terms</a></span>
+                <a href="#home" class="hs3_f_top" aria-label="Back to top" data-cursor><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+            </div>
         </div>
     </footer>
     <!-- Footer End -->
