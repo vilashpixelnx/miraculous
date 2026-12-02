@@ -672,6 +672,17 @@ html.has-cursor button {
     cursor: none;
 }
 
+/* every link and button: the hand cursor shows together with the custom dot / frame cursor */
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor summary,
+html.has-cursor select,
+html.has-cursor label[for],
+html.has-cursor input[type="submit"] {
+    cursor: pointer;
+}
+
 @media (hover: none),
 (pointer: coarse) {
     .hs3_cursor {
@@ -1174,13 +1185,7 @@ html.has-cursor button {
 .hs3_scene_1 .l-moon { width: 50%; left: 17%; top: 17%; opacity: .92; }
 .hs3_scene_1 .l-woman { width: 75%; left: 19.5%; top: 6%; }
 .hs3_scene_1 .l-ribbon { width: 100%; left: 2%; bottom: -14%; opacity: .72; }
-.hs3_scene_1 .l-castle { width: 76%; left: 26.5%; top: 49%; }
-
-/* Scene 2 - single static image (no parallax, no animation) */
-.hs3_scene_2 .l-static { width: 100%; right: -2%; bottom: 0; }
-
-/* Scene 3 - single static image (no parallax, no animation) */
-.hs3_scene_3 .l-static { width: 91%; right: 0; bottom: 0; }
+.hs3_scene_1 .l-castle { width: 53%; left: 41.55%; top: 49%; } /* castle-1.webp is trimmed to the visible painting */
 
 /* copy */
 .hs3_slides {
@@ -1189,7 +1194,7 @@ html.has-cursor button {
     display: grid;
     padding-left: 3.2vw;
     padding-top: 130px;
-    padding-bottom: 150px;
+    padding-bottom: 100px;
 }
 
 .hs3_slide {
@@ -2717,6 +2722,47 @@ html.has-cursor button {
 
 .hs3_dk_foot .hs3_wk_bar {
     flex: 1;
+}
+
+.hs3_dk_ctrl {
+    display: flex;
+    gap: 10px;
+}
+
+.hs3_dk_ctrl button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    transition: background .3s, border-color .3s, color .3s, opacity .3s;
+}
+
+.hs3_dk_ctrl button:hover:not(:disabled) {
+    border-color: var(--hs-accent);
+    background: var(--hs-accent);
+    color: #1a0b08;
+}
+
+.hs3_dk_ctrl button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+@media (max-width: 575px) {
+    .hs3_dk_ctrl button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hs3_dk_foot .hs3_wk_hint {
+        display: none;
+    }
 }
 
 /* ---------- V3 gallery wall ---------- */
@@ -5116,14 +5162,38 @@ section.hs3_bg_alt {
     overflow: visible;
 }
 
-.hs3_modal iframe {
+.hs3_modal iframe,
+.hs3_modal video {
+    width: 100%;
+    height: 100%;
     border-radius: 20px;
+    object-fit: cover;
+    background: #000;
 }
 
 .hs3_modal .hs3_close {
     position: absolute;
     top: -58px;
     right: 0;
+}
+
+.hs3_modal .hs3_credit {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin: 14px 0 0;
+    color: var(--hs-muted);
+    font-size: 13px;
+}
+
+.hs3_modal .hs3_credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hs3_modal .hs3_credit a:hover {
+    color: var(--hs-accent);
 }
 
 .modal-backdrop.show {
@@ -5183,7 +5253,7 @@ section.hs3_bg_alt {
     .hs3_slides {
         padding-left: 0;
         padding-top: calc(min(50vh, 520px) + 11vh + 64px);
-        padding-bottom: 120px;
+        padding-bottom: 100px;
     }
 
     .hs3_pager {
@@ -6148,48 +6218,14 @@ section.hs3_bg_alt {
     min-height: clamp(320px, 34vw, 480px);
 }
 
-.hs3_map .roads {
+.hs3_map .gmap {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-}
-
-.hs3_map .tag {
-    position: absolute;
-    left: 55%;
-    top: 46%;
-    transform: translate(26px, -50%);
-    padding: 12px 18px;
-    border: 1px solid rgba(255, 150, 125, .4);
-    border-radius: 14px;
-    background: rgba(10, 10, 12, .88);
-    box-shadow: 0 14px 30px -14px #000;
-}
-
-.hs3_map .tag b {
-    display: block;
-    font-family: var(--hs-head);
-    font-weight: 400;
-    font-size: 18px;
-}
-
-.hs3_map .tag small {
-    color: var(--hs-muted);
-    font-size: 13px;
-}
-
-@media (max-width: 575px) {
-    .hs3_map .tag {
-        left: 50%;
-        top: 58%;
-        transform: translateX(-50%);
-    }
-
-    .hs3_map .pin {
-        left: 50%;
-        top: 42%;
-    }
+    border: 0;
+    /* turns the light Google map into a dark one that matches the theme */
+    filter: invert(92%) hue-rotate(180deg) contrast(.92) saturate(.75);
 }
 
 /* contact: both sections 100px top and bottom */
@@ -6387,7 +6423,516 @@ body .hs3_main > section:not(.hs3_ph):not(.hs3_banner):not(.hs3_marquee) {
 
 @media (max-width: 767px) {
     body .hs3_main > section:not(.hs3_ph):not(.hs3_banner):not(.hs3_marquee) {
-        padding-top: 70px !important;
-        padding-bottom: 70px !important;
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+    }
+
+    .hs3_footer {
+        padding-top: 60px;
+    }
+}
+
+@media (max-width: 575px) {
+    body .hs3_main > section:not(.hs3_ph):not(.hs3_banner):not(.hs3_marquee) {
+        padding-top: 50px !important;
+        padding-bottom: 50px !important;
+    }
+
+    .hs3_footer {
+        padding-top: 50px;
+    }
+}
+
+/* home hero on short laptop screens (e.g. 1300 to 1440 wide, ~650px tall): scale the copy with the height so the buttons stay in view */
+@media (min-width: 992px) and (max-height: 760px) {
+    .hs3_title {
+        font-size: clamp(48px, min(6.7vw, 10.4vh), 96px);
+        margin-bottom: 24px;
+    }
+
+    .hs3_lead {
+        margin-bottom: 30px;
+    }
+
+    .hs3_slides {
+        padding-top: 110px;
+        padding-bottom: 100px;
+    }
+}
+
+/* home hero 992 to 1499px: the art area is narrower than the text column needs, so keep the ribbon to the right of the buttons like on big screens */
+@media (min-width: 992px) and (max-width: 1499px) {
+    .hs3_scene_1 .l-ribbon {
+        width: 80%;
+        left: 20%;
+    }
+
+    /* copy sits at the bottom of the banner (100px gap under the buttons) so the hero looks filled, not floating */
+    .hs3_banner {
+        align-items: flex-end;
+    }
+}
+
+/* home hero below 1500px: woman and castle bigger (woman 90% of the art area) so the art fills the right side */
+@media (max-width: 1499px) {
+    .hs3_scene_1 .l-woman {
+        width: 90%;
+        left: 10%;
+    }
+
+    .hs3_scene_1 .l-castle {
+        width: 62.8%;
+        left: 36.6%;
+        top: 44%;
+    }
+}
+
+/* home hero 992 to 1199px: art positions */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .hs3_scene_1 .l-moon {
+        left: 8%;
+        top: 27%;
+    }
+
+    .hs3_scene_1 .l-woman {
+        width: 100%;
+        left: 0;
+        top: 14%;
+    }
+
+    .hs3_scene_1 .l-castle {
+        width: 72.8%;
+        left: 36.6%;
+        top: 44%;
+    }
+
+    .hs3_scene_1 .l-ribbon {
+        bottom: 0;
+    }
+}
+
+/* home hero: the left space shrinks as the screen gets narrower (the social rail needs ~100px only from 1200px up) */
+@media (max-width: 1499px) {
+    .hs3_banner .hs3_container {
+        padding-left: clamp(24px, 6vw, 72px);
+    }
+
+    .hs3_slides {
+        padding-left: 0;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) {
+    /* the social rail moves left as the space shrinks (24px at 1200 to 50px at 1500) and the copy follows it */
+    .hs3_banner {
+        --rail: clamp(24px, calc(24px + (100vw - 1200px) * .087), 50px);
+    }
+
+    .hs3_banner .hs3_social {
+        left: var(--rail);
+    }
+
+    .hs3_banner .hs3_container {
+        padding-left: calc(var(--rail) + 62px);
+    }
+}
+
+/* home hero: the line after the eyebrow text gets shorter as the screen narrows */
+@media (max-width: 1499px) {
+    .hs3_eyebrow {
+        gap: clamp(12px, 1.6vw, 22px);
+    }
+
+    .hs3_eyebrow i {
+        width: clamp(32px, 5.4vw, 80px);
+    }
+}
+
+/* home hero 992 to 1199px: height follows the content instead of the full screen height */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .hs3_banner {
+        min-height: 0;
+    }
+}
+
+/* home hero below 992px: the art sits behind the copy (height follows the width, centred and capped at 680px wide) and the text overlaps its lower part */
+@media (max-width: 991px) {
+    .hs3_banner {
+        --art-h: clamp(320px, 96vw, 640px);
+    }
+
+    .hs3_art_wrap {
+        left: 0;
+        right: 0;
+        width: min(100%, 680px);
+        height: var(--art-h);
+        margin: 0 auto;
+        top: 60px;
+    }
+
+    /* fades the lower part of the art into the page so the text on top stays readable */
+    .hs3_art_wrap::after {
+        content: "";
+        position: absolute;
+        left: -6%;
+        right: -6%;
+        bottom: -16%;
+        height: 66%;
+        background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 12, .8) 34%, rgba(10, 10, 12, .8) 66%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+        pointer-events: none;
+    }
+
+    .hs3_scene_1 .l-moon {
+        left: 17%;
+        top: 17%;
+    }
+
+    .hs3_scene_1 .l-woman {
+        width: 92%;
+        left: 4%;
+        top: 8%;
+    }
+
+    .hs3_scene_1 .l-castle {
+        width: 60%;
+        left: 34%;
+        top: 46%;
+    }
+
+    .hs3_scene_1 .l-ribbon {
+        left: 0;
+    }
+
+    .hs3_slides {
+        padding-top: calc(var(--art-h) * .58 + 60px);
+        padding-bottom: 50px;
+    }
+
+    .hs3_banner .hs3_container {
+        padding-left: clamp(24px, 6vw, 48px);
+        padding-right: clamp(24px, 6vw, 48px);
+    }
+}
+
+/* home hero on phones: smaller type, buttons and spacing so the whole hero is shorter */
+@media (max-width: 575px) {
+    .hs3_banner {
+        --art-h: clamp(280px, 84vw, 640px);
+    }
+
+    .hs3_eyebrow {
+        gap: 12px;
+        margin-bottom: 18px;
+        font-size: 11px;
+        letter-spacing: .2em;
+    }
+
+    .hs3_title {
+        margin-bottom: 20px;
+        font-size: 40px;
+    }
+
+    .hs3_lead {
+        max-width: none;
+        margin-bottom: 26px;
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .hs3_actions {
+        gap: 14px 20px;
+    }
+
+    .hs3_btn_lg {
+        height: 46px;
+        padding: 0 26px;
+        font-size: 12px;
+    }
+
+    .hs3_play {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .hs3_play_icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .hs3_play_icon svg {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+/* about flower: below 1500px the space left of the arch is too small for the flower to hang out of it, so keep it inside the screen */
+@media (max-width: 1499px) {
+    .hs3_flower_w {
+        left: -3%;
+        width: 66%;
+    }
+}
+
+/* about / home stats row on very small phones: keep every label on one line */
+@media (max-width: 380px) {
+    .hs3_stat {
+        padding: 0 7px;
+    }
+
+    .hs3_stat h3 {
+        font-size: 32px;
+    }
+
+    .hs3_stat p {
+        font-size: 11.5px;
+    }
+}
+
+/* selected works below 992px: a swipeable strip instead of the pinned scroll, so the section is only as tall as its content */
+@media (max-width: 991px) {
+    .hs3_works {
+        --wk-cw: clamp(190px, 56vw, 340px);
+        min-height: 0;
+        display: block;
+    }
+
+    .hs3_wk_stage {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hs3_wk_stage::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hs3_wk_card {
+        scroll-snap-align: center;
+    }
+}
+
+/* testimonials: when the boxes wrap (2 per row), the last lone box sits in the centre */
+.hs3_tm_row {
+    justify-content: center;
+}
+
+/* prints on phones: the hover caption is sized for the small 2-column frames so the text stays inside the card */
+@media (max-width: 767px) {
+    .hs3_wl_item .lb {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        max-height: calc(100% - 16px);
+        padding: 36px 12px 12px;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        font-size: 15px;
+        line-height: 1.15;
+    }
+
+    .hs3_wl_item .lb b {
+        margin-right: 6px;
+    }
+
+    .hs3_wl_item .lb small {
+        margin-top: 4px;
+        font-size: 9.5px;
+        letter-spacing: .08em;
+        line-height: 1.35;
+    }
+}
+
+/* journal on tablet / phone: number, title and arrow on one row, category and date under the title */
+@media (max-width: 991px) {
+    .hs3_jr {
+        grid-template-columns: 32px max-content max-content 1fr 40px;
+        grid-template-areas:
+            "n h h h go"
+            "n c d . go";
+        column-gap: 12px;
+        row-gap: 8px;
+        padding: 22px 0;
+    }
+
+    .hs3_jr .n {
+        grid-area: n;
+        align-self: start;
+        padding-top: 3px;
+        font-size: 20px;
+    }
+
+    .hs3_jr h4 {
+        grid-area: h;
+        font-size: clamp(22px, 4.6vw, 32px);
+    }
+
+    .hs3_jr .c,
+    .hs3_jr .d {
+        display: block;
+        font-size: 10.5px;
+        letter-spacing: .12em;
+        white-space: nowrap;
+    }
+
+    .hs3_jr .c {
+        grid-area: c;
+    }
+
+    .hs3_jr .d {
+        grid-area: d;
+    }
+
+    .hs3_jr .d::before {
+        content: "/";
+        margin-right: 12px;
+        opacity: .5;
+    }
+
+    .hs3_jr .go {
+        grid-area: go;
+        align-self: center;
+    }
+
+    .hs3_jr:hover h4 {
+        transform: translateX(6px);
+    }
+}
+
+/* works accordion on tablet / phone: the open panel keeps its height (the desktop flex-grow made it collapse to 0) */
+@media (max-width: 991px) {
+    .hs3_wa_p.is-on {
+        flex: none;
+        height: 420px;
+    }
+}
+
+@media (max-width: 575px) {
+    .hs3_wa_p.is-on {
+        height: 340px;
+    }
+}
+
+/* inner pages on phones: category chips stay on one line, and the search field text is not cut off */
+@media (max-width: 575px) {
+    .hs3_jl .hs3_chip,
+    .hs3_sr .hs3_chip {
+        white-space: nowrap;
+        padding: 3px 10px;
+        font-size: 10px;
+        letter-spacing: .1em;
+    }
+
+    .hs3_jl {
+        gap: 16px;
+    }
+
+    .hs3_search_box input {
+        padding: 15px 18px;
+        font-size: 15px;
+        text-overflow: ellipsis;
+    }
+
+    .hs3_jf .in {
+        padding-bottom: 22px;
+    }
+}
+
+/* portfolio filter on phones: one swipeable row of chips (no wrapping, so the grid is not pushed down). The next chip peeks in from the edge, with a soft fade, to show there is more to swipe */
+@media (max-width: 767px) {
+    .hs3_pf_filter {
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-bottom: 28px;
+        margin-left: calc(clamp(24px, 6.6vw, 124px) * -1);
+        margin-right: calc(clamp(24px, 6.6vw, 124px) * -1);
+        padding: 2px clamp(24px, 6.6vw, 124px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scroll-padding: 0 clamp(24px, 6.6vw, 124px);
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%);
+    }
+
+    .hs3_pf_filter::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hs3_pf_filter button {
+        flex: 0 0 auto;
+        padding: 9px 18px;
+        font-size: 12px;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+}
+
+/* single blog: the sidebar sticks (top edge always visible) while the article scrolls, then scrolls away with the end of the article.
+   The widgets are compact so it fits most screens; on a short screen it scrolls inside itself instead of being cut off at the top. */
+@media (min-width: 1200px) {
+    .hs3_sb_body .row > .col-xl-4 {
+        align-self: stretch;
+    }
+
+    .hs3_sb_body .hs3_side {
+        position: sticky;
+        top: 96px;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    .hs3_sb_body .hs3_side::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hs3_sb_body .hs3_side .w {
+        margin-bottom: 16px;
+        padding: 20px 22px;
+    }
+
+    .hs3_sb_body .hs3_side h5 {
+        margin-bottom: 10px;
+        font-size: 21px;
+    }
+
+    .hs3_sb_body .hs3_side li a {
+        padding: 6px 0;
+        font-size: 15px;
+    }
+
+    .hs3_sb_body .hs3_side .w:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* search: the input is exactly as tall as the Search button (56px) */
+.hs3_search_box {
+    align-items: stretch;
+}
+
+.hs3_search_box input {
+    height: 56px;
+    padding: 0 26px;
+    font-size: 16px;
+}
+
+@media (max-width: 575px) {
+    .hs3_search_box input {
+        flex: none;
+        height: 52px;
+        padding: 0 20px;
+        font-size: 15px;
+    }
+
+    .hs3_search_box .hs3_btn {
+        height: 52px;
     }
 }

@@ -112,6 +112,9 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
             chips.forEach(function(b) {
                 b.addEventListener('click', function() {
                     chips.forEach(function(c) { c.classList.toggle('is-on', c === b); });
+                    // on phones the chips scroll sideways: keep the chosen one in view
+                    var bar = b.parentNode;
+                    if (bar.scrollWidth > bar.clientWidth) { bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
                     curF = b.getAttribute('data-f'); curP = 1; renderPf(true);
                 });
             });
@@ -660,8 +663,14 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
         showreelModal: function() {
             var modal = $('#hs3Reel'); if (!modal) { return; }
             var frame = $('iframe', modal);
-            modal.addEventListener('show.bs.modal', function() { frame.src = frame.getAttribute('data-src'); });
-            modal.addEventListener('hidden.bs.modal', function() { frame.src = ''; });
+            // YouTube refuses to play embeds on pages opened straight from disk (file://), so open it on YouTube instead
+            modal.addEventListener('show.bs.modal', function(e) {
+                if (location.protocol !== 'file:') { return; }
+                e.preventDefault();
+                window.open('https://www.youtube.com/watch?v=' + frame.getAttribute('data-src').match(/embed\/([\w-]+)/)[1], '_blank', 'noopener');
+            });
+            modal.addEventListener('shown.bs.modal', function() { frame.src = frame.getAttribute('data-src'); });
+            modal.addEventListener('hidden.bs.modal', function() { frame.removeAttribute('src'); });
         },
 
         /*-----------------------------------------------------
@@ -728,10 +737,12 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                 gsap.to(o, { v: to, duration: 2.2, ease: 'power2.out', onUpdate: function() { el.textContent = Math.round(o.v); }, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
             });
 
-            // works: section pins, scrolling moves the row one card at a time (both directions)
+            // works: desktop - section pins and scrolling moves the row one card at a time (both directions);
+            // tablet / phone - the row is a normal swipeable strip, so the section is only as tall as its content
             var track = $('.hs3_wk_track'), cards = $$('.hs3_wk_card');
             if (track && cards.length > 1) {
                 var N = cards.length, cur = $('.js-wk-cur'), bar = $('.js-wk-bar'), active = -1;
+                var stage = $('.hs3_wk_stage'), hint = $('.hs3_works .hs3_wk_hint');
                 var step = function() { return cards[1].offsetLeft - cards[0].offsetLeft; };
                 var setActive = function(i) {
                     if (i === active) { return; }
@@ -741,22 +752,40 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                     gsap.fromTo(cur, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .6, ease: 'expo.out', overwrite: true });
                 };
                 setActive(0);
-                gsap.timeline({
-                    scrollTrigger: {
-                        trigger: '.hs3_works',
-                        start: 'top top',
-                        end: function() { return '+=' + Math.round(window.innerHeight * .75 * (N - 1)); },
-                        pin: true,
-                        scrub: .6,
-                        anticipatePin: 1,
-                        invalidateOnRefresh: true,
-                        snap: { snapTo: 1 / (N - 1), duration: { min: .25, max: .7 }, delay: .05, ease: 'power2.inOut' },
-                        onUpdate: function(self) {
-                            setActive(Math.round(self.progress * (N - 1)));
-                            gsap.set(bar, { scaleX: self.progress });
+                var mm = gsap.matchMedia();
+                mm.add('(min-width: 992px)', function() {
+                    gsap.timeline({
+                        scrollTrigger: {
+                            trigger: '.hs3_works',
+                            start: 'top top',
+                            end: function() { return '+=' + Math.round(window.innerHeight * .75 * (N - 1)); },
+                            pin: true,
+                            scrub: .6,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true,
+                            snap: { snapTo: 1 / (N - 1), duration: { min: .25, max: .7 }, delay: .05, ease: 'power2.inOut' },
+                            onUpdate: function(self) {
+                                setActive(Math.round(self.progress * (N - 1)));
+                                gsap.set(bar, { scaleX: self.progress });
+                            }
                         }
-                    }
-                }).to(track, { x: function() { return -step() * (N - 1); }, ease: 'none' });
+                    }).to(track, { x: function() { return -step() * (N - 1); }, ease: 'none' });
+                });
+                mm.add('(max-width: 991px)', function() {
+                    var onScroll = function() {
+                        var max = stage.scrollWidth - stage.clientWidth, p = max > 0 ? stage.scrollLeft / max : 0;
+                        setActive(Math.round(stage.scrollLeft / step()));
+                        gsap.set(bar, { scaleX: p });
+                    };
+                    stage.addEventListener('scroll', onScroll, { passive: true });
+                    if (hint) { hint.textContent = 'Swipe'; }
+                    onScroll();
+                    return function() {
+                        stage.removeEventListener('scroll', onScroll);
+                        stage.scrollLeft = 0;
+                        if (hint) { hint.textContent = 'Scroll'; }
+                    };
+                });
             }
 
             // process + journal
@@ -769,12 +798,16 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                     return { y: d * 20, scale: 1 - d * .05, rotation: (d % 2 ? 1 : -1) * d * 1.8, autoAlpha: d > 3 ? 0 : 1 - d * .2 };
                 };
                 dkCards.forEach(function(c, k) { gsap.set(c, Object.assign({ zIndex: dkN - k }, dkPose(k))); });
+                var dkPrev = $('.js-dk-prev', dk), dkNext = $('.js-dk-next', dk);
+                var dkEnds = function(i) { dkPrev.disabled = i === 0; dkNext.disabled = i === dkN - 1; };
                 var dkSet = function(i) {
                     if (i === dkAct) { return; }
                     dkAct = i;
                     dkInfo.forEach(function(e, k) { e.classList.toggle('is-on', k === i); });
                     dkCtr.textContent = ('0' + (i + 1)).slice(-2);
+                    dkEnds(i);
                 };
+                dkEnds(0);
                 var dkTl = gsap.timeline({
                     scrollTrigger: {
                         trigger: dk, start: 'top top',
@@ -784,6 +817,14 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                         onUpdate: function(s) { dkSet(Math.round(s.progress * (dkN - 1))); gsap.set(dkBar, { scaleX: s.progress }); }
                     }
                 });
+                // prev / next buttons scroll to the matching point of the pinned scroll
+                var dkGo = function(i) {
+                    i = Math.max(0, Math.min(dkN - 1, i));
+                    var st = dkTl.scrollTrigger, y = st.start + (st.end - st.start) * (i / (dkN - 1));
+                    if (self.lenis) { self.lenis.scrollTo(y, { duration: 1.1 }); } else { window.scrollTo({ top: y, behavior: 'smooth' }); }
+                };
+                dkPrev.addEventListener('click', function() { dkGo(dkAct - 1); });
+                dkNext.addEventListener('click', function() { dkGo(dkAct + 1); });
                 for (var di = 0; di < dkN - 1; di++) {
                     dkTl.to(dkCards[di], { xPercent: -125, yPercent: -6, rotation: -16, autoAlpha: 0, duration: 1, ease: 'power1.in' }, di);
                     for (var dj = di + 1; dj < dkN; dj++) {

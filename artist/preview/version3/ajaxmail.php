@@ -1,7 +1,7 @@
 <?php
 // Contact form handler. Edit the two addresses below before going live.
-$to_email   = 'hello@yourdomain.com';
-$from_email = 'no-reply@yourdomain.com';
+$to_email   = 'support@pixelnx.com';
+$from_email = 'support@pixelnx.com';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $clean = function ($key) {
