@@ -1,0 +1,67 @@
+/* Artist landing page - banner section (design stage, not responsive yet).
+   Everything is positioned on a fixed 1672 x 941 stage, the same size as the design. */
+:root {
+	--cream: #FDEEE1;
+	--ink: #0B0B0B;
+	--muted: #5C554E;
+	--orange: #EE4A1C;
+	--orange-2: #F26A2E;
+	--blue: #1B3BD1;
+	--line: rgba(11, 11, 11, .10);
+	--font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--cream); }
+body { font-family: var(--font); color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.fit { position: relative; width: 100%; height: 941px; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; overflow: hidden; background: var(--cream); }
+.pane { position: absolute; top: 0; width: 1672px; height: 941px; }
+.pane.l { left: 0; z-index: 3; }
+.pane.r { right: 0; z-index: 2; }
+.bgp { position: absolute; top: 0; height: 941px; z-index: 1; background: url(../img/banner/bg.jpg) no-repeat; background-size: 1672px 941px; }
+.bgp.bgl { left: 0; width: 800px; background-position: 0 0; }
+.bgp.bgm { left: 800px; right: 872px; background: url(../img/banner/bg-gap.png) 0 0 / 100% 941px no-repeat; }
+.bgp.bgr { right: 0; width: 872px; background-position: -800px 0; }
+.layer { position: absolute; inset: 0; width: 1672px; height: 941px; pointer-events: none; }
+
+/* thin guide lines of the design */
+.grid-v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.grid-h { position: absolute; height: 1px; background: var(--line); }
+
+/* header */
+.head { position: absolute; left: 0; top: 0; width: 1672px; height: 89px; z-index: 5; }
+.logo { position: absolute; left: 127px; top: 14px; font-size: 52px; font-weight: 800; letter-spacing: -.045em; line-height: 62px; }
+.logo i { color: var(--orange); font-style: normal; }
+.nav { position: absolute; top: 0; left: 0; height: 89px; }
+.nav a { position: absolute; top: 0; height: 89px; line-height: 89px; font-size: 19.5px; font-weight: 500; letter-spacing: -.005em; transform: translateX(-50%); white-space: nowrap; }
+.nav a.on { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.buy {
+	position: absolute; left: 1394px; top: 18px; width: 216px; height: 55px; border-radius: 28px;
+	background: #000; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px;
+	font-size: 19.5px; font-weight: 600;
+}
+.buy svg { width: 15px; height: 15px; }
+
+/* headline block */
+.big { position: absolute; left: 68px; top: 133px; font-size: 262px; font-weight: 800; letter-spacing: -.062em; line-height: 1; z-index: 3; }
+.swirl { position: absolute; left: 130px; top: 340px; width: 540px; height: auto; z-index: 4; pointer-events: none; }
+.sub { position: absolute; left: 77px; top: 408px; font-size: 77px; font-weight: 800; letter-spacing: -.048em; line-height: 72px; z-index: 3; }
+.lead { position: absolute; left: 80px; top: 562px; width: 620px; font-size: 22.5px; line-height: 32px; color: var(--muted); font-weight: 400; z-index: 3; }
+.btn {
+	position: absolute; top: 658px; height: 67px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 12px;
+	font-size: 22.5px; font-weight: 700; z-index: 3; letter-spacing: -.01em;
+}
+.btn svg { width: 20px; height: 20px; }
+.btn.fill { left: 80px; width: 313px; background: var(--orange); color: #fff; }
+.btn.line { left: 416px; width: 273px; border: 2.5px solid var(--ink); color: var(--ink); }
+
+/* features row */
+.feat { position: absolute; top: 805px; display: flex; align-items: center; gap: 22px; z-index: 3; }
+.feat svg { width: 56px; height: 56px; flex: none; }
+.feat b { font-size: 26px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; }
+.feat-div { position: absolute; top: 812px; width: 1px; height: 68px; background: rgba(11, 11, 11, .14); z-index: 3; }
+
+/* device mock-up (laptop + two tablets in one picture) */
+.mockup { position: absolute; left: 690px; top: 205px; width: 760px; height: auto; z-index: 2; filter: drop-shadow(0 30px 34px rgba(60, 25, 0, .28)); }

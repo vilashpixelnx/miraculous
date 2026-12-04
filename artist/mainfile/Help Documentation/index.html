@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist Documentation</title>
+<meta name="description" content="Help documentation for Artist - Digital Artist and Illustrator Portfolio HTML Template: setup, versions, customisation, change log and support.">
+<meta name="author" content="Kamlesh Yadav">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/doc.css">
+</head>
+<body>
+
+<header class="topbar">
+	<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+	<a class="brand" href="#top"><span class="brand-mark">A</span>Artist <small>Documentation</small></a>
+	<nav class="top-links" aria-label="Quick links">
+		<a class="hide-sm" href="#versions">Versions</a>
+		<a class="hide-sm" href="#changelog">Change log</a>
+		<button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark theme">Light / Dark</button>
+		<a class="cta" href="#support">Support</a>
+	</nav>
+</header>
+
+<div class="layout" id="top">
+	<aside class="sidebar" id="sidebar" aria-label="Documentation menu">
+		<h5>Start here</h5>
+		<a href="#welcome">Welcome</a>
+		<a href="#quick-start">Quick start</a>
+		<a href="#versions">Choose your version</a>
+		<a href="#package">Package folders</a>
+		<h5>Versions</h5>
+		<a href="#v1">Version 1 <span class="badge soft">Sketch</span></a>
+		<a href="#v2">Version 2 <span class="badge">New</span></a>
+		<h5>Guides</h5>
+		<a href="#images">Placeholder images</a>
+		<a href="#contact-form">Contact form</a>
+		<a href="#bootstrap">Bootstrap 2 or 5?</a>
+		<a href="#faq">Troubleshooting</a>
+		<h5>More</h5>
+		<a href="#changelog">Change log</a>
+		<a href="#credits">Sources and credits</a>
+		<a href="#support">Support</a>
+	</aside>
+
+	<main>
+
+		<!-- WELCOME -->
+		<section id="welcome">
+			<div class="hero">
+				<div>
+					<span class="badge">Updated 3 December 2026</span>
+					<h1>Artist <em>Portfolio</em> HTML Template</h1>
+					<p class="lead">Two complete portfolio designs for artists, illustrators and designers in one download, on Bootstrap 2 and Bootstrap 5. Open a folder, replace the demo content with yours and publish.</p>
+					<div class="chips">
+						<a class="chip" href="#quick-start">Quick start</a>
+						<a class="chip" href="#versions">Pick a version</a>
+						<a class="chip" href="#v2">What is new: Version 2</a>
+						<a class="chip" href="#support">Get help</a>
+					</div>
+				</div>
+				<img class="hero-shot" src="assets/screens/v2-index.jpg" width="1200" height="750" alt="Artist Version 2 home page">
+			</div>
+
+			<p>Thank you for purchasing Artist. This page explains what is inside the package, how to start, how each version is built and how to change colours, fonts and images. If something is not covered here, see <a href="#support">Support</a>.</p>
+
+			<div class="grid cols-3">
+				<div class="card"><h4>2 designs</h4><p>Version 1 is the hand-drawn Sketch design. Version 2 is the new dark, animated design. Each one is a complete, stand-alone website.</p></div>
+				<div class="card"><h4>2 Bootstrap builds</h4><p>Version 1 comes on Bootstrap 2 and on Bootstrap 5. Version 2 is built on Bootstrap 5.</p></div>
+				<div class="card"><h4>Working pages</h4><p>Home, About, Services, Portfolio, Blog, Contact, Search and a 404 page, with a working contact form.</p></div>
+			</div>
+		</section>
+
+		<!-- QUICK START -->
+		<section id="quick-start">
+			<h2>Quick start</h2>
+			<ol class="steps">
+				<li><div><strong>Choose a design.</strong> Look at the <a href="#versions">version overview</a> and decide which design and which Bootstrap version you want.</div></li>
+				<li><div><strong>Open it.</strong> Go to <code>html/bootstrap5/version2/</code> (for example) and open <code>index.html</code> in your browser. No installation or build step is needed.</div></li>
+				<li><div><strong>Upload it.</strong> Copy only the folder you chose to your web server (FTP or hosting file manager). Every version has its own files, so you can delete the others.</div></li>
+				<li><div><strong>Make it yours.</strong> Change colours, texts and images. See the section of your version below.</div></li>
+			</ol>
+			<div class="note tip"><p><strong>Good to know:</strong> the demo photos and paintings are placeholders loaded from the internet (<code>dummyimage.com</code>), so they appear only when you are online. Logo, icons, sketch frames and the code files are inside the package. See <a href="#images">Placeholder images</a>.</p></div>
+		</section>
+
+		<!-- VERSIONS OVERVIEW -->
+		<section id="versions">
+			<h2>Choose your version</h2>
+			<p class="lead">Both versions have the same kind of pages: home, about, services, portfolio, blog, contact, search and error. They differ in design, in the Bootstrap version and in how they are built.</p>
+
+			<div class="grid cols-2">
+				<a class="card vcard" href="#v1">
+					<img src="assets/screens/v1-index.jpg" width="1200" height="750" loading="lazy" alt="Version 1 home page, sketch design">
+					<div class="body"><span class="badge soft">Sketch &middot; 10 pages</span><h3>Version 1</h3><p>Hand-drawn sketch design on a paper background, with brush frames and a slider. Bootstrap 2 and Bootstrap 5.</p></div>
+				</a>
+				<a class="card vcard" href="#v2">
+					<img src="assets/screens/v2-index.jpg" width="1200" height="750" loading="lazy" alt="Version 2 home page, dark design">
+					<div class="body"><span class="badge">New &middot; 11 pages</span><h3>Version 2</h3><p>Dark editorial design with a layered animated banner, smooth scrolling and a custom cursor. Bootstrap 5.3, no jQuery.</p></div>
+				</a>
+			</div>
+
+			<div class="table-wrap" style="margin-top:22px">
+				<table>
+					<thead><tr><th>&nbsp;</th><th>Version 1</th><th>Version 2</th></tr></thead>
+					<tbody>
+						<tr><td>Style</td><td>Light, hand-drawn sketch</td><td>Dark, editorial</td></tr>
+						<tr><td>Pages</td><td>10</td><td>11</td></tr>
+						<tr><td>Bootstrap 2 folder</td><td>Yes (2.3.2)</td><td>No</td></tr>
+						<tr><td>Bootstrap 5 folder</td><td>Yes (5.1.3)</td><td>Yes (5.3.3)</td></tr>
+						<tr><td>jQuery</td><td>Yes (1.11 in the Bootstrap 2 folder, 3.4 in the Bootstrap 5 folder)</td><td>No</td></tr>
+						<tr><td>Slider and animation</td><td>bxSlider (Bootstrap 2), Swiper (Bootstrap 5)</td><td>GSAP, ScrollTrigger and Lenis</td></tr>
+						<tr><td>Main font</td><td>Cabin Sketch</td><td>Playfair Display and Plus Jakarta Sans</td></tr>
+						<tr><td>Icons</td><td>PNG icons, Font Awesome 4.7 (Bootstrap 5 folder)</td><td>Inline SVG icons</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="note"><p><strong>Looks the same in both builds.</strong> The Bootstrap 2 folder and the Bootstrap 5 folder of Version 1 show the same sketch design. Only the Bootstrap version underneath is different. Not sure which to use? See <a href="#bootstrap">Bootstrap 2 or 5?</a></p></div>
+		</section>
+
+		<!-- PACKAGE -->
+		<section id="package">
+			<h2>Package folders</h2>
+<pre><code>Help Documentation/     this documentation
+html/
+  bootstrap2/           Version 1, sketch design   (Bootstrap 2.3.2)
+  bootstrap5/
+    version1/           Version 1, sketch design   (Bootstrap 5.1.3)
+    version2/           Version 2, dark design     (Bootstrap 5.3.3)</code></pre>
+			<p>Inside a version folder you find the HTML pages and the files they use:</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Where</th><th>bootstrap2</th><th>bootstrap5/version1</th><th>bootstrap5/version2</th></tr></thead>
+					<tbody>
+						<tr><td>HTML pages</td><td><code>*.html</code></td><td><code>*.html</code></td><td><code>*.html</code></td></tr>
+						<tr><td>Styles</td><td><code>css/</code></td><td><code>assets/css/</code></td><td><code>assets/css/</code> and <code>assets/css/vendor/</code></td></tr>
+						<tr><td>Scripts</td><td><code>js/</code></td><td><code>assets/js/</code></td><td><code>assets/js/</code> and <code>assets/js/vendor/</code></td></tr>
+						<tr><td>Images and icons</td><td><code>images/</code></td><td><code>assets/images/</code></td><td><code>assets/images/</code></td></tr>
+						<tr><td>Fonts</td><td>Google Fonts (online)</td><td><code>assets/fonts/</code> (icons) and Google Fonts (online)</td><td><code>assets/fonts/</code></td></tr>
+						<tr><td>Contact form</td><td><code>contact-submit.php</code></td><td><code>ajaxmail.php</code></td><td><code>ajaxmail.php</code></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- VERSION 1 -->
+		<section id="v1">
+			<div class="vhead"><h2>Version 1</h2><span class="badge soft">Sketch</span><span class="badge soft">10 pages</span></div>
+			<p class="lead">A hand-drawn design on a light paper background: sketchy brush frames around every picture, a big slider on the home page and a handwriting style font.</p>
+			<dl class="kv">
+				<dt>Location</dt><dd><code>html/bootstrap2/</code> and <code>html/bootstrap5/version1/</code></dd>
+				<dt>Open</dt><dd><code>index.html</code></dd>
+				<dt>Built with (Bootstrap 2)</dt><dd>Bootstrap 2.3.2, jQuery 1.11.3, bxSlider 4.2, MixItUp 1.4, Modernizr</dd>
+				<dt>Built with (Bootstrap 5)</dt><dd>Bootstrap 5.1.3, jQuery 3.4, Swiper 4.5, Magnific Popup 1.1, MixItUp, animate.css, Font Awesome 4.7</dd>
+				<dt>Font</dt><dd>Cabin Sketch, loaded from Google Fonts (needs an internet connection)</dd>
+				<dt>Text colours</dt><dd><code>#000</code> headings and lines, <code>#737373</code> body text</dd>
+			</dl>
+			<div class="shots">
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v1-index.jpg" width="1200" height="750" loading="lazy" alt="Version 1 home page"><figcaption><b>index.html</b> &middot; Home: slider, services, latest portfolio, blog and clients.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v1-about.jpg" width="1200" height="750" loading="lazy" alt="Version 1 about page"><figcaption><b>about.html</b> &middot; About the artist and the team.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v1-portfolio.jpg" width="1200" height="750" loading="lazy" alt="Version 1 portfolio page"><figcaption><b>portfolio.html</b> &middot; Portfolio grid with category filter.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v1-blog.jpg" width="1200" height="750" loading="lazy" alt="Version 1 blog page"><figcaption><b>blog.html</b> &middot; Blog list with large pictures.</figcaption></figure>
+			</div>
+
+			<h3>Pages</h3>
+			<p>The Bootstrap 2 and the Bootstrap 5 folder have the same 10 pages. Only three file names are different.</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Page (Bootstrap 2 / Bootstrap 5 folder)</th><th>What it shows</th></tr></thead>
+					<tbody>
+						<tr><td>index.html</td><td>Home page</td></tr>
+						<tr><td>about.html</td><td>About and team</td></tr>
+						<tr><td>services.html</td><td>Services and skills</td></tr>
+						<tr><td>portfolio.html</td><td>Portfolio grid with filter</td></tr>
+						<tr><td>single_portfolio.html / single-portfolio.html</td><td>Portfolio item</td></tr>
+						<tr><td>blog.html</td><td>Blog list</td></tr>
+						<tr><td>blog_post.html / single-blog.html</td><td>Blog post</td></tr>
+						<tr><td>contact.html</td><td>Contact form and map</td></tr>
+						<tr><td>search.html</td><td>Search page</td></tr>
+						<tr><td>404_error.html / error.html</td><td>Error page</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h3>Change the colours and the look</h3>
+			<p>Most of the sketch look comes from PNG pictures (paper background, brush frames, masks and icons) in the <em>images</em> folder. Text colours are written directly in the style file (no variables):</p>
+<pre><code>#000      headings, lines and buttons
+#737373   body text</code></pre>
+			<p>Open <code>css/style.css</code> (Bootstrap 2 folder) or <code>assets/css/style.css</code> (Bootstrap 5 folder) and use <em>Find and replace</em>. To change the frames or the paper pattern, replace the PNG files with new ones of the same name and size.</p>
+			<div class="note"><p><strong>Tip.</strong> The logo is <code>images/logo.png</code>. Replace it with your own logo and keep the same height.</p></div>
+
+			<h3>Font</h3>
+			<p>The handwriting font <em>Cabin Sketch</em> is loaded online from Google Fonts. If your site must work offline, download the font from Google Fonts, put it in a <em>fonts</em> folder and point the <code>@font-face</code> rule (<code>assets/css/font.css</code> in the Bootstrap 5 folder, a <code>&lt;link&gt;</code> in the head of each page in the Bootstrap 2 folder) to your file.</p>
+		</section>
+
+		<!-- VERSION 2 -->
+		<section id="v2">
+			<div class="vhead"><h2>Version 2</h2><span class="badge">New</span><span class="badge soft">11 pages</span></div>
+			<p class="lead">A dark, editorial portfolio for digital artists and illustrators: a layered animated banner, smooth scrolling, a custom cursor and large painting cards. Plain JavaScript, Bootstrap 5.3.3 and no jQuery.</p>
+			<dl class="kv">
+				<dt>Location</dt><dd><code>html/bootstrap5/version2/</code> (Bootstrap 5 only)</dd>
+				<dt>Open</dt><dd><code>index.html</code></dd>
+				<dt>Built with</dt><dd>Bootstrap 5.3.3 (grid, menu and pop-ups), GSAP 3.12.5 with ScrollTrigger, Lenis smooth scroll. Everything is included, no CDN is needed.</dd>
+				<dt>Fonts</dt><dd>Playfair Display and Plus Jakarta Sans (files in <code>assets/fonts/</code>, loaded by <code>font.css</code>)</dd>
+				<dt>Accent colour</dt><dd><code>#ff7b61</code> (coral) on a <code>#0a0a0c</code> background</dd>
+				<dt>Browsers</dt><dd>Latest Chrome, Edge, Firefox and Safari (desktop and mobile). Internet Explorer is not supported.</dd>
+			</dl>
+			<div class="shots">
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v2-index.jpg" width="1200" height="750" loading="lazy" alt="Version 2 home page"><figcaption><b>index.html</b> &middot; Home: layered banner, about, works, services, process, journal and prints.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v2-about.jpg" width="1200" height="750" loading="lazy" alt="Version 2 about page"><figcaption><b>about.html</b> &middot; The artist, numbers and the story.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v2-works.jpg" width="1200" height="750" loading="lazy" alt="Version 2 selected works page"><figcaption><b>works.html</b> &middot; Selected works as an expanding panel gallery.</figcaption></figure>
+				<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="assets/screens/v2-blog.jpg" width="1200" height="750" loading="lazy" alt="Version 2 blog post page"><figcaption><b>single-blog.html</b> &middot; Blog post with search and categories.</figcaption></figure>
+			</div>
+
+			<h3>Features</h3>
+			<ul>
+				<li>11 HTML5 pages: Home, About, Services, Portfolio (with category filter), Selected Works, Single Portfolio, Blog, Single Blog, Contact, Search (live results) and 404 error.</li>
+				<li>Layered banner (painting, moon, castle, ribbon and smoke) that moves with the mouse, plus a showreel pop-up.</li>
+				<li>Loading screen, smooth scrolling and scroll animations (GSAP and Lenis).</li>
+				<li>Custom cursor and magnetic buttons on desktop. They switch off by themselves on touch devices.</li>
+				<li>Prints section with a picture viewer, price and size on the home page.</li>
+				<li>Slide-in menu (Bootstrap offcanvas) and a working contact form.</li>
+				<li>Fully responsive. Animations are reduced for visitors who ask their device for less motion.</li>
+			</ul>
+
+			<h3>Pages</h3>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Page</th><th>What it shows</th></tr></thead>
+					<tbody>
+						<tr><td>index.html</td><td>Home page</td></tr>
+						<tr><td>about.html</td><td>About the artist, numbers and journey</td></tr>
+						<tr><td>services.html</td><td>Services and the working process</td></tr>
+						<tr><td>portfolio.html, single-portfolio.html</td><td>Portfolio grid with filter and a project page</td></tr>
+						<tr><td>works.html</td><td>Selected works gallery</td></tr>
+						<tr><td>blog.html, single-blog.html</td><td>Blog list and post</td></tr>
+						<tr><td>contact.html</td><td>Contact form</td></tr>
+						<tr><td>search.html</td><td>Search with live results</td></tr>
+						<tr><td>error.html</td><td>404 error page</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h3>Files used</h3>
+<pre><code>assets/
+  css/    font.css  style.css
+          vendor/  bootstrap.min.css  lenis.css
+  js/     custom.js
+          vendor/  bootstrap.bundle.min.js  gsap.min.js  ScrollTrigger.min.js  lenis.min.js
+  fonts/  Playfair Display and Plus Jakarta Sans files
+  images/ favicon, logo files and a few decorative pictures
+ajaxmail.php   contact form handler</code></pre>
+
+			<h3>HTML structure</h3>
+<pre><code>&lt;head&gt;
+	&lt;meta charset="utf-8"&gt;
+	&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+	&lt;title&gt;Artist&lt;/title&gt;
+	&lt;link rel="icon" href="assets/images/favicon.ico"&gt;
+	&lt;link rel="stylesheet" href="assets/css/font.css"&gt;
+	&lt;link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css"&gt;
+	&lt;link rel="stylesheet" href="assets/css/vendor/lenis.css"&gt;
+	&lt;link rel="stylesheet" href="assets/css/style.css"&gt;
+&lt;/head&gt;
+...
+&lt;!-- before &lt;/body&gt; --&gt;
+&lt;script src="assets/js/vendor/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/vendor/gsap.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/vendor/ScrollTrigger.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/vendor/lenis.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/custom.js"&gt;&lt;/script&gt;</code></pre>
+
+			<h3>Change the colours</h3>
+			<p>The main colours and fonts are CSS variables at the top of <code>assets/css/style.css</code> (section "1. Global CSS"). Change them in one place:</p>
+<pre><code>:root {
+	--hs-bg: #0a0a0c;                     /* page background */
+	--hs-bg-2: #111115;                   /* panels */
+	--hs-text: #ffffff;                   /* text */
+	--hs-muted: rgba(255, 255, 255, .62); /* soft text */
+	--hs-line: rgba(255, 255, 255, .14);  /* lines and borders */
+	--hs-accent: #ff7b61;                 /* main accent colour */
+	--hs-accent-2: #ff5a3c;               /* accent, darker */
+	--hs-head: 'Playfair Display', Georgia, serif;
+	--hs-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}</code></pre>
+			<div class="note"><p><strong>Tip.</strong> Glows and gradients write the coral colour as <code>rgb()</code> values. After changing <code>--hs-accent</code>, search the file for <code>255, 123, 97</code> to find and update them too.</p></div>
+
+			<h3>Fonts</h3>
+			<p>Font files are in <code>assets/fonts/</code> and loaded by <code>assets/css/font.css</code>. To use another font, add its file and an <code>@font-face</code> rule there, then change <code>--hs-head</code> or <code>--hs-body</code>.</p>
+
+			<h3>CSS table of contents (style.css)</h3>
+<pre><code> 1. Global CSS        6. Side Social       11. Process         16. Modal
+ 2. Preloader         7. Banner            12. Journal         17. Responsive
+ 3. Custom Cursor     8. Marquee           13. Services
+ 4. Buttons           9. About             14. Testimonials
+ 5. Header &amp; Menu    10. Works            15. Footer</code></pre>
+		</section>
+
+		<!-- IMAGES -->
+		<section id="images">
+			<h2>Placeholder images</h2>
+			<p>To keep the package small and free of third-party pictures, the photos, paintings, avatars and banners are placeholders from <a href="https://dummyimage.com/">dummyimage.com</a>. They need an internet connection to show. Replace the <code>src</code> of the image with your own file and keep the same size or ratio.</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Used for</th><th>Placeholder size</th></tr></thead>
+					<tbody>
+						<tr><td>Version 1: slider and blog pictures (Bootstrap 5 folder)</td><td>1006 x 427</td></tr>
+						<tr><td>Version 1: slider and blog pictures (Bootstrap 2 folder)</td><td>940 x 430</td></tr>
+						<tr><td>Version 1: portfolio items</td><td>300 x 300</td></tr>
+						<tr><td>Version 1: small thumbnails</td><td>150 x 150</td></tr>
+						<tr><td>Version 1: about and services picture</td><td>365 x 365 (Bootstrap 5), 380 x 380 (Bootstrap 2)</td></tr>
+						<tr><td>Version 1: client logos</td><td>180 x 150 (Bootstrap 2), 143 x 36 to 176 x 46 (Bootstrap 5)</td></tr>
+						<tr><td>Version 2: paintings in works and portfolio</td><td>900 x 1200 and 500 x 667</td></tr>
+						<tr><td>Version 2: work gallery</td><td>750 x 696</td></tr>
+						<tr><td>Version 2: inner page banner background</td><td>1774 x 887</td></tr>
+						<tr><td>Version 2: about picture (arch)</td><td>1086 x 1448</td></tr>
+						<tr><td>Version 2: home banner layers</td><td>1448 x 1086 (artist), 1166 x 941 (castle), 1100 x 1005 (moon), 1800 x 600 (ribbon)</td></tr>
+						<tr><td>Version 2: process, stats, steps and rules illustrations</td><td>between 290 x 300 and 570 x 480, see the HTML</td></tr>
+						<tr><td>Version 2: avatars</td><td>200 x 200</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>To find every placeholder, search the version folder for <code>dummyimage.com</code>. Logo, favicon, icons and the sketch frames of Version 1 are real files. In Version 2 these real files are included: the favicon, the brush stroke under the page banner, the smoke and cloud pictures of the banner and the flower picture in the About and Process sections.</p>
+			<div class="note"><p><strong>Version 2 banner.</strong> The home banner is made of transparent pictures stacked on top of each other. Use transparent PNG or WebP pictures of the same size for your own artwork, otherwise the layers will hide each other.</p></div>
+		</section>
+
+		<!-- CONTACT FORM -->
+		<section id="contact-form">
+			<h2>Contact form</h2>
+			<p>The contact form sends an email with PHP, so it works only on a web server with PHP (not when you open the file from your computer). Before going live, set your own email address in the PHP file of your version:</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Version</th><th>File</th><th>What to change</th></tr></thead>
+					<tbody>
+						<tr><td>Version 1, Bootstrap 2</td><td><code>contact-submit.php</code></td><td><code>$to</code></td></tr>
+						<tr><td>Version 1, Bootstrap 5</td><td><code>ajaxmail.php</code></td><td><code>$toEmail</code> and <code>$fromEmail</code></td></tr>
+						<tr><td>Version 2</td><td><code>ajaxmail.php</code></td><td><code>$to_email</code> and <code>$from_email</code></td></tr>
+					</tbody>
+				</table>
+			</div>
+<pre><code>$to_email   = 'you@your-domain.com';   // where the messages arrive
+$from_email = 'no-reply@your-domain.com';   // sender shown on the email</code></pre>
+			<div class="note"><p><strong>Tip.</strong> Use a <em>from</em> address that belongs to your own domain. Many hosts block or send to spam the emails that use a different domain.</p></div>
+		</section>
+
+		<!-- BOOTSTRAP -->
+		<section id="bootstrap">
+			<h2>Bootstrap 2 or 5?</h2>
+			<div class="grid cols-2">
+				<div class="card">
+					<h4>Choose Bootstrap 2 if</h4>
+					<ul>
+						<li>your site already runs on Bootstrap 2,</li>
+						<li>you want Version 1 in an older project.</li>
+					</ul>
+					<p>Bootstrap 2 uses <code>span*</code> columns (for example <code>span12</code>) and runs with jQuery 1.11.</p>
+				</div>
+				<div class="card">
+					<h4>Choose Bootstrap 5 if</h4>
+					<ul>
+						<li>you start a new project (recommended),</li>
+						<li>you want Version 2.</li>
+					</ul>
+					<p>Bootstrap 5 uses <code>col-*</code> columns and <code>data-bs-*</code> attributes, for example <code>data-bs-toggle</code>.</p>
+				</div>
+			</div>
+			<div class="note"><p><strong>Do not mix them.</strong> If you copy a part of a page from one folder to the other, change the grid classes and the attributes too, otherwise the layout and the pop-ups will not work.</p></div>
+		</section>
+
+		<!-- FAQ -->
+		<section id="faq">
+			<h2>Troubleshooting</h2>
+			<details>
+				<summary>The pictures do not show</summary>
+				<p>The demo pictures are loaded from <code>dummyimage.com</code> and need an internet connection. Replace them with your own images, see <a href="#images">Placeholder images</a>.</p>
+			</details>
+			<details>
+				<summary>Version 1: the text font looks plain</summary>
+				<p>The <em>Cabin Sketch</em> font is loaded from Google Fonts. Check your internet connection, or host the font yourself, see <a href="#v1">Version 1</a>.</p>
+			</details>
+			<details>
+				<summary>The contact form says the message could not be sent</summary>
+				<ul>
+					<li>The form needs a web server with PHP. It does not work when you open the page as a file on your computer.</li>
+					<li>Check the email addresses in the PHP file, see <a href="#contact-form">Contact form</a>.</li>
+					<li>Check that your hosting allows the PHP <code>mail()</code> function.</li>
+				</ul>
+			</details>
+			<details>
+				<summary>Version 2: the page looks empty for a moment</summary>
+				<p>This is the loading screen and the fade-in of the sections. It is part of the design.</p>
+			</details>
+			<details>
+				<summary>Version 2: the animations or the cursor do not work</summary>
+				<p>Check that the scripts at the end of the page are loaded in this order: Bootstrap, GSAP, ScrollTrigger, Lenis and then <code>custom.js</code>. Press <strong>F12</strong> and open the <em>Console</em> to see a "404" message if a file is missing. The custom cursor is shown only on devices with a mouse.</p>
+			</details>
+			<details>
+				<summary>A pop-up window or a menu does not open</summary>
+				<p>Check that the page uses the attributes of its Bootstrap version (see <a href="#bootstrap">Bootstrap 2 or 5?</a>) and that the Bootstrap script is still loaded at the end of the page.</p>
+			</details>
+			<details>
+				<summary>Do I need to upload every version?</summary>
+				<p>No. Upload only the folder you use. Each version is complete on its own.</p>
+			</details>
+		</section>
+
+		<!-- CHANGELOG -->
+		<section id="changelog" class="changelog">
+			<h2>Change log</h2>
+			<h3>3 December 2026 <span class="badge">Update</span></h3>
+			<div class="grid cols-2">
+				<div class="card">
+					<h4>New</h4>
+					<ul>
+						<li><strong>Version 2</strong> added: new dark design, Bootstrap 5.3.3, 11 pages, GSAP and Lenis animation, no jQuery.</li>
+						<li>This documentation was rewritten with a section for every version.</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h4>Package</h4>
+					<ul>
+						<li>New folder layout: <em>bootstrap2</em> and <em>bootstrap5</em> (with <em>version1</em> and <em>version2</em>).</li>
+						<li>Placeholder images are used instead of photos.</li>
+						<li>Contact form emails are now example addresses. Set your own, see <a href="#contact-form">Contact form</a>.</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h4>Version 1 (Bootstrap 2 and 5)</h4>
+					<ul>
+						<li>Footer brand logos replaced by placeholders.</li>
+						<li>Wrong page links fixed (blog, portfolio and error pages) and a link typo corrected.</li>
+						<li>Unused images and old files removed from the package.</li>
+					</ul>
+				</div>
+			</div>
+			<h3>23 April 2014 <span class="badge soft">Release</span></h3>
+			<p>First release (Version 1, Artist Sketch).</p>
+		</section>
+
+		<!-- CREDITS -->
+		<section id="credits">
+			<h2>Sources and credits</h2>
+			<p>I am happy to credit the following. Licences belong to their owners.</p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Name</th><th>Used in</th><th>Licence</th></tr></thead>
+					<tbody>
+						<tr><td><a href="https://getbootstrap.com/">Bootstrap</a></td><td>All versions (2.3.2, 5.1.3, 5.3.3)</td><td>MIT (5.x), Apache 2.0 (2.3.2)</td></tr>
+						<tr><td><a href="https://jquery.com/">jQuery</a></td><td>Version 1</td><td>MIT</td></tr>
+						<tr><td><a href="https://bxslider.com/">bxSlider</a> 4.2</td><td>Version 1, Bootstrap 2 folder (slider)</td><td>MIT</td></tr>
+						<tr><td><a href="https://swiperjs.com/">Swiper</a> 4.5</td><td>Version 1, Bootstrap 5 folder (slider)</td><td>MIT</td></tr>
+						<tr><td><a href="https://dimsemenov.com/plugins/magnific-popup/">Magnific Popup</a> 1.1</td><td>Version 1, Bootstrap 5 folder (picture viewer)</td><td>MIT</td></tr>
+						<tr><td>MixItUp 1.4</td><td>Version 1 (portfolio filter)</td><td>Free for non-commercial use (see mixitup.io)</td></tr>
+						<tr><td><a href="https://gsap.com/">GSAP</a> and ScrollTrigger 3.12</td><td>Version 2 (animation)</td><td>GreenSock standard licence</td></tr>
+						<tr><td><a href="https://lenis.darkroom.engineering/">Lenis</a></td><td>Version 2 (smooth scrolling)</td><td>MIT</td></tr>
+						<tr><td><a href="https://fontawesome.com/v4/">Font Awesome</a> 4.7</td><td>Version 1, Bootstrap 5 folder (icons)</td><td>Font: SIL OFL 1.1, CSS: MIT</td></tr>
+						<tr><td><a href="https://fonts.google.com/">Google Fonts</a>: Cabin Sketch, Playfair Display, Plus Jakarta Sans</td><td>Version 1, Version 2</td><td>SIL OFL 1.1</td></tr>
+						<tr><td><a href="https://dummyimage.com/">dummyimage.com</a></td><td>Placeholder images in all versions</td><td>Online service</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- SUPPORT -->
+		<section id="support">
+			<h2>Support</h2>
+			<div class="grid cols-2">
+				<div class="card">
+					<h4>Ask a question</h4>
+					<p>Email: <a href="mailto:support@pixelnx.com">support@pixelnx.com</a></p>
+					<p>Support desk: <a href="https://support.pixelnx.com/auth/registration">support.pixelnx.com</a> (create an account, then open a ticket).</p>
+				</div>
+				<div class="card">
+					<h4>Before you write</h4>
+					<ul>
+						<li>Name the <strong>version</strong> and the <strong>Bootstrap folder</strong> you use.</li>
+						<li>Tell us the page name and what you see.</li>
+						<li>Add a screenshot or the console message (F12), if you can.</li>
+					</ul>
+				</div>
+			</div>
+			<p>Support covers questions about how the template works and problems with its files. Custom changes and help with installing on your server are not part of item support (see the Envato Item Support Policy).</p>
+			<p>If you like this template, please rate it on your <em>Downloads</em> page. Thank you so much!</p>
+		</section>
+	</main>
+</div>
+
+<footer>
+	<p>Artist &ndash; Digital Artist &amp; Illustrator Portfolio HTML Template &middot; Created 23 April 2014 &middot; Updated 3 December 2026 &middot; By Kamlesh Yadav &middot; <a href="mailto:support@pixelnx.com">support@pixelnx.com</a></p>
+</footer>
+
+<script src="assets/js/doc.js"></script>
+</body>
+</html>
