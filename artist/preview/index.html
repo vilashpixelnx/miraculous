@@ -6,12 +6,20 @@
 <title>Artist - Creative Portfolio HTML Template</title>
 <meta name="description" content="A modern, elegant and fully responsive HTML template for artists, illustrators, painters and creative studios.">
 <link rel="icon" href="bootstrap5/version2/assets/images/favicon.png">
+<script>document.documentElement.classList.add('ld-on');</script>
+<noscript><style>#ld{display:none!important}html.ld-on{overflow:auto!important}</style></noscript>
 <link rel="stylesheet" href="landing/css/fonts.css">
 <link rel="stylesheet" href="landing/css/landing.css">
 <link rel="stylesheet" href="landing/css/sections.css">
 <link rel="stylesheet" href="landing/css/responsive.css">
+<link rel="stylesheet" href="landing/css/loader.css">
 </head>
 <body>
+
+<!-- loader: the logo is drawn like a pencil sketch -->
+<div id="ld" role="status" aria-label="Loading">
+	<div class="ld-sketch"><svg viewBox="0 0 440 150" aria-hidden="true"><text x="220" y="112">Artist<tspan>.</tspan></text></svg><div class="ld-num"><span data-ld-num>0</span>%</div></div>
+</div>
 
 <!-- sticky header: slides in after the hero has been scrolled past -->
 <header class="sh" id="sh">
@@ -108,11 +116,11 @@
 		<div class="demos">
 			<a class="dm" href="bootstrap5/version2/index.html" aria-label="Open Version 2, Dark &middot; Bootstrap 5.3">
 				<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="landing/img/demos/v2.jpg" alt="Version 2 home page, dark design" loading="lazy"><span class="newb"><i class="spark"></i>New</span><span class="view"><em>Live preview <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
-				<div class="cap"><div><small>01</small><b>Version 2</b><span>Dark design</span></div><i class="arr"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+				<div class="cap"><div><small>01</small><b>Version 1</b><span>Dark design</span></div><i class="arr"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
 			</a>
 			<a class="dm " href="bootstrap5/version1/index.html" aria-label="Open Version 1, Sketch &middot; Bootstrap 5.1">
 				<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="landing/img/demos/v1.jpg" alt="Version 1 home page, sketch design, Bootstrap 5" loading="lazy"><span class="view"><em>Live preview <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
-				<div class="cap"><div><small>02</small><b>Version 1</b><span>Sketch design</span></div><i class="arr"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+				<div class="cap"><div><small>02</small><b>Version 2</b><span>Sketch design</span></div><i class="arr"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
 			</a>
 		</div>
 	</div>
@@ -347,6 +355,29 @@
 	run(); window.addEventListener('resize', run);
 })();
 </script>
+<script>
+/* Scroll reveal for headings and cards */
+(function () {
+	if (!('IntersectionObserver' in window)) { return; }
+	var root = document.documentElement;
+	var heads = '.head-row, .kf-head, .rs h2, .rs .eyebrow, .sup-l, .buybox h3, .endx-h';
+	var cards = '.dm, .gc, .pa-grid, .ft, .kc, .buybox';
+	function tag(sel, kind) {
+		document.querySelectorAll(sel).forEach(function (el) {
+			var sibs = el.parentElement.querySelectorAll(':scope > ' + sel.split(',').map(function (x) { return x.trim(); }).filter(function (x) { return el.matches(x); })[0]);
+			el.setAttribute('data-rv', kind);
+			el.style.setProperty('--rd', (Math.min([].indexOf.call(sibs, el), 6) * 0.09) + 's');
+		});
+	}
+	tag(heads, 'head'); tag(cards, 'card');
+	root.classList.add('js-rv');
+	var io = new IntersectionObserver(function (en) {
+		en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+	}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+	document.querySelectorAll('[data-rv]').forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script src="landing/js/loader.js"></script>
 <script src="landing/js/pages.js"></script>
 <script src="landing/js/ui.js"></script>
 </body>

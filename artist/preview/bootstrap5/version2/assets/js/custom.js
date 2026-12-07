@@ -471,7 +471,7 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
         },
 
         /*-----------------------------------------------------
-            Preloader (counter -> split curtain -> intro)
+            Preloader (sketch logo + counter -> blur fade -> intro)
         -----------------------------------------------------*/
         preLoader: function() {
             var self = this;
@@ -483,8 +483,8 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
                 gsap.to(state, { v: 100, duration: .5, ease: 'power2.out', onUpdate: render, onComplete: reveal });
             };
             var render = function() {
-                count.textContent = Math.round(state.v);
-                gsap.set(line, { scaleX: state.v / 100 });
+                if (count) { count.textContent = Math.round(state.v); }
+                if (line) { gsap.set(line, { scaleX: state.v / 100 }); }
             };
 
             gsap.to(state, { v: 88, duration: 2, ease: 'power2.out', onUpdate: render, onComplete: function() { minDone = true; finish(); } });
@@ -495,10 +495,10 @@ Dependencies: GSAP 3, ScrollTrigger, Lenis, Bootstrap 5 (bundle)
             }
 
             function reveal() {
-                var tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
-                tl.to('.hs3_pre_inner', { yPercent: -30, autoAlpha: 0, duration: .8, ease: 'power3.in' }, '+=.15')
-                    .to('.hs3_pre_top', { yPercent: -100, duration: 1.1 }, '-=.2')
-                    .to('.hs3_pre_bottom', { yPercent: 100, duration: 1.1 }, '<')
+                // the loader blurs and fades away (no curtain opening from the middle)
+                var tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+                tl.to('.hs3_pre_inner', { autoAlpha: 0, filter: 'blur(14px)', scale: 1.06, duration: 1, delay: .35 })
+                    .to('.hs3_preloader', { autoAlpha: 0, duration: 1.1 }, '-=.7')
                     .set('.hs3_preloader', { display: 'none' })
                     .add(function() {
                         document.body.classList.remove('is-loading');

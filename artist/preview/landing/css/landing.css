@@ -65,3 +65,24 @@ a { color: inherit; text-decoration: none; }
 
 /* device mock-up (laptop + two tablets in one picture) */
 .mockup { position: absolute; left: 690px; top: 205px; width: 760px; height: auto; z-index: 2; filter: drop-shadow(0 30px 34px rgba(60, 25, 0, .28)); }
+
+/* hero button hover effects */
+.btn, .buy { overflow: hidden; isolation: isolate; transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, color .3s, background-color .3s, border-color .3s; }
+.btn svg, .buy svg { transition: transform .3s cubic-bezier(.2, .8, .2, 1), stroke .3s; }
+.btn.fill::before { content: ""; position: absolute; top: 0; left: -60%; z-index: -1; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: skewX(-20deg); transition: left .7s ease; }
+.btn.fill:hover { transform: translateY(-4px); box-shadow: 0 18px 32px -12px rgba(238, 74, 28, .7); }
+.btn.fill:hover::before { left: 130%; }
+.btn.fill:hover svg { transform: translate(3px, -3px); }
+.btn.line::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.btn.line:hover { transform: translateY(-4px); color: #fff; box-shadow: 0 16px 28px -14px rgba(11, 11, 11, .55); }
+.btn.line:hover::before { transform: scaleX(1); }
+.btn.line:hover svg { stroke: #fff; transform: rotate(-12deg) scale(1.1); }
+.buy:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 3px #fff, 0 16px 28px -8px rgba(11, 11, 11, .6); }
+.buy:hover svg { transform: translate(2px, -2px); }
+.btn:active, .buy:active { transform: translateY(-1px) scale(.98); }
+.btn:focus-visible, .buy:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn, .buy, .btn svg, .buy svg, .btn::before { transition: none; } }
+
+/* the left pane spans the whole stage and sat on top of the Buy button (right pane): let clicks pass through it, except on its links and buttons */
+.pane.l { pointer-events: none; }
+.pane.l a, .pane.l button { pointer-events: auto; }

@@ -32,7 +32,7 @@
 	.sub { position: static; order: 4; margin: 16px 24px 0; font-size: clamp(26px, 5.6vw, 48px); line-height: 1.08; }
 	.lead { position: static; order: 5; width: auto; max-width: 580px; margin: 18px 24px 0; font-size: 18px; line-height: 1.6; }
 	.btns { order: 6; display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 24px 0; }
-	.btn { position: static; width: auto; height: 56px; padding: 0 26px; font-size: 18px; }
+	.btn, .btn.fill, .btn.line { position: relative; left: auto; top: auto; width: auto; height: 56px; padding: 0 26px; font-size: 18px; }
 	.feats { order: 7; display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 32px 24px 44px; }
 	.feat { position: static; gap: 12px; }
 	.feat svg { width: 40px; height: 40px; }
