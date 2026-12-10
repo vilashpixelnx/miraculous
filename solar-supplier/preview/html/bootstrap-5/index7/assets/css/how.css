@@ -1,0 +1,57 @@
+/* Solar Supplier v7 - How it works (3 steps on cream, 1440x780 frame, matches the reference: slanted photo tops, overlapping panels) */
+.hw{--ku:min(calc(100vw/1440),calc(100vh/810));--e:cubic-bezier(.22,1,.36,1);--ink:#1e1b14;--sub:#3f3f39;--g1:#3f6b0e;--g2:#2f5d0a;--lime:#d8ee8e;--lime2:#e6f2b4;
+  position:relative;overflow:hidden;padding:0;color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(44% 36% at 50% 6%,rgba(255,255,255,.85),transparent 72%),linear-gradient(180deg,#fbf8ef 0%,#f7f2e6 100%)}
+.hw *{box-sizing:border-box}
+.hw-defs{position:absolute;width:0;height:0}
+.hw-stage{position:relative;width:calc(1440*var(--ku));height:calc(780*var(--ku));margin:calc(100px - 56*var(--ku)) auto calc(100px - 20*var(--ku))}
+.hw-stage>*{position:absolute}
+
+/* corner leaves (PNGs in assets/images/how/) */
+.hw-lfi{position:absolute;pointer-events:none;user-select:none;height:auto}
+.hw-tl{left:0;top:0;width:calc(340*var(--ku))}
+.hw-tr{right:0;top:0;width:calc(300*var(--ku))}
+.hw-bl{left:0;bottom:0;width:calc(200*var(--ku))}
+.hw-br{right:0;bottom:0;width:calc(280*var(--ku))}
+
+/* heading */
+.hw-top{left:0;right:0;top:calc(56*var(--ku));text-align:center}
+.hw-eyebrow{display:flex;align-items:center;justify-content:center;gap:calc(20*var(--ku));font-size:calc(17*var(--ku));font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+.hw-eyebrow i{width:calc(58*var(--ku));height:1.5px;background:var(--g1)}
+.hw-h{margin:calc(16*var(--ku)) 0 0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:calc(54*var(--ku));line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.hw-h em{font-style:normal;color:var(--g1)}
+.hw-sub{margin:calc(12*var(--ku)) 0 0;font-size:calc(19.5*var(--ku));color:#3a3a35}
+
+/* step cards: the photo has a slanted, rounded top; the white panel overlaps its bottom */
+.hw-card{top:calc(239*var(--ku));left:calc(var(--x)*var(--ku));width:calc(386*var(--ku));height:calc(404*var(--ku));transition:transform .6s var(--e)}
+.hw-card:hover{transform:translateY(calc(-6*var(--ku)))}
+.hw-card:before{content:"";position:absolute;left:calc(-4*var(--ku));right:calc(-4*var(--ku));top:calc(-4*var(--ku));height:calc(240*var(--ku));clip-path:url(#hwShape);background:#fff}
+.hw-ph{position:absolute;left:0;right:0;top:0;height:calc(270*var(--ku));clip-path:url(#hwShape);background:linear-gradient(135deg,#dfe8c6,#cfdcae)}
+.hw-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;transition:transform 1.4s var(--e);pointer-events:none}
+.hw-card:hover .hw-ph img{transform:scale(1.05)}
+.hw-pn{position:absolute;left:0;right:0;top:calc(230*var(--ku));height:calc(174*var(--ku));display:flex;gap:calc(18*var(--ku));padding:calc(20*var(--ku)) calc(22*var(--ku)) 0 calc(24*var(--ku));border-radius:calc(36*var(--ku));background:rgba(252,250,243,.98);border:calc(3.5*var(--ku)) solid #fff;box-shadow:0 calc(16*var(--ku)) calc(36*var(--ku)) rgba(63,107,14,.14),0 0 0 1px rgba(63,107,14,.06)}
+.hw-ic{flex:none;width:calc(68*var(--ku));height:calc(68*var(--ku));margin-top:calc(-2*var(--ku));display:grid;place-items:center;border-radius:50%;background:#e6f0b6;border:calc(2*var(--ku)) solid #fff;box-shadow:0 calc(5*var(--ku)) calc(12*var(--ku)) rgba(127,178,54,.28);transition:transform .6s var(--e)}
+.hw-ic svg{width:50%;height:50%;fill:none;stroke:var(--g1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hw-card:hover .hw-ic{transform:rotate(-8deg) scale(1.08)}
+.hw-pn h3{margin:0;font-size:calc(25*var(--ku));font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.hw-pn p{margin:calc(7*var(--ku)) 0 0;font-size:calc(17*var(--ku));line-height:1.42;color:var(--sub)}
+.hw-no{position:absolute;z-index:3;left:calc(22*var(--ku));top:calc(-10*var(--ku));width:calc(70*var(--ku));height:calc(70*var(--ku));display:grid;place-items:center;border-radius:50%;background:var(--lime2);color:var(--g1);font-size:calc(31*var(--ku));font-weight:600;box-shadow:0 0 0 calc(5*var(--ku)) rgba(255,255,255,.7),0 calc(10*var(--ku)) calc(22*var(--ku)) rgba(127,178,54,.26)}
+
+/* dashed arrows between the cards */
+.hw-arrow{top:calc(377*var(--ku));left:calc(var(--x)*var(--ku));width:calc(70*var(--ku));height:calc(29*var(--ku));fill:none;stroke:var(--g1);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hw-arrow path{stroke-dasharray:1;stroke-dashoffset:0}
+
+/* benefits bar */
+.hw-bar{left:calc(92*var(--ku));top:calc(676*var(--ku));width:calc(1254*var(--ku));height:calc(84*var(--ku));display:flex;align-items:center;border-radius:999px;background:linear-gradient(90deg,rgba(236,243,218,.95),rgba(242,246,228,.95));box-shadow:0 calc(14*var(--ku)) calc(34*var(--ku)) rgba(63,107,14,.1),0 0 0 1px rgba(63,107,14,.07)}
+.hw-bi{display:flex;align-items:center;gap:calc(16*var(--ku));padding:0 calc(34*var(--ku));height:calc(50*var(--ku));border-left:1px solid rgba(63,107,14,.2);font-size:calc(19*var(--ku));font-weight:600;white-space:nowrap}
+.hw-bi:first-child{border-left:0;padding-left:calc(36*var(--ku))}
+.hw-bi span{width:calc(56*var(--ku));height:calc(56*var(--ku));display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eef5d2);box-shadow:0 calc(4*var(--ku)) calc(12*var(--ku)) rgba(63,107,14,.14)}
+.hw-bi svg{width:50%;height:50%;fill:none;stroke:var(--g1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hw-cta{margin-left:auto;margin-right:calc(16*var(--ku));display:flex;align-items:center;gap:calc(12*var(--ku));height:calc(54*var(--ku));padding:0 calc(34*var(--ku));border-radius:999px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#f7f3ea;font-size:calc(19*var(--ku));font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 calc(10*var(--ku)) calc(22*var(--ku)) rgba(47,93,10,.3);transition:transform .4s var(--e),box-shadow .4s}
+.hw-cta svg{width:calc(20*var(--ku));height:calc(20*var(--ku));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--e)}
+.hw-cta:hover{transform:translateY(calc(-2*var(--ku)))}
+.hw-cta:hover svg{transform:translate(calc(3*var(--ku)),calc(-3*var(--ku)))}
+.hw a:focus-visible{outline:2px solid var(--g1);outline-offset:3px;border-radius:999px}
+
+.hw.pre .hw-rv,.hw.pre .hw-lfi{opacity:0}
+@media (prefers-reduced-motion:reduce){.hw,.hw *{transition:none!important}}

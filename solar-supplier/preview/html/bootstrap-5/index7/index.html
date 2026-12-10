@@ -15,87 +15,501 @@ Author: PixelNX
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="stylesheet" href="assets/css/hero.css">
     <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/reels.css">
+    <link rel="stylesheet" href="assets/css/kits.css">
+    <link rel="stylesheet" href="assets/css/kits2.css">
+    <link rel="stylesheet" href="assets/css/projects.css">
+    <link rel="stylesheet" href="assets/css/how.css">
+    <link rel="stylesheet" href="assets/css/calc.css">
+    <link rel="stylesheet" href="assets/css/quote.css">
 </head>
 
 <body>
-    <main class="hero">
-        <div class="layer sky">
-            <img id="skyM" alt="" src="assets/images/v7/sky-morning.webp">
-            <img id="skyN" alt="" src="assets/images/v7/sky-night.webp">
-        </div>
-        <div class="layer home">
-            <div class="set" id="setM">
-                <div class="layer ground"><img alt="" src="assets/images/v7/ground-morning.webp"></div>
-                <div class="stage"><img class="cut" alt="" src="assets/images/v7/house-morning.webp" style="left:13.1%;top:17.54%;width:73.98%"></div>
-            </div>
-            <div class="set is-on" id="setN">
-                <div class="layer ground"><img alt="" src="assets/images/v7/ground-night.webp"></div>
-                <div class="stage"><img class="cut" alt="" src="assets/images/v7/house-night.webp" style="left:13.17%;top:17.75%;width:73.31%"></div>
-            </div>
-        </div>
-        <div class="tilt"></div>
-        <canvas id="fog" aria-hidden="true"></canvas>
-        <div class="ui">
             <header class="bar">
                 <a class="logo" href="index.html" aria-label="Solar Supplier">
                     <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg>
                     Solar Supplier
                 </a>
-                <ul class="links">
-                    <li><a href="services.html">How It Works</a></li>
+                <ul class="links" id="navLinks">
+                    <li><a href="#how">How It Works</a></li>
                     <li><a href="blog.html">Our Cases</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#kits2">Shop</a></li>
                     <li><a href="blog.html">Resources</a></li>
+                    <li class="only-m"><a href="trade.html">Customers</a></li>
                 </ul>
-                <div class="side"><a href="trade.html">Customers</a><a class="cta" href="contact.html">Get an Instant Quote</a></div>
+                <div class="side"><a href="trade.html">Customers</a><a class="cta" href="contact.html"><span class="l">Get an Instant Quote</span><span class="s">Get a Quote</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
             </header>
-            <h1><span class="l1">$0 Electricity Bills</span><span><i>for the next</i> <span class="y">7 Years</span></span></h1>
+    <main class="hero">
+        <div class="layer sky">
+            <img id="skyM" alt="" src="assets/images/v7/banner/sky-gridon.webp">
+            <img id="skyN" alt="" src="assets/images/v7/banner/sky-gridoff.webp">
+        </div>
+        <div class="layer home">
+            <div class="set is-on" id="setM">
+                <div class="layer ground"><img alt="" src="assets/images/v7/banner/ground-gridon.webp"></div>
+                <div class="stage"><img class="cut" alt="" src="assets/images/v7/banner/house-morning.webp" style="left:28.1%;top:33.5%;width:44%"></div>
+            </div>
+            <div class="set" id="setN">
+                <div class="layer ground"><img alt="" src="assets/images/v7/banner/ground-gridoff.webp"></div>
+                <div class="stage"><img class="cut" alt="" src="assets/images/v7/banner/house-night-aligned.webp" style="left:28.1%;top:33.5%;width:44%"></div>
+            </div>
+        </div>
+        <div class="tilt"></div>
+        <canvas id="fog" aria-hidden="true"></canvas>
+        <canvas id="spark" aria-hidden="true"></canvas>
+        <div class="flash" id="flash" aria-hidden="true"></div>
+                <div class="alert" id="alert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><b>Grid failure</b><span>3 neighbourhoods offline</span></div>
+        <div class="grid-count" id="gridCount" aria-hidden="true">
+            <div class="c-bad"><i></i><b id="countN">0</b><span>homes without power</span></div>
+            <div class="c-good"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your home:</span><b>0 interruptions</b></div>
+        </div>
+        <div class="tags" id="tags" aria-hidden="true">
+            <span class="tag off" data-x=".1465" data-y=".50"><i></i><svg class="bolt" viewBox="0 0 24 24"><path class="b" d="M13.2 2.5L5 13.4h5.6L9.6 21.5 18.8 10h-6z"/><path class="x" d="M3.5 3.5l17 17"/></svg><em>No power</em></span>
+            <span class="tag off" data-x=".254" data-y=".51"><i></i><svg class="bolt" viewBox="0 0 24 24"><path class="b" d="M13.2 2.5L5 13.4h5.6L9.6 21.5 18.8 10h-6z"/><path class="x" d="M3.5 3.5l17 17"/></svg><em>No power</em></span>
+            <span class="tag off" data-x=".728" data-y=".51"><i></i><svg class="bolt" viewBox="0 0 24 24"><path class="b" d="M13.2 2.5L5 13.4h5.6L9.6 21.5 18.8 10h-6z"/><path class="x" d="M3.5 3.5l17 17"/></svg><em>No power</em></span>
+            <span class="tag off" data-x=".924" data-y=".50"><i></i><svg class="bolt" viewBox="0 0 24 24"><path class="b" d="M13.2 2.5L5 13.4h5.6L9.6 21.5 18.8 10h-6z"/><path class="x" d="M3.5 3.5l17 17"/></svg><em>No power</em></span>
+            <span class="tag mine" data-x=".50" data-y=".365"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Running on solar</em></span>
+        </div>
+        <div class="ui">
+            <h1><span class="l1">Own Your Power.</span><span><i>Cut the</i> <span class="y">Grid.</span></span></h1>
             <div class="dock">
-                <div class="toggle" role="group" aria-label="Time of day">
-                    <button id="bm" aria-pressed="false"><b>Morning</b><small>$0 for Electricity</small></button>
-                    <button id="bn" aria-pressed="true"><b>Night</b><small>$0 for Electricity</small></button>
+                <div class="togrow">
+                    <div class="toggle" role="group" aria-label="Grid status">
+                        <button id="bm" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2L5 13.6h6L10 22l9-12.2h-6z"/></svg><span class="tx"><b>Grid On</b><small><span class="lg">Everything runs as usual</span><span class="sh">Runs as usual</span></small></span></button>
+                        <button id="bn" aria-pressed="false"><svg class="ti lf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg><span class="tx"><b>Grid Off</b><small><span class="lg">Your home stays lit</span><span class="sh">Home stays lit</span></small></span></button>
+                    </div>
+                    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="lbl">Sound on</span></button>
+                    <span class="snd-hint" id="sndHint" aria-hidden="true">Sound on &middot; tap to mute</span>
                 </div>
-                <p class="cap">Forget the energy market, weather conditions and seasons. Our Smart<br>Controller guarantees you get no electricity bill for seven years.</p>
+                <p class="cap">Power cuts, rising tariffs, a blackout across the city. With solar and a battery,<br>your home keeps running on its own energy, day and night.</p>
             </div>
         </div>
     </main>
-    <section class="sec trust" id="trust">
-        <div class="wrap">
-            <div class="trust-head reveal">
-                <span class="eyebrow">Trusted across the country</span>
-                <h2>Thousands of homes already run on sunshine</h2>
+
+    <!-- 2. About -->
+    <section class="ab" id="about">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="abLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e16f"/><stop offset="1" stop-color="#4c8a1d"/></linearGradient>
+                <symbol id="abLeaf" viewBox="0 0 100 150">
+                    <path d="M50 2C88 34 98 88 50 148 2 88 12 34 50 2Z" fill="url(#abLeafG)"/>
+                    <path d="M50 14V140M50 52C65 60 76 70 82 82M50 84C36 92 26 102 20 112" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </symbol>
+                <clipPath id="abShape" clipPathUnits="objectBoundingBox">
+                    <path d="M.31 0H.925Q1 0 1 .1V.875Q1 .985 .915 .995L.09 1Q-.01 1 .005 .9L.205 .095Q.225 .01 .31 0Z"/>
+                </clipPath>
+            </defs>
+        </svg>
+        <svg class="ab-bg-leaf b3" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg><svg class="ab-bg-leaf b4" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg>
+        <div class="ab-wrap">
+            <div class="ab-copy">
+                <p class="ab-eyebrow reveal">About Solar Supplier</p>
+                <h2 class="ab-title"><span>Powering Homes with</span><span>Clean, Sustainable Solar</span></h2>
+                <p class="ab-lead reveal" style="--d:.16s">Solar Supplier helps you switch to clean energy with reliable, high-efficiency solar and battery systems for homes and businesses. Save on electricity, reduce your carbon footprint, and build a greener future.</p>
+                <ul class="ab-feats reveal" style="--d:.24s">
+                    <li><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span><div><b>Clean Energy</b><span>for a Greener Planet</span></div></li>
+                    <li><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 10v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4M5 14v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4"/></svg></span><div><b>Lower Bills</b><span>Higher Savings</span></div></li>
+                    <li><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></svg></span><div><b>Reliable &amp;</b><span>Long-Lasting</span></div></li>
+                </ul>
+                <div class="ab-cta reveal" style="--d:.32s">
+                    <a class="ab-btn" href="#how">Learn More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                    <a class="ab-play" href="#"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i>Watch Our Story</a>
+                </div>
             </div>
-            <div class="stats">
-                <div class="stat reveal" style="--d:0.0s">
-                    <span class="stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-                    <div class="stat-num"><span class="count" data-to="12400">0</span><small>+</small></div>
-                    <p>Homes powered by solar</p>
+            <div class="ab-visual reveal" style="--d:.2s">
+                <div class="ab-frame"><div class="ab-photo"><img src="assets/images/about/about-house.webp" alt="Modern home with a rooftop solar array at sunset" width="890" height="620" loading="lazy"></div></div>
+                <svg class="ab-leaf l1" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg><svg class="ab-leaf l2" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg><svg class="ab-leaf l3" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg>
+                <div class="ab-card">
+                    <span class="sun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.2"/><path d="M20 4.5v4.6M20 30.9v4.6M4.5 20h4.6M30.9 20h4.6M9 9l3.3 3.3M27.7 27.7L31 31M9 31l3.3-3.3M27.7 12.3L31 9"/></svg></span>
+                    <div><b>10+</b><span>Years of<br>Solar Expertise</span></div>
                 </div>
-                <div class="stat reveal" style="--d:0.1s">
-                    <span class="stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-                    <div class="stat-num"><span class="count" data-to="86">0</span><small>MW</small></div>
-                    <p>Clean energy generated</p>
-                </div>
-                <div class="stat reveal" style="--d:0.2s">
-                    <span class="stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span>
-                    <div class="stat-num"><span class="count" data-to="48000">0</span><small>+t</small></div>
-                    <p>CO₂ emissions avoided</p>
-                </div>
-                <div class="stat reveal" style="--d:0.3s">
-                    <span class="stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
-                    <div class="stat-num"><span class="count" data-to="49" data-dec="1">0</span><small>/5</small></div>
-                    <p>Average customer rating</p>
-                </div>
-            </div>
-            <div class="brands reveal">
-                <span class="brands-label">Certified partners &amp; brands</span>
-                <div class="brands-row"><img src="assets/images/dummy-logo1.svg" alt="Partner 1"><img src="assets/images/dummy-logo2.svg" alt="Partner 2"><img src="assets/images/dummy-logo3.svg" alt="Partner 3"><img src="assets/images/dummy-logo4.svg" alt="Partner 4"><img src="assets/images/dummy-logo5.svg" alt="Partner 5"><img src="assets/images/dummy-logo6.svg" alt="Partner 6"></div>
             </div>
         </div>
     </section>
+
+    <!-- 3. Real homes (curved carousel) -->
+    <section class="rm" id="reels">
+        <div class="rm-frame">
+            <div class="rm-badge">Trusted by 12,400+ homeowners and businesses</div>
+            <h2 class="rm-title"><span>Real Homes. Real Businesses.</span><span>Real Solar Savings.</span></h2>
+            <p class="rm-sub">See how families, farms and businesses cut their power<br>bills with solar and battery systems, installed by<br>our certified local crews.</p>
+            <div class="rm-cards" id="rmCards" aria-label="Solar install clips"></div>
+            <div class="rm-cta">
+                <span class="rm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></svg>Your roof could be next</span>
+                <a class="rm-btn" href="#quote">Get a Free Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4b. Solar kit picker, version B (index list + scene panel + info card + quote bar) -->
+    <section class="kq" id="kits2" aria-label="Solar equipment collection">
+        <svg class="kq-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="kq-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="kq-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="kq-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+                <symbol id="kq-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></symbol>
+                <symbol id="kq-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+                <symbol id="kq-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+                <symbol id="kq-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+                <symbol id="kq-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+                <symbol id="kq-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+                <symbol id="kq-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+            </defs>
+        </svg>
+        <svg class="kq-swoosh" viewBox="0 0 520 380" aria-hidden="true"><defs><linearGradient id="kqSw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fb236" stop-opacity="0"/><stop offset="1" stop-color="#3f6b0e" stop-opacity=".34"/></linearGradient></defs><path d="M520 0V300C440 330 330 300 290 210C255 130 170 70 70 70C230 0 400 20 520 0Z" fill="url(#kqSw)"/><path d="M70 70C170 70 255 130 290 210C330 300 440 330 520 300" fill="none" stroke="#bcef2c" stroke-width="3"/></svg>
+        <div class="kq-stage">
+            <div class="kq-top kq-rv">
+                <div class="kq-eyebrow"><i></i>Solar equipment collection<i></i></div>
+                <h2 class="kq-h">Pick the parts, build your <em>system.</em></h2>
+                <p class="kq-sub">Eight solar products, one clear quote. Reach $5,000 and installation is on us.</p>
+            </div>
+
+            <aside class="kq-index kq-rv" aria-label="Kit index">
+                <div class="kq-ihead"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-layers"/></svg><div><b>Kit Index</b><span>08 solar products</span></div></div>
+                <div class="kq-rows" id="kqRows"><i class="kq-pill" id="kqPill"></i></div>
+            </aside>
+
+            <div class="kq-media">
+                <div class="kq-scene" aria-hidden="true"><img src="assets/images/v7/sky-morning.webp" alt=""><i></i></div>
+                <span class="kq-count"><span class="kq-m"><span class="kq-s" id="kqNum"></span></span><em>/ 08</em></span>
+                <div class="kq-shadow" id="kqShadow"></div>
+                <div class="kq-prodWrap"><div class="kq-float" id="kqFloat"></div></div>
+                <div class="kq-ctrl">
+                    <button class="kq-arr" id="kqPrev" type="button" aria-label="Previous kit"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <div class="kq-dots" id="kqDots"></div>
+                    <button class="kq-arr" id="kqNext" type="button" aria-label="Next kit"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+            </div>
+
+            <div class="kq-info kq-rv">
+                <div class="kq-meta"><span class="kq-cat"><span class="kq-m"><span class="kq-s" id="kqCap"></span></span></span><span class="kq-new" id="kqNew">New</span></div>
+                <h3 class="kq-name"><span class="kq-m"><span class="kq-s" id="kqName"></span></span></h3>
+                <p class="kq-desc"><span class="kq-m"><span class="kq-s" id="kqDesc"></span></span></p>
+                <ul class="kq-specs" id="kqSpecs">
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bolt"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-sun"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-shield"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                </ul>
+                <div class="kq-buy">
+                    <div class="kq-pricew"><small>Price</small><span class="kq-m"><span class="kq-s" id="kqPrice"></span></span></div>
+                    <button class="kq-add" id="kqAdd" type="button"><span>Add to Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+            </div>
+
+            <div class="kq-bar kq-rv">
+                <div class="kq-bl"><span class="kq-q" id="kqQ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bag"/></svg><i class="kq-badge" id="kqBadge">0</i></span><b>Your Project Quote</b></div>
+                <div class="kq-bm"><span class="kq-amt" id="kqAmt"></span><div class="kq-track"><div class="kq-fill" id="kqFill"></div></div><span class="kq-pct" id="kqPct"></span></div>
+                <div class="kq-br"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-wrench"/></svg><span id="kqFree">Free Installation</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4a. Featured projects (bento grid of installations, dark green) -->
+    <section class="pj" id="projects" aria-label="Featured solar installations">
+        <svg class="pj-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="pj-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+                <symbol id="pj-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/></symbol>
+                <symbol id="pj-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 3.5V11l6 3.5V5h4v16zM7 17h2M12 17h2"/></symbol>
+                <symbol id="pj-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="pj-tower" viewBox="0 0 24 24"><path d="M12 11v10M8.5 21L12 11l3.5 10M9 8a4 4 0 0 1 6 0M6.5 5.5a8 8 0 0 1 11 0"/></symbol>
+                <symbol id="pj-lamp" viewBox="0 0 24 24"><path d="M8 21V7a4 4 0 0 1 4-4h6M18 3v4M15 7h6M6 21h4"/></symbol>
+                <symbol id="pj-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+                <symbol id="pj-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="pj-people" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+                <symbol id="pj-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+            </defs>
+        </svg>
+        <div class="pj-stage">
+            <div class="pj-eyebrow pj-rv">Our projects<i></i></div>
+            <h2 class="pj-h pj-rv">Featured Solar <em>Installations</em></h2>
+            <p class="pj-lead pj-rv">Real projects, real impact — see how Solar Supplier is powering homes and businesses with clean, reliable solar.</p>
+
+            <div class="pj-card pj-c0 pj-rv"><div class="pj-ph"></div><i class="pj-shade"></i>
+                <span class="pj-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-home"/></svg><span class="pj-bt"></span></span>
+                <span class="pj-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-pin"/></svg><span class="pj-lt"></span></span>
+                <span class="pj-kw"><b class="pj-kn"></b><small>Solar System</small></span></div>
+            <div class="pj-card pj-c1 pj-rv"><div class="pj-ph"></div><i class="pj-shade"></i>
+                <span class="pj-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-building"/></svg><span class="pj-bt"></span></span>
+                <span class="pj-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-pin"/></svg><span class="pj-lt"></span></span>
+                <span class="pj-kw"><b class="pj-kn"></b><small>Solar System</small></span></div>
+            <div class="pj-card pj-c2 pj-rv"><div class="pj-ph"></div><i class="pj-shade"></i>
+                <span class="pj-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-factory"/></svg><span class="pj-bt"></span></span>
+                <span class="pj-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-pin"/></svg><span class="pj-lt"></span></span>
+                <span class="pj-kw"><b class="pj-kn"></b><small>Solar System</small></span></div>
+            <div class="pj-card pj-c3 pj-rv"><div class="pj-ph"></div><i class="pj-shade"></i>
+                <span class="pj-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-leaf"/></svg><span class="pj-bt"></span></span>
+                <span class="pj-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-pin"/></svg><span class="pj-lt"></span></span>
+                <span class="pj-kw"><b class="pj-kn"></b><small>Solar System</small></span></div>
+
+            <div class="pj-foot pj-rv">
+                <div class="pj-st"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-leaf"/></svg><div><b>1,800+</b><span>Projects Completed</span></div></div>
+                <div class="pj-st"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-bolt"/></svg><div><b>86 MW+</b><span>Total Installed</span></div></div>
+                <div class="pj-st"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-people"/></svg><div><b>98%</b><span>Customer Satisfaction</span></div></div>
+                <div class="pj-nav"><button class="pj-arr" id="pjPrev" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pj-arr pj-on" id="pjNext" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+                <a class="pj-cta" href="#"><span>View All Projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-ur"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. How it works (3 steps on cream) -->
+    <section class="hw" id="how" aria-label="How it works">
+        <svg class="hw-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <clipPath id="hwShape" clipPathUnits="objectBoundingBox"><path d="M0 1V.307Q0 .167 .098 .1506L.902 .0164Q1 0 1 .14V1Z"/></clipPath>
+                <symbol id="hw-cal" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+                <symbol id="hw-gear" viewBox="0 0 24 24"><path d="M10.3 3.2l-.4 2a7 7 0 0 0-1.8 1l-1.9-.7-1.7 3 1.5 1.3a7 7 0 0 0 0 2.1l-1.5 1.3 1.7 3 1.9-.7c.5.4 1.1.8 1.8 1l.4 2h3.4l.4-2c.7-.2 1.3-.6 1.8-1l1.9.7 1.7-3-1.5-1.3a7 7 0 0 0 0-2.1l1.5-1.3-1.7-3-1.9.7a7 7 0 0 0-1.8-1l-.4-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+                <symbol id="hw-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="hw-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="hw-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5M9.5 8l2 2 3.5-3.5"/></symbol>
+                <symbol id="hw-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="hw-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+                <symbol id="hw-lf" viewBox="0 0 120 70"><path d="M2 66C0 30 32 4 116 2 118 40 86 68 2 66z"/><path d="M2 66C40 40 74 22 112 6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></symbol>
+            </defs>
+        </svg>
+        <!-- photos: assets/images/how/step-1..3.jpg (1000x700). corner leaves: assets/images/how/leaf-tl / leaf-tr / leaf-bl / leaf-br .png -->
+        <img class="hw-lfi hw-tl" src="assets/images/how/leaf-tl.png" alt="" draggable="false">
+        <img class="hw-lfi hw-tr" src="assets/images/how/leaf-tr.png" alt="" draggable="false">
+        <img class="hw-lfi hw-bl" src="assets/images/how/leaf-bl.png" alt="" draggable="false">
+        <img class="hw-lfi hw-br" src="assets/images/how/leaf-br.png" alt="" draggable="false">
+        <div class="hw-stage">
+            <div class="hw-top hw-rv">
+                <div class="hw-eyebrow"><i></i>How it works<i></i></div>
+                <h2 class="hw-h">Solar in <em>3 Simple Steps</em></h2>
+                <p class="hw-sub">A hassle-free and transparent process — from consultation to clean energy at your home.</p>
+            </div>
+
+            <article class="hw-card hw-rv" style="--x:73">
+                <span class="hw-no">01</span>
+                <div class="hw-ph"><img src="assets/images/how/step-1.jpg" alt="A homeowner and a solar engineer discussing the plan" draggable="false"></div>
+                <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-cal"/></svg></span><div><h3>Consult &amp; Plan</h3><p>Get a free site visit, energy assessment, and a customized solar plan for your needs.</p></div></div>
+            </article>
+            <svg class="hw-arrow hw-rv" style="--x:462" viewBox="0 0 72 30" aria-hidden="true"><path pathLength="1" d="M3 25C18 9 44 3 66 14"/><path pathLength="1" d="M59.9 2.6L66 14L53.2 15.8"/></svg>
+            <article class="hw-card hw-rv" style="--x:531">
+                <span class="hw-no">02</span>
+                <div class="hw-ph"><img src="assets/images/how/step-2.jpg" alt="Installers fitting solar panels on a roof" draggable="false"></div>
+                <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-gear"/></svg></span><div><h3>Install &amp; Setup</h3><p>Our certified team handles professional installation with high-quality, reliable equipment.</p></div></div>
+            </article>
+            <svg class="hw-arrow hw-rv" style="--x:920" viewBox="0 0 72 30" aria-hidden="true"><path pathLength="1" d="M3 25C18 9 44 3 66 14"/><path pathLength="1" d="M59.9 2.6L66 14L53.2 15.8"/></svg>
+            <article class="hw-card hw-rv" style="--x:989">
+                <span class="hw-no">03</span>
+                <div class="hw-ph"><img src="assets/images/how/step-3.jpg" alt="A modern home with rooftop solar panels" draggable="false"></div>
+                <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-bolt"/></svg></span><div><h3>Start Saving</h3><p>Go live with clean, renewable energy and enjoy lower bills, energy independence, and a greener home.</p></div></div>
+            </article>
+
+            <div class="hw-bar hw-rv">
+                <div class="hw-bi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-leaf"/></svg></span>Free Site Assessment</div>
+                <div class="hw-bi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-award"/></svg></span>Professional Installation</div>
+                <div class="hw-bi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-shield"/></svg></span>Ongoing Support</div>
+                <a class="hw-cta" href="#quote"><span>Get Started Today</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-ur"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Savings calculator (setup card + savings / chart card + impact bar, forest green-black) -->
+    <section class="cl" id="calculator" aria-label="Savings calculator">
+        <svg class="cl-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="cl-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+                <symbol id="cl-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="cl-grid" viewBox="0 0 24 24"><path d="M4 6l2-3h12l2 3v9H4zM4 11h16M9 6l-1 9M15 6l1 9M12 15v5M8 21h8"/></symbol>
+                <symbol id="cl-battery" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M10 2h4M12 9v6M9.5 12h5"/></symbol>
+                <symbol id="cl-calc" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+                <symbol id="cl-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="cl-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 10v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4M5 14v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4"/></symbol>
+                <symbol id="cl-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+                <symbol id="cl-tree" viewBox="0 0 24 24"><path d="M12 21v-5M12 3c3.5 2.5 5.5 5.2 5.5 8a5.5 5.5 0 0 1-11 0c0-2.8 2-5.5 5.5-8zM12 12v4"/></symbol>
+                <symbol id="cl-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+                <linearGradient id="clBeforeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2aa" stop-opacity=".34"/><stop offset="1" stop-color="#9fb2aa" stop-opacity=".04"/></linearGradient>
+                <linearGradient id="clArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#bcef2c" stop-opacity="0"/><stop offset=".55" stop-color="#bcef2c" stop-opacity=".5"/><stop offset="1" stop-color="#d8ee8e" stop-opacity=".08"/></linearGradient>
+            </defs>
+        </svg>
+        <svg class="cl-arcs" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250C80 130 170 60 330 0" fill="none" stroke="url(#clArc)" stroke-width="1.4"/><path d="M0 300C100 160 200 80 380 0" fill="none" stroke="url(#clArc)" stroke-width="1"/><path d="M1090 0C1250 40 1380 110 1440 230" fill="none" stroke="url(#clArc)" stroke-width="1.2"/><path d="M1180 900C1290 840 1380 780 1440 700" fill="none" stroke="url(#clArc)" stroke-width="1.4"/></svg>
+        <div class="cl-stage">
+            <div class="cl-top cl-rv">
+                <span class="cl-pill"><i></i>Savings Calculator</span>
+                <h2 class="cl-h">See what solar <em>can save you</em></h2>
+                <p class="cl-sub">Estimate your costs, savings and payback with your own setup.</p>
+            </div>
+
+            <div class="cl-in cl-rv">
+                <div class="cl-ihead"><span class="cl-hic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-home"/></svg></span><div><h3>Your Home Setup</h3><p>Tell us a few details for an accurate estimate.</p></div></div>
+                <div class="cl-r1">
+                    <div class="cl-row"><span class="cl-ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-bolt"/></svg></span><label for="clBill">Monthly electricity bill</label><output id="clBillOut" for="clBill">$180</output></div>
+                    <input type="range" id="clBill" min="50" max="600" step="10" value="180" aria-label="Monthly electricity bill">
+                    <div class="cl-scale"><span>$50</span><span>$600</span></div>
+                </div>
+                <div class="cl-r2"><div class="cl-row"><span class="cl-ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-grid"/></svg></span><span class="cl-lb">System size (kW)</span>
+                    <div class="cl-step"><button type="button" id="clMinus" aria-label="Smaller system">−</button><output id="clKw" aria-live="polite">8.8 kW</output><button type="button" id="clPlus" aria-label="Bigger system">+</button></div></div></div>
+                <div class="cl-r3"><div class="cl-row"><span class="cl-ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-battery"/></svg></span><div class="cl-bt"><label for="clBatt">Add battery storage</label><small>Power your home at night and during outages</small></div>
+                    <label class="cl-sw"><input type="checkbox" id="clBatt" checked><i></i></label></div></div>
+                <button class="cl-go" id="clGo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-calc"/></svg><span>Calculate Savings</span><svg class="cl-ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-arrow"/></svg></button>
+                <p class="cl-note">Estimates only · average sun hours, 30% incentive applied.</p>
+            </div>
+
+            <div class="cl-out cl-rv">
+                                <span class="cl-cap">Estimated 7-year savings</span>
+                <b class="cl-big" id="clSave" aria-live="polite">$0</b>
+                <div class="cl-co2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-leaf"/></svg><div><b id="clCo">≈ 0 t</b><small>CO₂ avoided / year</small></div></div>
+                <div class="cl-stats">
+                    <div><span class="cl-si"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-coins"/></svg></span><div><b id="clAfter">$0</b><small>Bill after solar</small></div></div>
+                    <div><span class="cl-si"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-clock"/></svg></span><div><b id="clPay">0 yrs</b><small>Payback time</small></div></div>
+                    <div><span class="cl-si"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-bolt"/></svg></span><div><b id="clSys">0 kW</b><small>System size</small></div></div>
+                </div>
+                <div class="cl-chart">
+                    <div class="cl-chh"><h4>Monthly Energy Cost (Est.)</h4><div class="cl-leg"><span><i class="b"></i>Before Solar</span><span><i class="a"></i>After Solar</span></div></div>
+                    <svg id="clSvg" viewBox="0 0 600 240" role="img" aria-label="Estimated monthly energy cost before and after solar">
+                        <g id="clGridG"></g>
+                        <path id="clBArea" fill="url(#clBeforeG)"/>
+                        <path id="clBLine" fill="none" stroke="#a9bab3" stroke-width="2" stroke-linecap="round"/>
+                        <path id="clALine" fill="none" stroke="#bcef2c" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(188,239,44,.6))"/>
+                        <g id="clBDots" fill="#c4d2cc"></g><g id="clADots" fill="#d8ee8e"></g>
+                    </svg>
+                </div>
+            </div>
+            <div class="cl-bar cl-rv">
+                <div class="cl-bl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-leaf"/></svg><b>Your Energy Impact</b></div>
+                <div class="cl-bi cl-hl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-bolt"/></svg><span><b id="clTot">$0</b> Total Savings (7 Years)</span></div>
+                <div class="cl-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-leaf"/></svg><span><b id="clCo2">0 t</b> CO₂ Avoided / Year</span></div>
+                <div class="cl-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-tree"/></svg><span>≈ <b id="clTrees">0</b> Trees Planted</span></div>
+            </div>
+        </div>
+            <div class="cl-house" aria-hidden="true"><img src="assets/images/calc/house-img.webp" alt="" width="766" height="293" draggable="false"></div>
+    </section>
+
+    <!-- 5. Ready packages (arch stage + timeline slider; same design as the kit picker, every package re-themes the section) -->
+    <section class="kp" id="packages" aria-label="Ready packages">
+        <div class="kp-stage">
+            <div class="kp-eyebrow kp-rv" style="--x:96;--y:60"><i></i>Ready packages<span>3 plans</span></div>
+            <h2 class="kp-h kp-rv" style="--x:96;--y:100"><span>Prefer it ready-made?</span><span>Pick a <em>package.</em></span></h2>
+
+            <div class="kp-info" style="--x:96;--y:282">
+                <div class="kp-meta kp-rv"><span class="kp-catw"><span class="kp-m"><span class="kp-s" id="kpCap"></span></span></span><span class="kp-new" id="kpNew">Most popular</span></div>
+                <h3 class="kp-name kp-rv"><span class="kp-m"><span class="kp-s" id="kpName"></span></span></h3>
+                <p class="kp-desc kp-rv"><span class="kp-m"><span class="kp-s" id="kpD1"></span></span><br><span class="kp-m"><span class="kp-s" id="kpD2"></span></span></p>
+                <ul class="kp-specs kp-rv" id="kpSpecs">
+                    <li><span class="kp-sl"><span class="kp-m"><span class="kp-s"></span></span></span><span class="kp-sv"><span class="kp-m"><span class="kp-s"></span></span></span></li>
+                    <li><span class="kp-sl"><span class="kp-m"><span class="kp-s"></span></span></span><span class="kp-sv"><span class="kp-m"><span class="kp-s"></span></span></span></li>
+                    <li><span class="kp-sl"><span class="kp-m"><span class="kp-s"></span></span></span><span class="kp-sv"><span class="kp-m"><span class="kp-s"></span></span></span></li>
+                </ul>
+                <div class="kp-buy kp-rv">
+                    <div class="kp-pricew"><span class="kp-m"><span class="kp-s" id="kpPrice"></span></span><small>starting price</small></div>
+                    <a class="kp-add" id="kpAdd" href="#quote"><span id="kpBtn">Choose package</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+                </div>
+                <div class="kp-quote kp-rv">
+                    <span class="kp-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+                    <div class="kp-qm"><b>Not sure which one fits?</b><a href="#quote">Talk to us for a custom plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                </div>
+            </div>
+
+            <div class="kp-archw kp-rv" style="--x:760;--y:36">
+                <div class="kp-arch" aria-hidden="true"><div class="kp-bgph" id="kpPhotos"></div><i class="kp-ring"></i><i class="kp-floor"></i></div>
+                <div class="kp-shadow" id="kpShadow"></div>
+                <div class="kp-shoeWrap"><div class="kp-float" id="kpFloat"></div></div>
+                <div class="kp-sel">
+                    <button class="kp-arr" id="kpPrev" type="button" aria-label="Previous package"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <span class="kp-cnt"><span class="kp-m"><span class="kp-s" id="kpNum"></span></span><em>/ 03</em></span>
+                    <button class="kp-arr" id="kpNext" type="button" aria-label="Next package"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+            </div>
+
+            <nav class="kp-nav kp-rv" id="kpNav" aria-label="Choose a package" style="--x:96;--y:808"><i class="kp-nline"><b id="kpProg"></b></i></nav>
+        </div>
+    </section>
+
+    <!-- 8. Free quote + footer (forest green, wave, form card) -->
+    <section class="qt" id="quote" aria-label="Get a free solar quote">
+        <svg class="qt-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="qt-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+                <symbol id="qt-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.2-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14v4a2 2 0 0 1-2 2C9.8 19.6 4.4 14.2 4 7a2 2 0 0 1 1-3z"/></symbol>
+                <symbol id="qt-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+                <symbol id="qt-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+                <symbol id="qt-grid" viewBox="0 0 24 24"><path d="M4 6l2-3h12l2 3v9H4zM4 11h16M9 6l-1 9M15 6l1 9M12 15v5M8 21h8"/></symbol>
+                <symbol id="qt-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+                <symbol id="qt-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+                <symbol id="qt-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="qt-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 10v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4M5 14v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4"/></symbol>
+                <symbol id="qt-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="qt-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="qt-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+                <symbol id="qt-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/></symbol>
+                <symbol id="qt-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 3.5V11l6 3.5V5h4v16zM7 17h2M12 17h2"/></symbol>
+                <symbol id="qt-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></symbol>
+                <symbol id="qt-lf" viewBox="0 0 120 70"><path d="M2 66C0 30 32 4 116 2 118 40 86 68 2 66z"/><path d="M2 66C40 40 74 22 112 6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></symbol>
+                <linearGradient id="qtWaveS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bcef2c" stop-opacity=".15"/><stop offset=".35" stop-color="#bcef2c" stop-opacity=".95"/><stop offset=".75" stop-color="#d8ee8e" stop-opacity=".55"/><stop offset="1" stop-color="#bcef2c" stop-opacity=".9"/></linearGradient>
+            </defs>
+        </svg>
+        <div class="qt-footbg" aria-hidden="true"></div>
+        <img class="qt-leafimg" src="assets/images/footer-leaf.webp" alt="" width="500" height="195" draggable="false">
+
+        <div class="qt-stage">
+            <svg class="qt-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18V100H0Z"/><path class="line" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18" fill="none" stroke="url(#qtWaveS)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
+            <div class="qt-house" aria-hidden="true"><img src="assets/images/footer-house.webp" alt="" width="800" height="372" draggable="false"></div>
+
+            <div class="qt-copy">
+                <span class="qt-pill qt-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-bolt"/></svg>Solar Quote</span>
+                <h2 class="qt-h qt-rv">Get Your Free <span><em>Solar Quote</em> Today.</span></h2>
+                <p class="qt-p qt-rv">Tell us about your home or business and we’ll send a custom solar plan and savings estimate within 24 hours.</p>
+                <ul class="qt-perks qt-rv"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-coins"/></svg>Lower Bills</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Clean Energy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-shield"/></svg>Expert Support</li></ul>
+            </div>
+
+            <form class="qt-form qt-rv" id="qtForm" novalidate>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-user"/></svg><input type="text" name="name" placeholder="Full name" autocomplete="name" required aria-label="Full name"></label>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required aria-label="Phone number"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" name="email" placeholder="Email address" autocomplete="email" required aria-label="Email address"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-pin"/></svg><input type="text" name="location" placeholder="Your location" autocomplete="address-level2" aria-label="Your location"></label>
+                <label class="qt-f qt-full qt-sel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-grid"/></svg>
+                    <select name="interest" aria-label="I’m looking for" required><option value="" selected disabled>I’m looking for</option><option>Residential solar</option><option>Commercial solar</option><option>Industrial solar</option><option>Farm and agriculture solar</option><option>Battery and storage</option><option>EV charger</option></select>
+                    <svg class="qt-chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-chev"/></svg></label>
+                <button class="qt-btn qt-full" type="submit"><span>Request Free Solar Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-arrow"/></svg></button>
+                <p class="qt-ok" id="qtOk" role="status" aria-live="polite"></p>
+            </form>
+
+            <footer class="qf">
+                <div class="qf-brand qt-rv">
+                    <a class="qf-logo" href="index.html" aria-label="Solar Supplier"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d8ee8e" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="#d8ee8e" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg><span>Solar <b>Supplier</b></span></a>
+                    <p>Clean, reliable solar and battery systems that take your electricity bill to zero.</p>
+                    <div class="qf-soc">
+                        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8v3h2.4V21z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6.1l-4.8-6.3L5.2 21h-3l7-8L2.3 3h6.2l4.3 5.7zM16.4 19h1.7L7.6 4.8H5.8z" fill="currentColor"/></svg></a>
+                    </div>
+                </div>
+                <i class="qf-div qf-d1"></i>
+                <nav class="qf-col qf-c1 qt-rv" aria-label="Company"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Our Cases</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <nav class="qf-col qf-c2 qt-rv" aria-label="Solutions"><h4>Solutions</h4><ul class="qf-ic">
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-home"/></svg>Residential Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-building"/></svg>Commercial Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-factory"/></svg>Industrial Solar</a></li>
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Battery &amp; Storage</a></li></ul></nav>
+                <i class="qf-div qf-d2"></i>
+                <div class="qf-news qt-rv"><h4>Stay Updated</h4><p>Get solar tips, offers and updates.</p>
+                    <form class="qf-sub" id="qfSub" novalidate><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" placeholder="Enter your email" required aria-label="Your email"><button type="submit">Subscribe</button></form>
+                    <p class="qf-sok" id="qfOk" role="status" aria-live="polite"></p>
+                    <div class="qf-ct"><a href="tel:+15550102030"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg>+1 (555) 010-2030</a><a href="mailto:hello@solarsupplier.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg>hello@solarsupplier.com</a></div>
+                </div>
+                <hr class="qf-hr">
+                <div class="qf-copy"><span>© 2026 Solar Supplier. All rights reserved.</span><span><a href="#">Privacy Policy</a><i></i><a href="#">Terms of Service</a></span></div>
+            </footer>
+        </div>
+    </section>
+
     <script src="assets/js/hero.js"></script>
     <script src="assets/js/home.js"></script>
+    <script src="assets/js/reels.js"></script>
+    <script src="assets/js/kits.js"></script>
+    <script src="assets/js/kits2.js"></script>
+    <script src="assets/js/projects.js"></script>
+    <script src="assets/js/how.js"></script>
+    <script src="assets/js/calc.js"></script>
+    <script src="assets/js/quote.js"></script>
+    <script src="assets/js/about.js"></script>
 </body>
 
 </html>
