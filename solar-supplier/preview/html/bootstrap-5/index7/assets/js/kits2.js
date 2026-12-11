@@ -49,7 +49,7 @@
   var arrow = '<svg class="kq-ra" viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-arrow"/></svg>';
   P.forEach(function (p, i) {
     var r = document.createElement('button'); r.className = 'kq-row'; r.type = 'button'; r.setAttribute('aria-label', p.name + ', ' + p.cat + ' ' + p.variant);
-    r.innerHTML = '<span class="kq-rn">' + pad(i + 1) + '</span><span class="kq-rt"><img src="' + src(i) + '" alt="" draggable="false"></span><span class="kq-rx"><b>' + p.name + '</b><span>' + p.cat + ' · ' + p.variant + '</span></span>' + arrow;
+    r.innerHTML = '<span class="kq-rn">' + pad(i + 1) + '</span><span class="kq-rt"><img src="' + src(i) + '" alt="" draggable="false"></span><span class="kq-rx"><b>' + p.name + '</b><span>' + p.cat + '  •  ' + p.variant + '</span></span>' + arrow;
     r.addEventListener('click', function () { stopAuto(); go(i); });
     rowsEl.appendChild(r); rows.push(r);
     var l = document.createElement('div'); l.className = 'kq-prod'; l.innerHTML = '<img src="' + src(i) + '" alt="' + p.name + ' ' + p.cat.toLowerCase() + '" draggable="false">';
@@ -75,7 +75,7 @@
   }
   function paintText(i) {
     var p = P[i];
-    slide(numEl, pad(i + 1)); slide(capEl, p.cat + ' · ' + p.variant); slide(nameEl, p.name, 40); slide(descEl, p.d, 90);
+    slide(numEl, pad(i + 1)); slide(capEl, p.cat + '  •  ' + p.variant); slide(nameEl, p.name, 40); slide(descEl, p.d, 90);
     specs.forEach(function (s, j) {
       slide(s.v, p.f[j][0], 130 + j * 60); slide(s.l, p.f[j][1], 170 + j * 60);
       if (reduce) { s.ic.setAttribute('href', '#kq-' + p.f[j][2]); return; }
@@ -181,7 +181,7 @@
 
   /* ---- init ---- */
   layers[0].classList.add('on'); paintStatic(0);
-  numEl.textContent = '01'; nameEl.textContent = P[0].name; capEl.textContent = P[0].cat + ' · ' + P[0].variant; descEl.textContent = P[0].d; priceEl.textContent = fmt(P[0].price);
+  numEl.textContent = '01'; nameEl.textContent = P[0].name; capEl.textContent = P[0].cat + '  •  ' + P[0].variant; descEl.textContent = P[0].d; priceEl.textContent = fmt(P[0].price);
   specs.forEach(function (s, j) { s.v.textContent = P[0].f[j][0]; s.l.textContent = P[0].f[j][1]; s.ic.setAttribute('href', '#kq-' + P[0].f[j][2]); });
   setSub(sub);
   if (!reduce) sec.classList.add('pre');

@@ -41,10 +41,10 @@
     var lf = $('.qt-leafimg');
     lf.animate([{ opacity: 0, transform: 'translateY(calc(-30 * var(--ku))) rotate(-3deg)' }, { opacity: 1, transform: 'none' }], { duration: 1500, delay: 100, easing: E, fill: 'backwards' });
     /* gentle left-right sway, like a branch in the breeze (pivots from the top-left, where it hangs) */
-    setTimeout(function () { lf.animate([{ transform: 'translateX(0) rotate(0deg)' }, { transform: 'translateX(calc(16 * var(--ku))) rotate(2.4deg)' }, { transform: 'translateX(calc(-10 * var(--ku))) rotate(-1.6deg)' }, { transform: 'translateX(0) rotate(0deg)' }], { duration: 6200, iterations: Infinity, easing: 'ease-in-out' }); }, 1700);
+    setTimeout(function () { lf.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(calc(16 * var(--ku)))' }, { transform: 'translateX(calc(-10 * var(--ku)))' }, { transform: 'translateX(0)' }], { duration: 6200, iterations: Infinity, easing: 'ease-in-out' }); }, 1700);
     var h = $('.qt-house'); h.animate([{ opacity: 0, transform: 'translateX(calc(-80 * var(--ku)))' }, { opacity: 1, transform: 'none' }], { duration: 1300, delay: 200, easing: E, fill: 'backwards' });
     var line = $('.qt-wave .line'); try { var L = line.getTotalLength(); line.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 1700, delay: 250, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' }); } catch (e) {}
-    up($('.qt-pill'), '16', 120); up($('.qt-h'), '24', 200); up($('.qt-p'), '18', 300); up($('.qt-perks'), '16', 400);
+    up($('.qt-pill'), '16', 120); up($('.qt-p'), '18', 300); up($('.qt-perks'), '16', 400);
     up($('.qt-form'), '30', 280, 1000);
     $$('.qf-brand,.qf-c1,.qf-c2,.qf-news').forEach(function (c, k) { up(c, '20', 700 + k * 110); });
     [$('.qf-soc'), $('.qf-d1'), $('.qf-d2'), $('.qf-hr'), $('.qf-copy')].forEach(function (e, k) { up(e, '10', 900 + k * 60, 700); });

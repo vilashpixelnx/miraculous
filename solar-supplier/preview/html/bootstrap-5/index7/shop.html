@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shop | Solar Supplier</title>
+    <meta name="description" content="Solar panels, inverters, batteries, EV chargers and smart controllers, with transparent prices.">
+    <meta name="author" content="PixelNX">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/hero.css">
+    <link rel="stylesheet" href="assets/css/inner.css">
+    <link rel="stylesheet" href="assets/css/kits2.css">
+    <link rel="stylesheet" href="assets/css/quote.css">
+</head>
+
+<body class="inner ip">
+<header class="bar">
+                <a class="logo" href="index.html" aria-label="Solar Supplier">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg>
+                    Solar Supplier
+                </a>
+                <ul class="links" id="navLinks">
+                    <li><a href="index.html#how">How It Works</a></li>
+                    <li><a href="blog.html">Our Cases</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a class="cur" href="shop.html">Shop</a></li>
+                    <li><a href="blog.html">Resources</a></li>
+                    <li class="only-m"><a href="trade.html">Customers</a></li>
+                </ul>
+                <div class="side"><a href="trade.html">Customers</a><a class="cta" href="contact.html"><span class="l">Get an Instant Quote</span><span class="s">Get a Quote</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
+            </header>
+    <section class="pb">
+        <img class="pb-house" src="assets/images/footer-house.webp" alt="" draggable="false">
+        <div class="ip-wrap">
+            <nav class="pb-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><span>Shop</span></nav>
+            <h1>Solar equipment, <em>priced openly</em></h1>
+            <p>Browse the panels, inverters, batteries and chargers we install every day, and build your quote as you go.</p>
+            <div class="pb-chips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Premium panels</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></svg>Home batteries</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></svg>EV chargers</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></svg>25-year warranty</span></div>
+        </div>
+    </section>
+    <!-- 4b. Solar kit picker, version B (index list + scene panel + info card + quote bar) -->
+    <section class="kq" id="kits2" aria-label="Solar equipment collection">
+        <svg class="kq-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="kq-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="kq-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="kq-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+                <symbol id="kq-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></symbol>
+                <symbol id="kq-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+                <symbol id="kq-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+                <symbol id="kq-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+                <symbol id="kq-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+                <symbol id="kq-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+                <symbol id="kq-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+            </defs>
+        </svg>
+        <div class="kq-stage">
+            <div class="kq-top kq-rv">
+                <div class="kq-eyebrow"><i></i>Solar equipment collection<i></i></div>
+                <h2 class="kq-h">Pick the parts, build your <em>system.</em></h2>
+                <p class="kq-sub">Eight solar products, one clear quote. Reach $5,000 and installation is on us.</p>
+            </div>
+
+            <aside class="kq-index kq-rv" aria-label="Kit index">
+                <div class="kq-ihead"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-layers"/></svg><div><b>Kit Index</b><span>08 solar products</span></div></div>
+                <div class="kq-rows" id="kqRows"><i class="kq-pill" id="kqPill"></i></div>
+            </aside>
+
+            <div class="kq-media">
+                <div class="kq-scene" aria-hidden="true"><img src="assets/images/v7/sky-morning.webp" alt=""><i></i></div>
+                <span class="kq-count"><span class="kq-m"><span class="kq-s" id="kqNum"></span></span><em>/ 08</em></span>
+                <div class="kq-shadow" id="kqShadow"></div>
+                <div class="kq-prodWrap"><div class="kq-float" id="kqFloat"></div></div>
+                <div class="kq-ctrl">
+                    <button class="kq-arr" id="kqPrev" type="button" aria-label="Previous kit"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <div class="kq-dots" id="kqDots"></div>
+                    <button class="kq-arr" id="kqNext" type="button" aria-label="Next kit"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+            </div>
+
+            <img class="kq-set" src="assets/images/bokay-leaf.png" alt="" draggable="false">
+            <div class="kq-info kq-rv">
+                <div class="kq-meta"><span class="kq-cat"><span class="kq-m"><span class="kq-s" id="kqCap"></span></span></span><span class="kq-new" id="kqNew">New</span></div>
+                <h3 class="kq-name"><span class="kq-m"><span class="kq-s" id="kqName"></span></span></h3>
+                <p class="kq-desc"><span class="kq-m"><span class="kq-s" id="kqDesc"></span></span></p>
+                <ul class="kq-specs" id="kqSpecs">
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bolt"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-sun"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-shield"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
+                </ul>
+                <div class="kq-buy">
+                    <div class="kq-pricew"><small>Price</small><span class="kq-m"><span class="kq-s" id="kqPrice"></span></span></div>
+                    <button class="kq-add" id="kqAdd" type="button"><span>Add to Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+            </div>
+
+            <div class="kq-bar kq-rv">
+                <div class="kq-bl"><span class="kq-q" id="kqQ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bag"/></svg><i class="kq-badge" id="kqBadge">0</i></span><b>Your Project Quote</b></div>
+                <div class="kq-bm"><span class="kq-amt" id="kqAmt"></span><div class="kq-track"><div class="kq-fill" id="kqFill"></div></div><span class="kq-pct" id="kqPct"></span></div>
+                <div class="kq-br"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-wrench"/></svg><span id="kqFree">Free Installation</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ip-sec ip-sage" id="catalog">
+        <div class="ip-wrap">
+            <div class="ip-head ip-rv ip-center"><div class="ip-eyebrow"><i></i>The catalog<i></i></div><h2 class="ip-h2">Every product, <em>one page</em></h2><p class="ip-lead">Add items to your quote. Installation is free once you reach $5,000.</p></div>
+            <div class="ip-filters ip-rv" data-target=".ip-prod"><button type="button" data-f="all" class="on">All products</button><button type="button" data-f="panel">Panels</button><button type="button" data-f="inverter">Inverters</button><button type="button" data-f="battery">Batteries</button><button type="button" data-f="ev">EV chargers</button><button type="button" data-f="ctrl">Controllers</button></div>
+            <div class="ip-grid ip-g4">
+                <article class="ip-card ip-prod ip-rv" data-c="panel" style="--d:0.00s"><div class="pic"><img src="assets/images/kits/01.webp" alt="Sun Peak panel" loading="lazy"></div><small>Panel &middot; Mono PERC</small><h3>Sun Peak</h3><ul><li>450 W</li><li>21.9% efficiency</li><li>25-year warranty</li></ul><div class="row"><b>$239</b><button class="ip-btn sm js-add" type="button" data-price="239"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="panel" style="--d:0.08s"><span class="ptag">New</span><div class="pic"><img src="assets/images/kits/02.webp" alt="Clear Glass panel" loading="lazy"></div><small>Panel &middot; Bifacial</small><h3>Clear Glass</h3><ul><li>550 W</li><li>+20% rear gain</li><li>30-year warranty</li></ul><div class="row"><b>$319</b><button class="ip-btn sm js-add" type="button" data-price="319"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="panel" style="--d:0.16s"><div class="pic"><img src="assets/images/kits/03.webp" alt="Dark Sky panel" loading="lazy"></div><small>Panel &middot; All-black</small><h3>Dark Sky</h3><ul><li>410 W</li><li>All-black design</li><li>25-year warranty</li></ul><div class="row"><b>$259</b><button class="ip-btn sm js-add" type="button" data-price="259"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="inverter" style="--d:0.24s"><div class="pic"><img src="assets/images/kits/04.webp" alt="Grid Link inverter" loading="lazy"></div><small>Inverter &middot; 5 kW</small><h3>Grid Link</h3><ul><li>5 kW</li><li>98.4% efficiency</li><li>Wi-Fi monitoring</li></ul><div class="row"><b>$1,150</b><button class="ip-btn sm js-add" type="button" data-price="1150"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="inverter" style="--d:0.00s"><span class="ptag">New</span><div class="pic"><img src="assets/images/kits/05.webp" alt="Power Hub inverter" loading="lazy"></div><small>Inverter &middot; Hybrid 8 kW</small><h3>Power Hub</h3><ul><li>8 kW</li><li>Battery ready</li><li>10 ms backup</li></ul><div class="row"><b>$2,890</b><button class="ip-btn sm js-add" type="button" data-price="2890"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="battery" style="--d:0.08s"><div class="pic"><img src="assets/images/kits/06.webp" alt="Night Cell battery" loading="lazy"></div><small>Battery &middot; 10 kWh</small><h3>Night Cell</h3><ul><li>10 kWh</li><li>6,000 cycles</li><li>10-year warranty</li></ul><div class="row"><b>$5,200</b><button class="ip-btn sm js-add" type="button" data-price="5200"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="ev" style="--d:0.16s"><div class="pic"><img src="assets/images/kits/07.webp" alt="Volt Dock ev charger" loading="lazy"></div><small>EV charger &middot; 7.4 kW</small><h3>Volt Dock</h3><ul><li>7.4 kW</li><li>Solar-first</li><li>IP65 outdoor</li></ul><div class="row"><b>$690</b><button class="ip-btn sm js-add" type="button" data-price="690"><span>Add to quote</span></button></div></article>
+                <article class="ip-card ip-prod ip-rv" data-c="ctrl" style="--d:0.24s"><span class="ptag">New</span><div class="pic"><img src="assets/images/kits/08.webp" alt="Zero Bill controller" loading="lazy"></div><small>Controller &middot; Smart</small><h3>Zero Bill</h3><ul><li>Live app</li><li>Load shifting</li><li>7-year $0 plan</li></ul><div class="row"><b>$390</b><button class="ip-btn sm js-add" type="button" data-price="390"><span>Add to quote</span></button></div></article>
+                </div>
+        </div>
+    </section>
+
+    <section class="ip-sec ip-cream" id="faq">
+        <div class="ip-wrap">
+            <div class="ip-head ip-rv ip-center"><div class="ip-eyebrow"><i></i>Good to know<i></i></div><h2 class="ip-h2">Before you <em>order</em></h2><p class="ip-lead">Straight answers to what people ask us most.</p></div>
+            <div class="ip-faq"><div class="ip-q ip-rv open" style="--d:0.00s"><button type="button" aria-expanded="true"><span>Do prices include installation?</span><i></i></button><div class="a"><div><p>Prices shown are for equipment. Installation is free on orders over $5,000, and we quote it clearly for smaller orders.</p></div></div></div><div class="ip-q ip-rv" style="--d:0.07s"><button type="button" aria-expanded="false"><span>Can I mix products from different brands?</span><i></i></button><div class="a"><div><p>We only sell and install equipment we have tested together, so every part works with the rest of your system.</p></div></div></div><div class="ip-q ip-rv" style="--d:0.14s"><button type="button" aria-expanded="false"><span>How long does delivery take?</span><i></i></button><div class="a"><div><p>Most equipment ships within a week. Your installer confirms the exact date when you approve the quote.</p></div></div></div><div class="ip-q ip-rv" style="--d:0.21s"><button type="button" aria-expanded="false"><span>What if something fails?</span><i></i></button><div class="a"><div><p>Every product carries a manufacturer warranty and our own workmanship cover. Call us and we handle the claim for you.</p></div></div></div></div>
+            <div class="ip-faq-more ip-rv"><span class="fm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-3.6A8 8 0 1 1 20 12z"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.8c0 1.6-2.4 2-2.4 3.4M12 16.6h.01"/></svg></span><div><b>Still have a question?</b><span>Our team replies within one business day.</span></div><a class="ip-btn" href="contact.html"><span>Talk to us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+    </section>
+
+    <div class="ip-qbar" id="ipQbar" role="status"><b></b><a class="ip-btn lime sm" href="#quote"><span>Request quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+    <!-- 8. Free quote + footer (forest green, wave, form card) -->
+    <section class="qt" id="quote" aria-label="Get a free solar quote">
+        <svg class="qt-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="qt-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+                <symbol id="qt-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.2-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14v4a2 2 0 0 1-2 2C9.8 19.6 4.4 14.2 4 7a2 2 0 0 1 1-3z"/></symbol>
+                <symbol id="qt-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+                <symbol id="qt-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+                <symbol id="qt-grid" viewBox="0 0 24 24"><path d="M4 6l2-3h12l2 3v9H4zM4 11h16M9 6l-1 9M15 6l1 9M12 15v5M8 21h8"/></symbol>
+                <symbol id="qt-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+                <symbol id="qt-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+                <symbol id="qt-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="qt-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 10v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4M5 14v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4"/></symbol>
+                <symbol id="qt-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="qt-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="qt-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+                <symbol id="qt-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/></symbol>
+                <symbol id="qt-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 3.5V11l6 3.5V5h4v16zM7 17h2M12 17h2"/></symbol>
+                <symbol id="qt-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></symbol>
+                <symbol id="qt-lf" viewBox="0 0 120 70"><path d="M2 66C0 30 32 4 116 2 118 40 86 68 2 66z"/><path d="M2 66C40 40 74 22 112 6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></symbol>
+                <linearGradient id="qtWaveS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bcef2c" stop-opacity=".15"/><stop offset=".35" stop-color="#bcef2c" stop-opacity=".95"/><stop offset=".75" stop-color="#d8ee8e" stop-opacity=".55"/><stop offset="1" stop-color="#bcef2c" stop-opacity=".9"/></linearGradient>
+            </defs>
+        </svg>
+        <div class="qt-footbg" aria-hidden="true"></div>
+        <img class="qt-leafimg" src="assets/images/footer-leaf.webp" alt="" width="500" height="195" draggable="false">
+
+        <div class="qt-stage">
+            <svg class="qt-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18V100H0Z"/><path class="line" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18" fill="none" stroke="url(#qtWaveS)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
+            <div class="qt-house" aria-hidden="true"><img src="assets/images/footer-house.webp" alt="" width="800" height="372" draggable="false"></div>
+
+            <div class="qt-copy">
+                <span class="qt-pill qt-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-bolt"/></svg>Solar Quote</span>
+                <h2 class="qt-h qt-rv">Get Your Free <span><em>Solar Quote</em> Today.</span></h2>
+                <p class="qt-p qt-rv">Tell us about your home or business and we’ll send a custom solar plan and savings estimate within 24 hours.</p>
+                <ul class="qt-perks qt-rv"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-coins"/></svg>Lower Bills</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Clean Energy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-shield"/></svg>Expert Support</li></ul>
+            </div>
+
+            <form class="qt-form qt-rv" id="qtForm" novalidate>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-user"/></svg><input type="text" name="name" placeholder="Full name" autocomplete="name" required aria-label="Full name"></label>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required aria-label="Phone number"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" name="email" placeholder="Email address" autocomplete="email" required aria-label="Email address"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-pin"/></svg><input type="text" name="location" placeholder="Your location" autocomplete="address-level2" aria-label="Your location"></label>
+                <label class="qt-f qt-full qt-sel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-grid"/></svg>
+                    <select name="interest" aria-label="I’m looking for" required><option value="" selected disabled>I’m looking for</option><option>Residential solar</option><option>Commercial solar</option><option>Industrial solar</option><option>Farm and agriculture solar</option><option>Battery and storage</option><option>EV charger</option></select>
+                    <svg class="qt-chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-chev"/></svg></label>
+                <button class="qt-btn qt-full" type="submit"><span>Request Free Solar Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-arrow"/></svg></button>
+                <p class="qt-ok" id="qtOk" role="status" aria-live="polite"></p>
+            </form>
+
+            <footer class="qf">
+                <div class="qf-brand qt-rv">
+                    <a class="qf-logo" href="index.html" aria-label="Solar Supplier"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d8ee8e" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="#d8ee8e" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg><span>Solar <b>Supplier</b></span></a>
+                    <p>Clean, reliable solar and battery systems that take your electricity bill to zero.</p>
+                    <div class="qf-soc">
+                        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8v3h2.4V21z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/></svg></a>
+                        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6.1l-4.8-6.3L5.2 21h-3l7-8L2.3 3h6.2l4.3 5.7zM16.4 19h1.7L7.6 4.8H5.8z" fill="currentColor"/></svg></a>
+                    </div>
+                </div>
+                <i class="qf-div qf-d1"></i>
+                <nav class="qf-col qf-c1 qt-rv" aria-label="Company"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Our Cases</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <nav class="qf-col qf-c2 qt-rv" aria-label="Solutions"><h4>Solutions</h4><ul class="qf-ic">
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-home"/></svg>Residential Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-building"/></svg>Commercial Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-factory"/></svg>Industrial Solar</a></li>
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Battery &amp; Storage</a></li></ul></nav>
+                <i class="qf-div qf-d2"></i>
+                <div class="qf-news qt-rv"><h4>Stay Updated</h4><p>Get solar tips, offers and updates.</p>
+                    <form class="qf-sub" id="qfSub" novalidate><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" placeholder="Enter your email" required aria-label="Your email"><button type="submit">Subscribe</button></form>
+                    <p class="qf-sok" id="qfOk" role="status" aria-live="polite"></p>
+                    <div class="qf-ct"><a href="tel:+15550102030"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg>+1 (555) 010-2030</a><a href="mailto:hello@solarsupplier.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg>hello@solarsupplier.com</a></div>
+                </div>
+                <hr class="qf-hr">
+                <div class="qf-copy"><span>© 2026 Solar Supplier. All rights reserved.</span><span><a href="#">Privacy Policy</a><i></i><a href="#">Terms of Service</a></span></div>
+            </footer>
+        </div>
+    </section>
+    <script src="assets/js/inner.js"></script>
+    <script src="assets/js/kits2.js"></script>
+    <script src="assets/js/quote.js"></script>
+    <script src="assets/js/heading.js"></script>
+</body>
+
+</html>

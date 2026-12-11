@@ -50,7 +50,7 @@
   function intro() {
     sec.classList.remove('pre');
     var up = function (el, y, d) { el.animate([{ opacity: 0, transform: 'translateY(calc(' + y + ' * var(--ku)))' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: d, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); };
-    up($('.pj-eyebrow'), '16', 60); up($('.pj-h'), '22', 140); up($('.pj-lead'), '18', 260);
+    up($('.pj-eyebrow'), '16', 60); up($('.pj-lead'), '18', 260);
     slots.forEach(function (s, k) {
       s.el.animate([{ opacity: 0, transform: 'translateY(calc(34 * var(--ku))) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 300 + k * 120, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
       s.img.animate([{ transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 1600, delay: 300 + k * 120, easing: 'cubic-bezier(.22,1,.36,1)' });

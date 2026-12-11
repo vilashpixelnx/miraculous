@@ -6,7 +6,7 @@
 .rm{--ru:min(calc(100vw/1440),calc(100vh/1080));--rm-acc:#d8ee8e;--rm-navy:#121F18;--rm-ink:#fff;--rm-muted:#c4cabd;
   position:relative;background:var(--rm-navy);overflow:hidden;color:var(--rm-ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .rm *{box-sizing:border-box}
-.rm-frame{position:relative;width:calc(1440*var(--ru));height:calc(1080*var(--ru));margin:calc(100px - 140*var(--ru)) auto calc(100px - 80*var(--ru))}
+.rm-frame{position:relative;width:calc(1440*var(--ru));height:calc(1150*var(--ru));margin:calc(100px - 140*var(--ru)) auto calc(100px - 51*var(--ru))}
 .rm-frame>*{position:absolute}
 
 /* badge / headline / subline */
@@ -16,19 +16,53 @@
 .rm-title span+span{color:var(--rm-acc)}
 .rm-sub{left:0;right:0;top:calc(352*var(--ru));margin:0;text-align:center;font-size:calc(20.8*var(--ru));line-height:calc(32*var(--ru));color:var(--rm-muted)}
 
+/* hanging leaves in the top-left corner (assets/images/footer-leaf.webp) */
+.rm-leaf{position:absolute;z-index:1;left:0;top:0;width:min(400px,27vw);height:auto;pointer-events:none;user-select:none;transform-origin:8% 0;animation:rm-sway 7s ease-in-out infinite}
+@keyframes rm-sway{0%,100%{transform:translateX(0)}35%{transform:translateX(16px)}70%{transform:translateX(-8px)}}
+@media (prefers-reduced-motion:reduce){.rm-leaf{animation:none}}
+
+/* Sun glow - horizon: a thin bright line of light with a warm glow rising above it, as if the sun is just behind the cards */
+.rm-sun{left:calc(720*var(--ru) - 600*var(--ru));top:calc(690*var(--ru) - 600*var(--ru));width:calc(1200*var(--ru));height:calc(1200*var(--ru));z-index:0;pointer-events:none}
+.rm-halo,.rm-core,.rm-arcs{display:none}
+.rm-hz{position:absolute;left:50%;top:calc(484*var(--ru));width:calc(1500*var(--ru));margin-left:calc(-750*var(--ru))}
+.rm-hz b{position:absolute;display:block}
+.rm-hz .g{left:0;right:0;bottom:0;height:calc(250*var(--ru));background:radial-gradient(ellipse 46% 100% at 50% 100%,rgba(255,208,96,.7) 0%,rgba(255,164,56,.34) 36%,rgba(255,132,40,.1) 66%,transparent 100%);animation:rm-breathe 6s ease-in-out infinite;transform-origin:50% 100%}
+.rm-hz .l{left:0;right:0;top:calc(-2*var(--ru));height:calc(3*var(--ru));background:linear-gradient(90deg,transparent 0%,rgba(255,224,140,.65) 18%,#fffbe0 50%,rgba(255,224,140,.65) 82%,transparent 100%);box-shadow:0 0 calc(26*var(--ru)) calc(6*var(--ru)) rgba(255,196,80,.62)}
+.rm-hz .f{left:50%;top:calc(-34*var(--ru));width:calc(360*var(--ru));height:calc(68*var(--ru));margin-left:calc(-180*var(--ru));background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,252,230,.95) 0%,rgba(255,218,110,.5) 34%,transparent 72%);animation:rm-flare 6s ease-in-out infinite}
+.rm-title,.rm-sub{text-shadow:0 0 calc(18*var(--ru)) rgba(14,26,20,.9),0 0 calc(5*var(--ru)) rgba(14,26,20,.7)}
+@keyframes rm-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.04);opacity:1}}
+@keyframes rm-flare{0%,100%{opacity:.8;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.18)}}
+@media (prefers-reduced-motion:reduce){.rm-hz .g,.rm-hz .f{animation:none}}
+
+.rm-badge,.rm-title,.rm-sub{z-index:2}
+
 /* curved photo carousel */
 .rm-cards{left:0;top:0;width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;z-index:1}
 .rm-cards.drag{cursor:grabbing}
 .rm-card{position:absolute;left:0;top:0;overflow:hidden;background:#1a2640;will-change:transform,clip-path}
 .rm-card img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none}
 
+/* four category features under the carousel (icon tile + title + one line) */
+.rm-feats{left:0;right:0;top:calc(902*var(--ru));margin:0;padding:0;list-style:none;display:flex;justify-content:center;z-index:3}
+.rm-feats li{display:flex;align-items:center;gap:calc(16*var(--ru));padding:0 calc(38*var(--ru));height:calc(56*var(--ru));border-left:1px solid rgba(247,243,234,.2);font-family:'Instrument Sans',system-ui,sans-serif}
+.rm-feats li:first-child{border-left:0}
+.rm-fi{flex:none;width:calc(52*var(--ru));height:calc(52*var(--ru));display:grid;place-items:center;border-radius:calc(15*var(--ru));border:1.5px solid rgba(188,239,44,.75);background:rgba(188,239,44,.05);box-shadow:inset 0 0 calc(14*var(--ru)) rgba(188,239,44,.1);transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s}
+.rm-fi svg{width:calc(26*var(--ru));height:calc(26*var(--ru));fill:none;stroke:#bcef2c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rm-feats li:hover .rm-fi{transform:translateY(calc(-3*var(--ru)));background:rgba(188,239,44,.14);box-shadow:inset 0 0 calc(14*var(--ru)) rgba(188,239,44,.14),0 0 calc(22*var(--ru)) rgba(188,239,44,.3)}
+.rm-feats b{display:block;font-size:calc(21*var(--ru));font-weight:600;line-height:1.15;color:#f7f3ea;white-space:nowrap}
+.rm-feats li span:not(.rm-fi){display:block;margin-top:calc(4*var(--ru));font-size:calc(15.5*var(--ru));color:#cdd6c8;white-space:nowrap}
+
 /* CTA block: a themed tag + the lime pill button (same style as the other sections) */
-.rm-cta{left:0;right:0;top:calc(886*var(--ru));display:flex;flex-direction:column;align-items:center;gap:calc(18*var(--ru));z-index:4}
-.rm-tag{display:inline-flex;align-items:center;gap:calc(12*var(--ru));height:calc(38*var(--ru));padding:0 calc(22*var(--ru)) 0 calc(8*var(--ru));border-radius:999px;border:1px solid rgba(188,239,44,.5);background:rgba(255,255,255,.05);color:#f7f3ea;font-family:'Instrument Sans',system-ui,sans-serif;font-size:calc(17*var(--ru));font-weight:500}
-.rm-tag svg{width:calc(26*var(--ru));height:calc(26*var(--ru));padding:calc(5*var(--ru));border-radius:50%;background:#bcef2c;fill:#10200a;stroke:none}
-.rm-btn{display:flex;align-items:center;justify-content:center;height:calc(58*var(--ru));padding:0 calc(40*var(--ru));border-radius:999px;background:linear-gradient(90deg,#bcef2c,#d8ee8e);color:#10200a;font-family:'Instrument Sans',system-ui,sans-serif;font-size:calc(19*var(--ru));font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:0 0 calc(30*var(--ru)) rgba(188,239,44,.38);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
-.rm-btn:hover{transform:translateY(calc(-2*var(--ru)));box-shadow:0 0 calc(42*var(--ru)) rgba(188,239,44,.55)}
+.rm-cta{left:0;right:0;top:calc(992*var(--ru));display:flex;flex-direction:column;align-items:center;gap:calc(18*var(--ru));z-index:4}
+.rm-tag{display:flex;align-items:center;gap:calc(20*var(--ru));color:#f7f3ea;font-family:'Instrument Sans',system-ui,sans-serif;font-size:calc(21*var(--ru));font-weight:600;line-height:1;white-space:nowrap}
+.rm-tag i{width:calc(86*var(--ru));height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(188,239,44,0),#bcef2c)}
+.rm-tag i:last-child{background:linear-gradient(90deg,#bcef2c,rgba(188,239,44,0))}
+.rm-btn{display:flex;align-items:center;gap:calc(26*var(--ru));height:calc(68*var(--ru));padding:0 calc(9*var(--ru)) 0 calc(42*var(--ru));border-radius:999px;background:linear-gradient(90deg,#bcef2c,#d4f25a);color:#10200a;font-family:'Instrument Sans',system-ui,sans-serif;font-size:calc(26*var(--ru));font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:0 0 calc(34*var(--ru)) rgba(188,239,44,.42),0 calc(14*var(--ru)) calc(30*var(--ru)) rgba(188,239,44,.18);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.rm-btn em{flex:none;width:calc(50*var(--ru));height:calc(50*var(--ru));display:grid;place-items:center;border-radius:50%;background:#10200a}
+.rm-btn em svg{width:calc(23*var(--ru));height:calc(23*var(--ru));fill:none;stroke:#bcef2c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.rm-btn:hover{transform:translateY(calc(-3*var(--ru)));box-shadow:0 0 calc(46*var(--ru)) rgba(188,239,44,.6),0 calc(16*var(--ru)) calc(34*var(--ru)) rgba(188,239,44,.25)}
+.rm-btn:hover em svg{transform:translateX(calc(3*var(--ru)))}
 .rm a:focus-visible{outline:2px solid var(--rm-acc);outline-offset:3px}
 
 /* before the entrance runs (added by JS, skipped for reduced motion) */
-.rm-pre .rm-badge,.rm-pre .rm-title span,.rm-pre .rm-sub,.rm-pre .rm-cards,.rm-pre .rm-tag,.rm-pre .rm-btn{opacity:0}
+.rm-pre .rm-badge,.rm-pre .rm-title span,.rm-pre .rm-sub,.rm-pre .rm-sun,.rm-pre .rm-cards,.rm-pre .rm-feats li,.rm-pre .rm-tag,.rm-pre .rm-btn{opacity:0}

@@ -13,7 +13,7 @@
   function intro() {
     sec.classList.remove('pre');
     $$('.hw-lfi').forEach(function (l, k) { l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, delay: 100 + k * 140, fill: 'backwards' }); });
-    var top = $('.hw-top'); up($('.hw-eyebrow'), '14', 60); up($('.hw-h'), '22', 150); up($('.hw-sub'), '16', 260);
+    var top = $('.hw-top'); up($('.hw-eyebrow'), '14', 60); up($('.hw-sub'), '16', 260);
     $$('.hw-card').forEach(function (c, k) {
       var d = 380 + k * 220;
       c.animate([{ opacity: 0, transform: 'translateY(calc(46 * var(--ku))) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: d, easing: E, fill: 'backwards' });

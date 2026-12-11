@@ -11,8 +11,6 @@
 .hw-lfi{position:absolute;pointer-events:none;user-select:none;height:auto}
 .hw-tl{left:0;top:0;width:calc(340*var(--ku))}
 .hw-tr{right:0;top:0;width:calc(300*var(--ku))}
-.hw-bl{left:0;bottom:0;width:calc(200*var(--ku))}
-.hw-br{right:0;bottom:0;width:calc(280*var(--ku))}
 
 /* heading */
 .hw-top{left:0;right:0;top:calc(56*var(--ku));text-align:center}

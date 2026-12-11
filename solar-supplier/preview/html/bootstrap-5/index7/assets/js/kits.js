@@ -125,7 +125,7 @@
   function intro() {
     sec.classList.remove('pre');
     var up = function (el, y, delay) { el.animate([{ opacity: 0, transform: 'translateY(calc(' + y + ' * var(--ku)))' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); };
-    var order = ['.kp-eyebrow', '.kp-h', '.kp-meta', '.kp-name', '.kp-desc', '.kp-specs', '.kp-buy', '.kp-quote', '.kp-nav'];
+    var order = ['.kp-eyebrow', '.kp-meta', '.kp-name', '.kp-desc', '.kp-specs', '.kp-buy', '.kp-quote', '.kp-nav'];
     order.forEach(function (s, k) { up($(s), k === 8 ? '16' : '22', 120 + k * 90); });
     $('.kp-arch').animate([{ clipPath: 'inset(100% 0 0 0 round 292px 292px 30px 30px)' }, { clipPath: 'inset(0 0 0 0 round 292px 292px 30px 30px)' }], { duration: 1200, delay: 160, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'backwards' });
     photos.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 1800, delay: 300, easing: 'cubic-bezier(.22,1,.36,1)' });

@@ -22,6 +22,8 @@ Author: PixelNX
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/how.css">
     <link rel="stylesheet" href="assets/css/calc.css">
+    <link rel="stylesheet" href="assets/css/daystory.css">
+    <link rel="stylesheet" href="assets/css/dayreal.css">
     <link rel="stylesheet" href="assets/css/quote.css">
 </head>
 
@@ -34,8 +36,8 @@ Author: PixelNX
                 <ul class="links" id="navLinks">
                     <li><a href="#how">How It Works</a></li>
                     <li><a href="blog.html">Our Cases</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#kits2">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
                     <li><a href="blog.html">Resources</a></li>
                     <li class="only-m"><a href="trade.html">Customers</a></li>
                 </ul>
@@ -98,7 +100,7 @@ Author: PixelNX
                     <path d="M50 14V140M50 52C65 60 76 70 82 82M50 84C36 92 26 102 20 112" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
                 </symbol>
                 <clipPath id="abShape" clipPathUnits="objectBoundingBox">
-                    <path d="M.31 0H.925Q1 0 1 .1V.875Q1 .985 .915 .995L.09 1Q-.01 1 .005 .9L.205 .095Q.225 .01 .31 0Z"/>
+                    <path d="M.272 0H.902Q1 0 1 .115V.885Q1 1 .902 1H.115Q.004 1 .014 .885L.104 .24Q.125 .02 .272 0Z"/>
                 </clipPath>
             </defs>
         </svg>
@@ -131,14 +133,22 @@ Author: PixelNX
 
     <!-- 3. Real homes (curved carousel) -->
     <section class="rm" id="reels">
+        <img class="rm-leaf" src="assets/images/footer-leaf.webp" alt="" aria-hidden="true" draggable="false">
         <div class="rm-frame">
             <div class="rm-badge">Trusted by 12,400+ homeowners and businesses</div>
             <h2 class="rm-title"><span>Real Homes. Real Businesses.</span><span>Real Solar Savings.</span></h2>
             <p class="rm-sub">See how families, farms and businesses cut their power<br>bills with solar and battery systems, installed by<br>our certified local crews.</p>
+            <div class="rm-sun" aria-hidden="true"><i class="rm-hz"><b class="g"></b><b class="l"></b><b class="f"></b></i><i class="rm-halo"></i><i class="rm-core"></i><span class="rm-arcs"><i class="rm-rays"></i><i class="rm-ring r3"></i><i class="rm-ring r2"></i><i class="rm-ring r1"></i><i class="rm-orbit"><b></b></i></span></div>
             <div class="rm-cards" id="rmCards" aria-label="Solar install clips"></div>
+            <ul class="rm-feats">
+                <li><span class="rm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><b>Homes</b><span>Lower bills, higher comfort</span></div></li>
+                <li><span class="rm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.2-4.5h13.6L20 9M4 9h16v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0A2.5 2.5 0 0 1 4 10.5zM5.5 13v7.5h13V13M10 20.5v-4h4v4"/></svg></span><div><b>Businesses</b><span>Reduce operating costs</span></div></li>
+                <li><span class="rm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-4 0-6-2.5-6-6 4 0 6 2 6 6zM12 15c0-3 2-5 6-5 0 3.5-2 5-6 5z"/></svg></span><div><b>Farms</b><span>Reliable, clean power</span></div></li>
+                <li><span class="rm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16.5" rx="2.5"/><path d="M10 2h4M12.6 8.5L10 12.5h3.2L11.4 17"/></svg></span><div><b>Battery Systems</b><span>Store more, save more</span></div></li>
+            </ul>
             <div class="rm-cta">
-                <span class="rm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></svg>Your roof could be next</span>
-                <a class="rm-btn" href="#quote">Get a Free Quote</a>
+                <span class="rm-tag"><i></i>Your roof could be next<i></i></span>
+                <a class="rm-btn" href="#quote"><span>Get a Free Quote</span><em aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
             </div>
         </div>
     </section>
@@ -159,7 +169,7 @@ Author: PixelNX
                 <symbol id="kq-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
             </defs>
         </svg>
-        <svg class="kq-swoosh" viewBox="0 0 520 380" aria-hidden="true"><defs><linearGradient id="kqSw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fb236" stop-opacity="0"/><stop offset="1" stop-color="#3f6b0e" stop-opacity=".34"/></linearGradient></defs><path d="M520 0V300C440 330 330 300 290 210C255 130 170 70 70 70C230 0 400 20 520 0Z" fill="url(#kqSw)"/><path d="M70 70C170 70 255 130 290 210C330 300 440 330 520 300" fill="none" stroke="#bcef2c" stroke-width="3"/></svg>
+        <img class="kq-leaf" src="assets/images/footer-leaf.webp" alt="" draggable="false">
         <div class="kq-stage">
             <div class="kq-top kq-rv">
                 <div class="kq-eyebrow"><i></i>Solar equipment collection<i></i></div>
@@ -184,6 +194,7 @@ Author: PixelNX
                 </div>
             </div>
 
+            <img class="kq-set" src="assets/images/bokay-leaf.png" alt="" draggable="false">
             <div class="kq-info kq-rv">
                 <div class="kq-meta"><span class="kq-cat"><span class="kq-m"><span class="kq-s" id="kqCap"></span></span></span><span class="kq-new" id="kqNew">New</span></div>
                 <h3 class="kq-name"><span class="kq-m"><span class="kq-s" id="kqName"></span></span></h3>
@@ -225,7 +236,7 @@ Author: PixelNX
         </svg>
         <div class="pj-stage">
             <div class="pj-eyebrow pj-rv">Our projects<i></i></div>
-            <h2 class="pj-h pj-rv">Featured Solar <em>Installations</em></h2>
+            <h2 class="pj-h">Featured Solar <em>Installations</em></h2>
             <p class="pj-lead pj-rv">Real projects, real impact — see how Solar Supplier is powering homes and businesses with clean, reliable solar.</p>
 
             <div class="pj-card pj-c0 pj-rv"><div class="pj-ph"></div><i class="pj-shade"></i>
@@ -270,11 +281,9 @@ Author: PixelNX
                 <symbol id="hw-lf" viewBox="0 0 120 70"><path d="M2 66C0 30 32 4 116 2 118 40 86 68 2 66z"/><path d="M2 66C40 40 74 22 112 6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></symbol>
             </defs>
         </svg>
-        <!-- photos: assets/images/how/step-1..3.jpg (1000x700). corner leaves: assets/images/how/leaf-tl / leaf-tr / leaf-bl / leaf-br .png -->
+        <!-- photos: assets/images/how/step-1..3.jpg (1000x700). corner leaves: assets/images/how/leaf-tl / leaf-tr .png -->
         <img class="hw-lfi hw-tl" src="assets/images/how/leaf-tl.png" alt="" draggable="false">
         <img class="hw-lfi hw-tr" src="assets/images/how/leaf-tr.png" alt="" draggable="false">
-        <img class="hw-lfi hw-bl" src="assets/images/how/leaf-bl.png" alt="" draggable="false">
-        <img class="hw-lfi hw-br" src="assets/images/how/leaf-br.png" alt="" draggable="false">
         <div class="hw-stage">
             <div class="hw-top hw-rv">
                 <div class="hw-eyebrow"><i></i>How it works<i></i></div>
@@ -380,11 +389,40 @@ Author: PixelNX
             <div class="cl-house" aria-hidden="true"><img src="assets/images/calc/house-img.webp" alt="" width="766" height="293" draggable="false"></div>
     </section>
 
+    <!-- A day with solar: scroll moves the clock from sunrise to midnight -->
+    <section class="dy dr dr-home" id="dayReal" aria-label="How solar works through a day. Scroll to move the clock.">
+        <div class="dy-wrap"><div class="dy-stick">
+            <div class="dy-top"><div><div class="ip-eyebrow"><i></i>A day with solar<i></i></div><h2 class="ip-h2">How solar <em>works</em></h2></div>
+                <span class="dy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to move the sun</span></div>
+            <div class="dy-sky"><div class="dr-scene">
+                <img class="dr-sky" src="assets/images/v7/sky-morning.webp" alt="" draggable="false"><img class="dr-sky" src="assets/images/v7/sky-midday.webp" alt="" draggable="false" loading="lazy"><img class="dr-sky" src="assets/images/v7/sky-sunset.webp" alt="" draggable="false" loading="lazy"><img class="dr-sky" src="assets/images/v7/sky-night.webp" alt="" draggable="false" loading="lazy">
+                <div class="dr-tint"></div>
+                <div class="dr-pole"><img src="assets/images/v7/grid-pole.png" alt="Utility pole connected to the power grid" draggable="false">
+                    <span class="dr-pin up" style="left:45%;top:5.6%"><i></i><em><b id="drPg">0.0 kW</b><span id="drPgl">Grid</span></em></span></div>
+
+                <div class="dr-house"><img class="d" src="assets/images/v7/banner/house-morning.webp" alt="Modern home with rooftop solar panels" draggable="false"><img class="n" src="assets/images/v7/banner/house-night-aligned.webp" alt="" draggable="false">
+                    <span class="dr-pin up" style="left:56%;top:26%"><i></i><em><b id="drPs">0.0 kW</b>Solar panels</em></span>
+                    <span class="dr-pin dn" style="left:53%;top:72%"><i></i><em><b id="drPu">0.0 kW</b>Home using</em></span>
+                    <span class="dr-pin up" style="left:91%;top:78%"><i></i><em class="bt"><svg class="dr-bat" viewBox="0 0 40 72" aria-hidden="true"><defs><clipPath id="drBc"><rect x="6" y="13" width="28" height="54" rx="4"/></clipPath></defs><rect x="14" y="2" width="12" height="7" rx="2.5" fill="#fff" fill-opacity=".9"/><rect x="3" y="9" width="34" height="60" rx="8" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".85" stroke-width="2.4"/><g clip-path="url(#drBc)"><g id="drWave" transform="translate(0 40)"><g class="dr-wv"><path id="drWaveP" d="M-32 0q8-4 16 0t16 0t16 0t16 0t16 0t16 0t16 0v80h-112z" fill="#bcef2c"/></g></g><path d="M6 28H34M6 40H34M6 52H34" stroke="rgba(10,20,10,.28)" stroke-width="1.4"/></g><path id="drBolt" class="dr-bolt" d="M21.5 22l-8 13h6l-2.5 12 9-14.5h-6z" fill="#fff" stroke="#10200a" stroke-width="1.2" stroke-linejoin="round"/><g id="drDown" class="dr-down"><path d="M14 30l6 6 6-6M14 40l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><b id="drPb">0%</b><span id="drPbl">Home battery</span></div></em></span></div>
+                <svg class="dr-wire" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true"><path d="M260 201Q290 300 344 381" fill="none" stroke="#14110e" stroke-opacity=".75" stroke-width="1.6"/><path id="drWire" d="M303 201Q330 300 352 383" fill="none" stroke="#14110e" stroke-opacity=".8" stroke-width="1.8"/><path id="drFim" class="dy-flow" d="M303 201Q330 300 352 383" style="stroke:#ffb25a;color:#ffb25a"/><path id="drFex" class="dy-flow rev" d="M303 201Q330 300 352 383" style="stroke:#bcef2c;color:#bcef2c"/></svg>
+                <div class="dy-clock"><span class="dy-time" id="drTime">5:00 AM</span><span class="dy-phase" id="drPhase">Sunrise</span></div>
+                <div class="dy-cap" aria-live="polite"><b id="drCapT"></b><span id="drCapP"></span></div>
+            </div></div>
+            <div class="dy-meters">
+                <div class="dy-m"><span class="dy-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span><div><b id="drVs">0.0 kW</b><span class="l" id="drLs">Solar producing</span></div><i class="dy-bar"><i id="drBs"></i></i></div>
+                <div class="dy-m"><span class="dy-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><b id="drVu">0.0 kW</b><span class="l" id="drLu">Home using</span></div><i class="dy-bar"><i id="drBu"></i></i></div>
+                <div class="dy-m"><span class="dy-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></svg></span><div><b id="drVb">0.0 kW</b><span class="l" id="drLb">Battery</span></div><i class="dy-bar"><i id="drBb"></i></i></div>
+                <div class="dy-m grid"><span class="dy-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v10M8.5 21L12 11l3.5 10M9 8a4 4 0 0 1 6 0M6.5 5.5a8 8 0 0 1 11 0"/></svg></span><div><b id="drVg">0.0 kW</b><span class="l" id="drLg">Grid</span></div><i class="dy-bar"><i id="drBg"></i></i></div>
+            </div>
+            <div class="dy-rail"><div class="dy-line"><i class="dy-fill" id="drFill"></i><i class="dy-knob" id="drKnob"></i></div><div class="dy-ticks"><button type="button" data-t="6" aria-label="Jump to 6 AM"><i></i><span>6 AM</span></button><button type="button" data-t="9" aria-label="Jump to 9 AM"><i></i><span>9 AM</span></button><button type="button" data-t="12" aria-label="Jump to 12 PM"><i></i><span>12 PM</span></button><button type="button" data-t="15" aria-label="Jump to 3 PM"><i></i><span>3 PM</span></button><button type="button" data-t="18" aria-label="Jump to 6 PM"><i></i><span>6 PM</span></button><button type="button" data-t="21" aria-label="Jump to 9 PM"><i></i><span>9 PM</span></button><button type="button" data-t="24" aria-label="Jump to 12 AM"><i></i><span>12 AM</span></button></div></div>
+        </div></div>
+    </section>
+
     <!-- 5. Ready packages (arch stage + timeline slider; same design as the kit picker, every package re-themes the section) -->
     <section class="kp" id="packages" aria-label="Ready packages">
         <div class="kp-stage">
             <div class="kp-eyebrow kp-rv" style="--x:96;--y:60"><i></i>Ready packages<span>3 plans</span></div>
-            <h2 class="kp-h kp-rv" style="--x:96;--y:100"><span>Prefer it ready-made?</span><span>Pick a <em>package.</em></span></h2>
+            <h2 class="kp-h" style="--x:96;--y:100"><span>Prefer it ready-made?</span><span>Pick a <em>package.</em></span></h2>
 
             <div class="kp-info" style="--x:96;--y:282">
                 <div class="kp-meta kp-rv"><span class="kp-catw"><span class="kp-m"><span class="kp-s" id="kpCap"></span></span></span><span class="kp-new" id="kpNew">Most popular</span></div>
@@ -452,7 +490,7 @@ Author: PixelNX
 
             <div class="qt-copy">
                 <span class="qt-pill qt-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-bolt"/></svg>Solar Quote</span>
-                <h2 class="qt-h qt-rv">Get Your Free <span><em>Solar Quote</em> Today.</span></h2>
+                <h2 class="qt-h">Get Your Free <span><em>Solar Quote</em> Today.</span></h2>
                 <p class="qt-p qt-rv">Tell us about your home or business and we’ll send a custom solar plan and savings estimate within 24 hours.</p>
                 <ul class="qt-perks qt-rv"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-coins"/></svg>Lower Bills</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Clean Energy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-shield"/></svg>Expert Support</li></ul>
             </div>
@@ -508,8 +546,10 @@ Author: PixelNX
     <script src="assets/js/projects.js"></script>
     <script src="assets/js/how.js"></script>
     <script src="assets/js/calc.js"></script>
+    <script src="assets/js/dayreal.js"></script>
     <script src="assets/js/quote.js"></script>
     <script src="assets/js/about.js"></script>
+    <script src="assets/js/heading.js"></script>
 </body>
 
 </html>

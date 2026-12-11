@@ -61,11 +61,12 @@
   }
 
   /* ---- motion: auto-scroll + drag with momentum ---- */
-  var pos = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, last = now(), running = false;
+  var pos = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, last = now(), running = false, hover = false, sp = 1;   /* sp: auto-scroll speed factor (eases to 0 while a card is hovered) */
   function frameLoop() {
     if (!running) return;
     var t = now(), dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
-    if (!dragging) { pos += (SPEED + vel) * dt; vel *= Math.pow(0.05, dt); }  /* ~95% of the fling is gone after 1s */
+    sp += ((hover || dragging ? 0 : 1) - sp) * Math.min(1, dt * 7);
+    if (!dragging) { pos += (SPEED * sp + vel) * dt; vel *= Math.pow(0.05, dt); }  /* ~95% of the fling is gone after 1s */
     render(pos);
     requestAnimationFrame(frameLoop);
   }
@@ -73,6 +74,9 @@
     dragging = true; vel = 0; lastX = e.clientX; lastT = now();
     row.classList.add('drag'); row.setPointerCapture(e.pointerId);
   });
+  /* hover a card (mouse only) = the slider pauses; leave the cards = it slides on again */
+  row.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !dragging) hover = !!e.target.closest('.rm-card'); });
+  row.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
   row.addEventListener('pointermove', function (e) {
     if (!dragging) return;
     var t = now(), dx = e.clientX - lastX, dt = Math.max(1, t - lastT) / 1000;
@@ -118,7 +122,9 @@
     rise(sec.querySelector('.rm-badge'), { opacity: 0, transform: 'scale(.7)' }, 250, 700, 'cubic-bezier(.3,1.5,.5,1)');
     q('.rm-title span').forEach(function (el, i) { rise(el, { opacity: 0, transform: 'translateY(calc(46*' + ru + '))', filter: 'blur(14px)' }, 380 + i * 140, 900); });
     rise(sec.querySelector('.rm-sub'), { opacity: 0, transform: 'translateY(calc(20*' + ru + '))' }, 780, 800);
+    rise(sec.querySelector('.rm-sun'), { opacity: 0, transform: 'translateY(calc(90*' + ru + ')) scale(.85)' }, 500, 1600, 'cubic-bezier(.22,1,.36,1)');
     rise(row, { opacity: 0, transform: 'translateY(calc(120*' + ru + '))' }, 700, 1100);
+    q('.rm-feats li').forEach(function (el, i) { rise(el, { opacity: 0, transform: 'translateY(calc(18*' + ru + '))' }, 1050 + i * 110, 700); });
     rise(sec.querySelector('.rm-tag'), { opacity: 0, transform: 'translateY(calc(18*' + ru + '))' }, 1200, 700);
     rise(sec.querySelector('.rm-btn'), { opacity: 0, transform: 'translateY(calc(18*' + ru + ')) scale(.92)' }, 1350, 800, 'cubic-bezier(.3,1.4,.5,1)');
   }, { threshold: 0.3 }).observe(sec);

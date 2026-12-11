@@ -1,0 +1,91 @@
+/* Solar Supplier v7 - "Whatever the weather": pick sunny, cloudy, rain or a power cut. Clouds roll in, rain falls, lightning flashes, the neighbour goes dark and your home stays on. */
+.wx{position:relative;overflow:hidden;padding:100px 0;color:var(--ip-ink,#1e1b14);background:radial-gradient(34% 40% at 88% 8%,rgba(216,238,142,.34),transparent 72%),radial-gradient(30% 36% at 8% 92%,rgba(188,239,44,.14),transparent 72%),linear-gradient(180deg,#f3eedd,#fbf8ef)}
+.wx *{box-sizing:border-box}
+.wx-wrap{width:min(1280px,calc(100vw - 96px));margin:0 auto}
+.wx-head{text-align:center;margin-bottom:34px}
+.wx-head .ip-eyebrow{justify-content:center}
+.wx-head p{margin:16px auto 0;max-width:640px;font-size:19px;line-height:1.55;color:var(--ip-sub,#4a4941)}
+.wx-chips{display:flex;justify-content:center;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.wx-chips button{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px 0 20px;border-radius:999px;border:1.5px solid rgba(63,107,14,.25);background:#fff;color:var(--ip-ink,#1e1b14);font:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 10px 22px rgba(63,107,14,.1);transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.wx-chips button svg{width:26px;height:26px;fill:none;stroke:var(--ip-g1,#3f6b0e);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.wx-chips button:hover{transform:translateY(-3px)}
+.wx-chips button:focus-visible{outline:2px solid var(--ip-g1,#3f6b0e);outline-offset:3px}
+.wx-chips button.on{background:linear-gradient(160deg,#1f4a12,#10200a);border-color:#10200a;color:#fff;box-shadow:0 16px 30px rgba(16,32,10,.3)}
+.wx-chips button.on svg{stroke:#bcef2c}
+
+.wx-stage{position:relative;aspect-ratio:1280/500;border-radius:34px;overflow:hidden;border:3.5px solid #fff;box-shadow:0 30px 60px rgba(16,32,10,.3);background:#4fa3e3}
+.wx-stage svg{display:block;width:100%;height:100%}
+.wx-sky{transition:opacity .9s ease}
+.wx-stage[data-w=sunny] .sk-s,.wx-stage[data-w=cloudy] .sk-c,.wx-stage[data-w=rain] .sk-r,.wx-stage[data-w=outage] .sk-o{opacity:1}
+.wx-sky{opacity:0}
+.wx-sun{transition:opacity .9s}
+.wx-stage[data-w=rain] .wx-sun,.wx-stage[data-w=outage] .wx-sun{opacity:0}
+.wx-stage[data-w=cloudy] .wx-sun{opacity:.55}
+.wx-cl{transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1s}
+.wx-heavy .wx-cl{transform:translateX(-520px);opacity:0}
+.wx-stage[data-w=cloudy] .wx-heavy .wx-cl,.wx-stage[data-w=rain] .wx-heavy .wx-cl,.wx-stage[data-w=outage] .wx-heavy .wx-cl{transform:none;opacity:1}
+.wx-heavy .wx-cl:nth-child(2){transition-delay:.15s}.wx-heavy .wx-cl:nth-child(3){transition-delay:.3s}.wx-heavy .wx-cl:nth-child(4){transition-delay:.45s}
+.wx-heavy ellipse{transition:fill 1s}
+.wx-stage[data-w=cloudy] .wx-heavy ellipse{fill:#c1cad6}
+.wx-stage[data-w=rain] .wx-heavy ellipse{fill:#7b8798}
+.wx-stage[data-w=outage] .wx-heavy ellipse{fill:#2c3248}
+.wx-light{transition:opacity .8s}
+.wx-stage[data-w=rain] .wx-light,.wx-stage[data-w=outage] .wx-light{opacity:0}
+.wx-rain{opacity:0;transition:opacity .8s}
+.wx-stage[data-w=rain] .wx-rain,.wx-stage[data-w=outage] .wx-rain{opacity:1}
+.wx-rain line{stroke:#cfe6ff;stroke-width:2;stroke-linecap:round;animation:wxRain .75s linear infinite}
+.wx-stage[data-w=outage] .wx-rain line{stroke:#9db8e8}
+@keyframes wxRain{from{transform:translate(0,-80px)}to{transform:translate(-26px,540px)}}
+.wx-bolt{opacity:0}
+.wx-stage[data-w=outage] .wx-bolt{animation:wxBolt 4.6s infinite}
+@keyframes wxBolt{0%,86%,100%{opacity:0}88%{opacity:1}90%{opacity:0}92%{opacity:.9}95%{opacity:0}}
+.wx-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.wx-stage[data-w=outage] .wx-flash{animation:wxFlash 4.6s infinite}
+@keyframes wxFlash{0%,86%,100%{opacity:0}88%{opacity:.5}90%{opacity:0}92%{opacity:.35}95%{opacity:0}}
+.wx-ground,.wx-hill{transition:fill 1s}
+.wx-stage[data-w=sunny] .wx-hill{fill:#82bb4a}.wx-stage[data-w=sunny] .wx-ground{fill:#5f9f2e}
+.wx-stage[data-w=cloudy] .wx-hill{fill:#6f9e45}.wx-stage[data-w=cloudy] .wx-ground{fill:#528a2b}
+.wx-stage[data-w=rain] .wx-hill{fill:#4a7340}.wx-stage[data-w=rain] .wx-ground{fill:#3d6a2c}
+.wx-stage[data-w=outage] .wx-hill{fill:#162a22}.wx-stage[data-w=outage] .wx-ground{fill:#10261a}
+.wx-panel{transition:fill 1s}
+.wx-stage[data-w=sunny] .wx-panel{fill:#3d7fe0}.wx-stage[data-w=cloudy] .wx-panel{fill:#2c5aa8}.wx-stage[data-w=rain] .wx-panel{fill:#20438a}.wx-stage[data-w=outage] .wx-panel{fill:#15275a}
+.wx-wall,.wx-roof,.wx-nwall,.wx-nroof{transition:fill 1s}
+.wx-stage[data-w=sunny] .wx-wall,.wx-stage[data-w=sunny] .wx-nwall{fill:#f6efdc}.wx-stage[data-w=cloudy] .wx-wall,.wx-stage[data-w=cloudy] .wx-nwall{fill:#e3dcc9}.wx-stage[data-w=rain] .wx-wall,.wx-stage[data-w=rain] .wx-nwall{fill:#c9c4b6}.wx-stage[data-w=outage] .wx-wall,.wx-stage[data-w=outage] .wx-nwall{fill:#3a4058}
+.wx-stage[data-w=sunny] .wx-roof,.wx-stage[data-w=sunny] .wx-nroof{fill:#566b86}.wx-stage[data-w=cloudy] .wx-roof,.wx-stage[data-w=cloudy] .wx-nroof{fill:#4b5d76}.wx-stage[data-w=rain] .wx-roof,.wx-stage[data-w=rain] .wx-nroof{fill:#3d4c63}.wx-stage[data-w=outage] .wx-roof,.wx-stage[data-w=outage] .wx-nroof{fill:#1d2740}
+.wx-win{opacity:0;transition:opacity .8s}
+.wx-stage[data-w=cloudy] .wx-win{opacity:.2}.wx-stage[data-w=rain] .wx-win{opacity:.8}.wx-stage[data-w=outage] .wx-win{opacity:1}
+.wx-nwin{opacity:0;transition:opacity .8s}
+.wx-stage[data-w=cloudy] .wx-nwin{opacity:.2}.wx-stage[data-w=rain] .wx-nwin{opacity:.8}.wx-stage[data-w=outage] .wx-nwin{opacity:0}
+.wx-flow{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12;opacity:0;animation:wxFlow 1s linear infinite;filter:drop-shadow(0 0 4px currentColor);transition:opacity .6s}
+@keyframes wxFlow{to{stroke-dashoffset:-28}}
+.wx-stage[data-w=sunny] .f-pb,.wx-stage[data-w=sunny] .f-ex,.wx-stage[data-w=cloudy] .f-pb{opacity:1}
+.wx-stage[data-w=rain] .f-bh,.wx-stage[data-w=outage] .f-bh{opacity:1}
+.wx-spark{opacity:0}
+.wx-stage[data-w=outage] .wx-spark{animation:wxSpark .9s steps(2) infinite}
+@keyframes wxSpark{0%{opacity:0}30%{opacity:1}60%{opacity:.2}100%{opacity:0}}
+.wx-cut{opacity:0;transition:opacity .6s}
+.wx-stage[data-w=outage] .wx-cut{opacity:1}
+
+.wx-now{position:absolute;left:24px;top:22px;padding:10px 20px 12px;border-radius:20px;color:#fff;background:rgba(8,16,36,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.24)}
+.wx-now small{display:block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#d8ee8e}
+.wx-now b{display:block;margin-top:2px;font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:600;line-height:1.05}
+.wx-tag{position:absolute;transform:translate(-50%,-50%);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap;color:#3f6b0e;background:rgba(255,255,255,.92);border:1px solid rgba(63,107,14,.25);box-shadow:0 6px 14px rgba(0,0,0,.2);transition:background .5s,color .5s,border-color .5s}
+.wx-stage[data-w=outage] .wx-tag.you{background:#bcef2c;color:#10200a;border-color:#bcef2c}
+.wx-tag.nb{transition:background .5s,color .5s}
+.wx-stage[data-w=outage] .wx-tag.nb{background:#3a1a1a;color:#ffb3a0;border-color:#a8453a}
+.wx-tag.grid{opacity:0;background:#3a1a1a;color:#ffb3a0;border-color:#a8453a;transition:opacity .6s}
+.wx-stage[data-w=outage] .wx-tag.grid{opacity:1}
+
+.wx-meters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.wx-m{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:#fcfaf3;border:3.5px solid #fff;box-shadow:0 12px 26px rgba(63,107,14,.14),0 0 0 1px rgba(63,107,14,.06)}
+.wx-mi{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#e6f0b6}
+.wx-mi svg{width:25px;height:25px;fill:none;stroke:var(--ip-g1,#3f6b0e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wx-m b{display:block;font-family:'Newsreader',Georgia,serif;font-size:28px;font-weight:600;line-height:1.05;white-space:nowrap}
+.wx-m span.l{display:block;margin-top:3px;font-size:13.5px;color:var(--ip-sub,#4a4941)}
+.wx-m.down .wx-mi{background:#f6d4cb}.wx-m.down .wx-mi svg{stroke:#b3402e}.wx-m.down b{color:#b3402e}
+.wx-msg{display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px 24px;border-radius:22px;font-size:18px;line-height:1.5;color:#fff;background:linear-gradient(110deg,#15241c,#1d3a14);box-shadow:0 18px 36px rgba(16,32,10,.24)}
+.wx-msg svg{flex:none;width:30px;height:30px;fill:none;stroke:#bcef2c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.wx-rain line,.wx-flow,.wx-spark,.wx-stage[data-w=outage] .wx-bolt,.wx-stage[data-w=outage] .wx-flash{animation:none}.wx-cl,.wx-sky,.wx-sun{transition:none}}
+
+.wx-glass{transition:fill 1s}
+.wx-stage[data-w=cloudy] .wx-glass{fill:#93aac2}.wx-stage[data-w=rain] .wx-glass{fill:#6e8299}.wx-stage[data-w=outage] .wx-glass{fill:#141b32}
