@@ -2,7 +2,7 @@
 <!--
 Template Name: Solar Supplier HTML5 Website Template
 Version: 7.0.0
-Author: PixelNX
+Author: Kamlesh Yadav
 -->
 <html lang="en">
 
@@ -11,51 +11,50 @@ Author: PixelNX
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Solar Supplier - Responsive HTML Template</title>
     <meta name="description" content="Forget the energy market, weather conditions and seasons. Our Smart Controller guarantees you get no electricity bill for seven years.">
-    <meta name="author" content="PixelNX">
+    <meta name="author" content="Kamlesh Yadav">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="stylesheet" href="assets/css/hero.css">
     <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/about.css">
-    <link rel="stylesheet" href="assets/css/reels.css">
-    <link rel="stylesheet" href="assets/css/kits.css">
-    <link rel="stylesheet" href="assets/css/kits2.css">
-    <link rel="stylesheet" href="assets/css/projects.css">
-    <link rel="stylesheet" href="assets/css/how.css">
-    <link rel="stylesheet" href="assets/css/calc.css">
-    <link rel="stylesheet" href="assets/css/daystory.css">
-    <link rel="stylesheet" href="assets/css/dayreal.css">
-    <link rel="stylesheet" href="assets/css/quote.css">
+    <link rel="stylesheet" href="assets/css/sections.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
 <body>
+            <!-- ===== HEADER / NAVIGATION : START ===== -->
+            <!-- logo, menu, contact, quote bag -->
             <header class="bar">
                 <a class="logo" href="index.html" aria-label="Solar Supplier">
                     <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg>
                     Solar Supplier
                 </a>
                 <ul class="links" id="navLinks">
-                    <li><a href="#how">How It Works</a></li>
-                    <li><a href="blog.html">Our Cases</a></li>
+                    <li><a class="cur" aria-current="page" href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
                     <li><a href="shop.html">Shop</a></li>
-                    <li><a href="blog.html">Resources</a></li>
-                    <li class="only-m"><a href="trade.html">Customers</a></li>
+                    <li><a href="trade.html">For Business</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li class="only-m"><a href="contact.html">Contact</a></li>
                 </ul>
-                <div class="side"><a href="trade.html">Customers</a><a class="cta" href="contact.html"><span class="l">Get an Instant Quote</span><span class="s">Get a Quote</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
+                <div class="side"><a href="contact.html">Contact</a><a class="qbag" href="quote.html" aria-label="Your quote, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><i class="qn">0</i></a><a class="cta" href="contact.html"><span class="l">Get an Instant Quote</span><span class="s">Get a Quote</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
             </header>
+            <!-- ===== HEADER / NAVIGATION : END ===== -->
+    <!-- ===== HERO BANNER : START ===== -->
+    <!-- sky + grid day/night scene with house -->
     <main class="hero">
         <div class="layer sky">
-            <img id="skyM" alt="" src="assets/images/v7/banner/sky-gridon.webp">
-            <img id="skyN" alt="" src="assets/images/v7/banner/sky-gridoff.webp">
+            <img decoding="async" id="skyM" alt="Morning sky" src="assets/images/v7/banner/sky-gridon.webp">
+            <img decoding="async" id="skyN" alt="Night sky" src="assets/images/v7/banner/sky-gridoff.webp">
         </div>
         <div class="layer home">
             <div class="set is-on" id="setM">
-                <div class="layer ground"><img alt="" src="assets/images/v7/banner/ground-gridon.webp"></div>
-                <div class="stage"><img class="cut" alt="" src="assets/images/v7/banner/house-morning.webp" style="left:28.1%;top:33.5%;width:44%"></div>
+                <div class="layer ground"><img decoding="async" alt="Ground with power grid on" src="assets/images/v7/banner/ground-gridon.webp"></div>
+                <div class="stage"><img decoding="async" class="cut" alt="Solar home in the morning" src="assets/images/v7/banner/house-morning.webp" style="left:28.1%;top:33.5%;width:44%"></div>
             </div>
             <div class="set" id="setN">
-                <div class="layer ground"><img alt="" src="assets/images/v7/banner/ground-gridoff.webp"></div>
-                <div class="stage"><img class="cut" alt="" src="assets/images/v7/banner/house-night-aligned.webp" style="left:28.1%;top:33.5%;width:44%"></div>
+                <div class="layer ground"><img decoding="async" alt="Ground with power grid off" src="assets/images/v7/banner/ground-gridoff.webp"></div>
+                <div class="stage"><img decoding="async" class="cut" alt="Solar home at night" src="assets/images/v7/banner/house-night-aligned.webp" style="left:28.1%;top:33.5%;width:44%"></div>
             </div>
         </div>
         <div class="tilt"></div>
@@ -89,7 +88,9 @@ Author: PixelNX
             </div>
         </div>
     </main>
+    <!-- ===== HERO BANNER : END ===== -->
 
+    <!-- ===== ABOUT : START ===== -->
     <!-- 2. About -->
     <section class="ab" id="about">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -117,11 +118,11 @@ Author: PixelNX
                 </ul>
                 <div class="ab-cta reveal" style="--d:.32s">
                     <a class="ab-btn" href="#how">Learn More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-                    <a class="ab-play" href="#"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i>Watch Our Story</a>
+                    <a class="ab-play" href="about.html#journey"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i>Watch Our Story</a>
                 </div>
             </div>
             <div class="ab-visual reveal" style="--d:.2s">
-                <div class="ab-frame"><div class="ab-photo"><img src="assets/images/about/about-house.webp" alt="Modern home with a rooftop solar array at sunset" width="890" height="620" loading="lazy"></div></div>
+                <div class="ab-frame"><div class="ab-photo"><img decoding="async" src="assets/images/about/about-house.webp" alt="Modern home with a rooftop solar array at sunset" width="890" height="620" loading="lazy"></div></div>
                 <svg class="ab-leaf l1" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg><svg class="ab-leaf l2" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg><svg class="ab-leaf l3" viewBox="0 0 100 150" aria-hidden="true"><use href="#abLeaf"/></svg>
                 <div class="ab-card">
                     <span class="sun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.2"/><path d="M20 4.5v4.6M20 30.9v4.6M4.5 20h4.6M30.9 20h4.6M9 9l3.3 3.3M27.7 27.7L31 31M9 31l3.3-3.3M27.7 12.3L31 9"/></svg></span>
@@ -130,10 +131,12 @@ Author: PixelNX
             </div>
         </div>
     </section>
+    <!-- ===== ABOUT : END ===== -->
 
+    <!-- ===== REAL HOMES : START ===== -->
     <!-- 3. Real homes (curved carousel) -->
     <section class="rm" id="reels">
-        <img class="rm-leaf" src="assets/images/footer-leaf.webp" alt="" aria-hidden="true" draggable="false">
+        <img loading="lazy" decoding="async" class="rm-leaf" src="assets/images/footer-leaf.webp" alt="Leaf decoration" aria-hidden="true" draggable="false">
         <div class="rm-frame">
             <div class="rm-badge">Trusted by 12,400+ homeowners and businesses</div>
             <h2 class="rm-title"><span>Real Homes. Real Businesses.</span><span>Real Solar Savings.</span></h2>
@@ -152,7 +155,9 @@ Author: PixelNX
             </div>
         </div>
     </section>
+    <!-- ===== REAL HOMES : END ===== -->
 
+    <!-- ===== SOLAR KIT PICKER : START ===== -->
     <!-- 4b. Solar kit picker, version B (index list + scene panel + info card + quote bar) -->
     <section class="kq" id="kits2" aria-label="Solar equipment collection">
         <svg class="kq-defs" aria-hidden="true" focusable="false">
@@ -169,7 +174,7 @@ Author: PixelNX
                 <symbol id="kq-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
             </defs>
         </svg>
-        <img class="kq-leaf" src="assets/images/footer-leaf.webp" alt="" draggable="false">
+        <img loading="lazy" decoding="async" class="kq-leaf" src="assets/images/footer-leaf.webp" alt="Leaf decoration" draggable="false">
         <div class="kq-stage">
             <div class="kq-top kq-rv">
                 <div class="kq-eyebrow"><i></i>Solar equipment collection<i></i></div>
@@ -183,7 +188,7 @@ Author: PixelNX
             </aside>
 
             <div class="kq-media">
-                <div class="kq-scene" aria-hidden="true"><img src="assets/images/v7/sky-morning.webp" alt=""><i></i></div>
+                <div class="kq-scene" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/v7/sky-morning.webp" alt="Morning sky"><i></i></div>
                 <span class="kq-count"><span class="kq-m"><span class="kq-s" id="kqNum"></span></span><em>/ 08</em></span>
                 <div class="kq-shadow" id="kqShadow"></div>
                 <div class="kq-prodWrap"><div class="kq-float" id="kqFloat"></div></div>
@@ -194,7 +199,7 @@ Author: PixelNX
                 </div>
             </div>
 
-            <img class="kq-set" src="assets/images/bokay-leaf.png" alt="" draggable="false">
+            <img loading="lazy" decoding="async" class="kq-set" src="assets/images/bokay-leaf.png" alt="Leaf bouquet" draggable="false">
             <div class="kq-info kq-rv">
                 <div class="kq-meta"><span class="kq-cat"><span class="kq-m"><span class="kq-s" id="kqCap"></span></span></span><span class="kq-new" id="kqNew">New</span></div>
                 <h3 class="kq-name"><span class="kq-m"><span class="kq-s" id="kqName"></span></span></h3>
@@ -205,19 +210,21 @@ Author: PixelNX
                     <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-shield"/></svg><span class="kq-sv"><span class="kq-m"><span class="kq-s"></span></span></span><span class="kq-sl"><span class="kq-m"><span class="kq-s"></span></span></span></li>
                 </ul>
                 <div class="kq-buy">
-                    <div class="kq-pricew"><small>Price</small><span class="kq-m"><span class="kq-s" id="kqPrice"></span></span></div>
+                    <div class="kq-pricew"><small>Price</small><span class="kq-m"><span class="kq-s" id="kqPrice"></span></span><a class="kq-det" id="kqDet" href="product.html">View details &rarr;</a></div>
                     <button class="kq-add" id="kqAdd" type="button"><span>Add to Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
                 </div>
             </div>
 
             <div class="kq-bar kq-rv">
-                <div class="kq-bl"><span class="kq-q" id="kqQ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bag"/></svg><i class="kq-badge" id="kqBadge">0</i></span><b>Your Project Quote</b></div>
+                <a class="kq-bl" href="quote.html" aria-label="Review your project quote"><span class="kq-q" id="kqQ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-bag"/></svg><i class="kq-badge" id="kqBadge">0</i></span><b>Your Project Quote</b></a>
                 <div class="kq-bm"><span class="kq-amt" id="kqAmt"></span><div class="kq-track"><div class="kq-fill" id="kqFill"></div></div><span class="kq-pct" id="kqPct"></span></div>
                 <div class="kq-br"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#kq-wrench"/></svg><span id="kqFree">Free Installation</span></div>
             </div>
         </div>
     </section>
+    <!-- ===== SOLAR KIT PICKER : END ===== -->
 
+    <!-- ===== FEATURED PROJECTS : START ===== -->
     <!-- 4a. Featured projects (bento grid of installations, dark green) -->
     <section class="pj" id="projects" aria-label="Featured solar installations">
         <svg class="pj-defs" aria-hidden="true" focusable="false">
@@ -261,11 +268,13 @@ Author: PixelNX
                 <div class="pj-st"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-bolt"/></svg><div><b>86 MW+</b><span>Total Installed</span></div></div>
                 <div class="pj-st"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-people"/></svg><div><b>98%</b><span>Customer Satisfaction</span></div></div>
                 <div class="pj-nav"><button class="pj-arr" id="pjPrev" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pj-arr pj-on" id="pjNext" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-                <a class="pj-cta" href="#"><span>View All Projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-ur"/></svg></a>
+                <a class="pj-cta" href="trade.html#projects"><span>View All Projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-ur"/></svg></a>
             </div>
         </div>
     </section>
+    <!-- ===== FEATURED PROJECTS : END ===== -->
 
+    <!-- ===== HOW IT WORKS : START ===== -->
     <!-- 6. How it works (3 steps on cream) -->
     <section class="hw" id="how" aria-label="How it works">
         <svg class="hw-defs" aria-hidden="true" focusable="false">
@@ -282,8 +291,8 @@ Author: PixelNX
             </defs>
         </svg>
         <!-- photos: assets/images/how/step-1..3.jpg (1000x700). corner leaves: assets/images/how/leaf-tl / leaf-tr .png -->
-        <img class="hw-lfi hw-tl" src="assets/images/how/leaf-tl.png" alt="" draggable="false">
-        <img class="hw-lfi hw-tr" src="assets/images/how/leaf-tr.png" alt="" draggable="false">
+        <img loading="lazy" decoding="async" class="hw-lfi hw-tl" src="assets/images/how/leaf-tl.png" alt="Leaf decoration" draggable="false">
+        <img loading="lazy" decoding="async" class="hw-lfi hw-tr" src="assets/images/how/leaf-tr.png" alt="Leaf decoration" draggable="false">
         <div class="hw-stage">
             <div class="hw-top hw-rv">
                 <div class="hw-eyebrow"><i></i>How it works<i></i></div>
@@ -293,19 +302,19 @@ Author: PixelNX
 
             <article class="hw-card hw-rv" style="--x:73">
                 <span class="hw-no">01</span>
-                <div class="hw-ph"><img src="assets/images/how/step-1.jpg" alt="A homeowner and a solar engineer discussing the plan" draggable="false"></div>
+                <div class="hw-ph"><img loading="lazy" decoding="async" src="assets/images/how/step-1.jpg" alt="A homeowner and a solar engineer discussing the plan" draggable="false"></div>
                 <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-cal"/></svg></span><div><h3>Consult &amp; Plan</h3><p>Get a free site visit, energy assessment, and a customized solar plan for your needs.</p></div></div>
             </article>
             <svg class="hw-arrow hw-rv" style="--x:462" viewBox="0 0 72 30" aria-hidden="true"><path pathLength="1" d="M3 25C18 9 44 3 66 14"/><path pathLength="1" d="M59.9 2.6L66 14L53.2 15.8"/></svg>
             <article class="hw-card hw-rv" style="--x:531">
                 <span class="hw-no">02</span>
-                <div class="hw-ph"><img src="assets/images/how/step-2.jpg" alt="Installers fitting solar panels on a roof" draggable="false"></div>
+                <div class="hw-ph"><img loading="lazy" decoding="async" src="assets/images/how/step-2.jpg" alt="Installers fitting solar panels on a roof" draggable="false"></div>
                 <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-gear"/></svg></span><div><h3>Install &amp; Setup</h3><p>Our certified team handles professional installation with high-quality, reliable equipment.</p></div></div>
             </article>
             <svg class="hw-arrow hw-rv" style="--x:920" viewBox="0 0 72 30" aria-hidden="true"><path pathLength="1" d="M3 25C18 9 44 3 66 14"/><path pathLength="1" d="M59.9 2.6L66 14L53.2 15.8"/></svg>
             <article class="hw-card hw-rv" style="--x:989">
                 <span class="hw-no">03</span>
-                <div class="hw-ph"><img src="assets/images/how/step-3.jpg" alt="A modern home with rooftop solar panels" draggable="false"></div>
+                <div class="hw-ph"><img loading="lazy" decoding="async" src="assets/images/how/step-3.jpg" alt="A modern home with rooftop solar panels" draggable="false"></div>
                 <div class="hw-pn"><span class="hw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hw-bolt"/></svg></span><div><h3>Start Saving</h3><p>Go live with clean, renewable energy and enjoy lower bills, energy independence, and a greener home.</p></div></div>
             </article>
 
@@ -317,7 +326,9 @@ Author: PixelNX
             </div>
         </div>
     </section>
+    <!-- ===== HOW IT WORKS : END ===== -->
 
+    <!-- ===== SAVINGS CALCULATOR : START ===== -->
     <!-- 7. Savings calculator (setup card + savings / chart card + impact bar, forest green-black) -->
     <section class="cl" id="calculator" aria-label="Savings calculator">
         <svg class="cl-defs" aria-hidden="true" focusable="false">
@@ -386,21 +397,23 @@ Author: PixelNX
                 <div class="cl-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cl-tree"/></svg><span>≈ <b id="clTrees">0</b> Trees Planted</span></div>
             </div>
         </div>
-            <div class="cl-house" aria-hidden="true"><img src="assets/images/calc/house-img.webp" alt="" width="766" height="293" draggable="false"></div>
+            <div class="cl-house" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/calc/house-img.webp" alt="Home with solar panels" width="766" height="293" draggable="false"></div>
     </section>
+    <!-- ===== SAVINGS CALCULATOR : END ===== -->
 
+    <!-- ===== A DAY WITH SOLAR : START ===== -->
     <!-- A day with solar: scroll moves the clock from sunrise to midnight -->
     <section class="dy dr dr-home" id="dayReal" aria-label="How solar works through a day. Scroll to move the clock.">
         <div class="dy-wrap"><div class="dy-stick">
             <div class="dy-top"><div><div class="ip-eyebrow"><i></i>A day with solar<i></i></div><h2 class="ip-h2">How solar <em>works</em></h2></div>
                 <span class="dy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to move the sun</span></div>
             <div class="dy-sky"><div class="dr-scene">
-                <img class="dr-sky" src="assets/images/v7/sky-morning.webp" alt="" draggable="false"><img class="dr-sky" src="assets/images/v7/sky-midday.webp" alt="" draggable="false" loading="lazy"><img class="dr-sky" src="assets/images/v7/sky-sunset.webp" alt="" draggable="false" loading="lazy"><img class="dr-sky" src="assets/images/v7/sky-night.webp" alt="" draggable="false" loading="lazy">
+                <img loading="lazy" decoding="async" class="dr-sky" src="assets/images/v7/sky-morning.webp" alt="Morning sky" draggable="false"><img decoding="async" class="dr-sky" src="assets/images/v7/sky-midday.webp" alt="Midday sky" draggable="false" loading="lazy"><img decoding="async" class="dr-sky" src="assets/images/v7/sky-sunset.webp" alt="Sunset sky" draggable="false" loading="lazy"><img decoding="async" class="dr-sky" src="assets/images/v7/sky-night.webp" alt="Night sky" draggable="false" loading="lazy">
                 <div class="dr-tint"></div>
-                <div class="dr-pole"><img src="assets/images/v7/grid-pole.png" alt="Utility pole connected to the power grid" draggable="false">
+                <div class="dr-pole"><img loading="lazy" decoding="async" src="assets/images/v7/grid-pole.png" alt="Utility pole connected to the power grid" draggable="false">
                     <span class="dr-pin up" style="left:45%;top:5.6%"><i></i><em><b id="drPg">0.0 kW</b><span id="drPgl">Grid</span></em></span></div>
 
-                <div class="dr-house"><img class="d" src="assets/images/v7/banner/house-morning.webp" alt="Modern home with rooftop solar panels" draggable="false"><img class="n" src="assets/images/v7/banner/house-night-aligned.webp" alt="" draggable="false">
+                <div class="dr-house"><img loading="lazy" decoding="async" class="d" src="assets/images/v7/banner/house-morning.webp" alt="Modern home with rooftop solar panels" draggable="false"><img loading="lazy" decoding="async" class="n" src="assets/images/v7/banner/house-night-aligned.webp" alt="Solar home at night" draggable="false">
                     <span class="dr-pin up" style="left:56%;top:26%"><i></i><em><b id="drPs">0.0 kW</b>Solar panels</em></span>
                     <span class="dr-pin dn" style="left:53%;top:72%"><i></i><em><b id="drPu">0.0 kW</b>Home using</em></span>
                     <span class="dr-pin up" style="left:91%;top:78%"><i></i><em class="bt"><svg class="dr-bat" viewBox="0 0 40 72" aria-hidden="true"><defs><clipPath id="drBc"><rect x="6" y="13" width="28" height="54" rx="4"/></clipPath></defs><rect x="14" y="2" width="12" height="7" rx="2.5" fill="#fff" fill-opacity=".9"/><rect x="3" y="9" width="34" height="60" rx="8" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".85" stroke-width="2.4"/><g clip-path="url(#drBc)"><g id="drWave" transform="translate(0 40)"><g class="dr-wv"><path id="drWaveP" d="M-32 0q8-4 16 0t16 0t16 0t16 0t16 0t16 0t16 0v80h-112z" fill="#bcef2c"/></g></g><path d="M6 28H34M6 40H34M6 52H34" stroke="rgba(10,20,10,.28)" stroke-width="1.4"/></g><path id="drBolt" class="dr-bolt" d="M21.5 22l-8 13h6l-2.5 12 9-14.5h-6z" fill="#fff" stroke="#10200a" stroke-width="1.2" stroke-linejoin="round"/><g id="drDown" class="dr-down"><path d="M14 30l6 6 6-6M14 40l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><b id="drPb">0%</b><span id="drPbl">Home battery</span></div></em></span></div>
@@ -417,7 +430,9 @@ Author: PixelNX
             <div class="dy-rail"><div class="dy-line"><i class="dy-fill" id="drFill"></i><i class="dy-knob" id="drKnob"></i></div><div class="dy-ticks"><button type="button" data-t="6" aria-label="Jump to 6 AM"><i></i><span>6 AM</span></button><button type="button" data-t="9" aria-label="Jump to 9 AM"><i></i><span>9 AM</span></button><button type="button" data-t="12" aria-label="Jump to 12 PM"><i></i><span>12 PM</span></button><button type="button" data-t="15" aria-label="Jump to 3 PM"><i></i><span>3 PM</span></button><button type="button" data-t="18" aria-label="Jump to 6 PM"><i></i><span>6 PM</span></button><button type="button" data-t="21" aria-label="Jump to 9 PM"><i></i><span>9 PM</span></button><button type="button" data-t="24" aria-label="Jump to 12 AM"><i></i><span>12 AM</span></button></div></div>
         </div></div>
     </section>
+    <!-- ===== A DAY WITH SOLAR : END ===== -->
 
+    <!-- ===== READY PACKAGES : START ===== -->
     <!-- 5. Ready packages (arch stage + timeline slider; same design as the kit picker, every package re-themes the section) -->
     <section class="kp" id="packages" aria-label="Ready packages">
         <div class="kp-stage">
@@ -457,7 +472,9 @@ Author: PixelNX
             <nav class="kp-nav kp-rv" id="kpNav" aria-label="Choose a package" style="--x:96;--y:808"><i class="kp-nline"><b id="kpProg"></b></i></nav>
         </div>
     </section>
+    <!-- ===== READY PACKAGES : END ===== -->
 
+    <!-- ===== FREE QUOTE + FOOTER : START ===== -->
     <!-- 8. Free quote + footer (forest green, wave, form card) -->
     <section class="qt" id="quote" aria-label="Get a free solar quote">
         <svg class="qt-defs" aria-hidden="true" focusable="false">
@@ -482,11 +499,11 @@ Author: PixelNX
             </defs>
         </svg>
         <div class="qt-footbg" aria-hidden="true"></div>
-        <img class="qt-leafimg" src="assets/images/footer-leaf.webp" alt="" width="500" height="195" draggable="false">
+        <img loading="lazy" decoding="async" class="qt-leafimg" src="assets/images/footer-leaf.webp" alt="Leaf decoration" width="500" height="195" draggable="false">
 
         <div class="qt-stage">
             <svg class="qt-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18V100H0Z"/><path class="line" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18" fill="none" stroke="url(#qtWaveS)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
-            <div class="qt-house" aria-hidden="true"><img src="assets/images/footer-house.webp" alt="" width="800" height="372" draggable="false"></div>
+            <div class="qt-house" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/footer-house.webp" alt="Solar home" width="800" height="372" draggable="false"></div>
 
             <div class="qt-copy">
                 <span class="qt-pill qt-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-bolt"/></svg>Solar Quote</span>
@@ -507,16 +524,18 @@ Author: PixelNX
                 <p class="qt-ok" id="qtOk" role="status" aria-live="polite"></p>
             </form>
 
+            <!-- ===== FOOTER : START ===== -->
+            <!-- inside the quote section -->
             <footer class="qf">
                 <div class="qf-brand qt-rv">
                     <a class="qf-logo" href="index.html" aria-label="Solar Supplier"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d8ee8e" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="#d8ee8e" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg><span>Solar <b>Supplier</b></span></a>
                     <p>Clean, reliable solar and battery systems that take your electricity bill to zero.</p>
                     <div class="qf-soc">
-                        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
-                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
-                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8v3h2.4V21z" fill="currentColor"/></svg></a>
-                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/></svg></a>
-                        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6.1l-4.8-6.3L5.2 21h-3l7-8L2.3 3h6.2l4.3 5.7zM16.4 19h1.7L7.6 4.8H5.8z" fill="currentColor"/></svg></a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8v3h2.4V21z" fill="currentColor"/></svg></a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/></svg></a>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6.1l-4.8-6.3L5.2 21h-3l7-8L2.3 3h6.2l4.3 5.7zM16.4 19h1.7L7.6 4.8H5.8z" fill="currentColor"/></svg></a>
                     </div>
                 </div>
                 <i class="qf-div qf-d1"></i>
@@ -533,23 +552,27 @@ Author: PixelNX
                     <div class="qf-ct"><a href="tel:+15550102030"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg>+1 (555) 010-2030</a><a href="mailto:hello@solarsupplier.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg>hello@solarsupplier.com</a></div>
                 </div>
                 <hr class="qf-hr">
-                <div class="qf-copy"><span>© 2026 Solar Supplier. All rights reserved.</span><span><a href="#">Privacy Policy</a><i></i><a href="#">Terms of Service</a></span></div>
+                <div class="qf-copy"><span>© 2026 Solar Supplier. All rights reserved.</span><span><a href="contact.html">Privacy Policy</a><i></i><a href="contact.html">Terms of Service</a></span></div>
             </footer>
+            <!-- ===== FOOTER : END ===== -->
+    <!-- ===== FREE QUOTE + FOOTER : END ===== -->
         </div>
     </section>
 
-    <script src="assets/js/hero.js"></script>
-    <script src="assets/js/home.js"></script>
-    <script src="assets/js/reels.js"></script>
-    <script src="assets/js/kits.js"></script>
-    <script src="assets/js/kits2.js"></script>
-    <script src="assets/js/projects.js"></script>
-    <script src="assets/js/how.js"></script>
-    <script src="assets/js/calc.js"></script>
-    <script src="assets/js/dayreal.js"></script>
-    <script src="assets/js/quote.js"></script>
-    <script src="assets/js/about.js"></script>
-    <script src="assets/js/heading.js"></script>
+    <!-- ===== SCRIPTS ===== -->
+    <script src="assets/js/quote-store.js" defer></script>
+    <script src="assets/js/hero.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
+    <script src="assets/js/reels.js" defer></script>
+    <script src="assets/js/kits.js" defer></script>
+    <script src="assets/js/kits2.js" defer></script>
+    <script src="assets/js/projects.js" defer></script>
+    <script src="assets/js/how.js" defer></script>
+    <script src="assets/js/calc.js" defer></script>
+    <script src="assets/js/dayreal.js" defer></script>
+    <script src="assets/js/quote.js" defer></script>
+    <script src="assets/js/about.js" defer></script>
+    <script src="assets/js/heading.js" defer></script>
 </body>
 
 </html>

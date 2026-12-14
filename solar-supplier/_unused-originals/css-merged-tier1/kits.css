@@ -120,3 +120,8 @@
 .kp-qm a svg{width:calc(15*var(--ku));height:calc(15*var(--ku));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .kp-qm a:hover{gap:calc(10*var(--ku))}
 .kp a:focus-visible{outline:2px solid var(--kp-ink);outline-offset:3px;border-radius:calc(10*var(--ku))}
+
+/* packages (Services page): hanging leaf branches in the top-left and top-right corners */
+.kp-leaf{position:absolute;top:0;width:calc(250*var(--ku));height:auto;pointer-events:none;user-select:none;z-index:1}
+.kp-leaf.l{left:0}
+.kp-leaf.r{right:0}

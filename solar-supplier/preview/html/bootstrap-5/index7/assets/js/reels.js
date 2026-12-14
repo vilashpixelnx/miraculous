@@ -7,7 +7,7 @@
   var IMG_DIR = 'assets/images/reels/', IMG_EXT = 'jpg';   /* 01.jpg ... 10.jpg - set IMG_EXT to 'webp' after converting (a missing .jpg falls back to .png) */
   var ALT = ['Home with a rooftop solar array and a lit garden path at dusk', 'Warehouse with solar roof panels and delivery trucks at sunset', 'Fuel station with a solar panel canopy at dusk', 'Solar-powered street lights along a road at twilight', 'Electric car charging at a solar-powered home', 'Telecom tower with a small solar array on a hilltop at sunset', 'Aerial view of a neighbourhood with solar rooftops', 'Rows of solar panels in a field at sunset', 'Installer fitting solar panels on a roof', 'Home battery mounted on a wall with a green status light'];
   var N = 10, PITCH = 196, LOOP = N * PITCH, CX = 720, HALF = 706, SPEED = reduce ? 0 : 50;
-  var U = 1, EXT = 0, SECW = 1440;
+  var U = 1, EXT = 0, SECW = 1440, YOFF = 0, mq = matchMedia('(max-width:900px)');
 
   /* time-based clock: a long-running Web Animations timeline */
   var clock = document.documentElement.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1e9 });
@@ -18,7 +18,7 @@
   for (var i = 0; i < N; i++) {
     var el = document.createElement('div');
     el.className = 'rm-card';
-    el.innerHTML = '<img src="' + IMG_DIR + (i < 9 ? '0' : '') + (i + 1) + '.' + IMG_EXT + '" alt="' + ALT[i] + '" draggable="false" decoding="async">';
+    el.innerHTML = '<img src="' + IMG_DIR + (i < 9 ? '0' : '') + (i + 1) + '.' + IMG_EXT + '" alt="' + ALT[i] + '" draggable="false" decoding="async" loading="lazy">';
     el.firstChild.addEventListener('error', function () { if (!/\.png$/.test(this.src)) this.src = this.src.replace(/\.[a-z]+$/, '.png'); });   /* a missing .jpg falls back to .png */
     row.appendChild(el);
     cards.push({ el: el });
@@ -55,7 +55,7 @@
       var y1l = (g.cy - g.hl / 2) * U - top, y2l = (g.cy + g.hl / 2) * U - top, y1r = (g.cy - g.hr / 2) * U - top, y2r = (g.cy + g.hr / 2) * U - top;
       c.el.style.width = W + 'px';
       c.el.style.height = H + 'px';
-      c.el.style.transform = 'translate3d(' + left.toFixed(2) + 'px,' + top.toFixed(2) + 'px,0)';
+      c.el.style.transform = 'translate3d(' + left.toFixed(2) + 'px,' + (top - YOFF).toFixed(2) + 'px,0)';
       c.el.style.clipPath = "path('" + roundedQuad([[0, y1l], [W, y1r], [W, y2r], [0, y2l]], 15 * U) + "')";
     }
   }
@@ -94,9 +94,17 @@
   row.addEventListener('lostpointercapture', release);
 
   /* ---- layout + visibility ---- */
+  var subEl = sec.querySelector('.rm-sub'), subHTML = subEl ? subEl.innerHTML : '', subMode = false;
   function measure() {
-    U = frame.offsetWidth / 1440; SECW = sec.clientWidth; EXT = (SECW - frame.offsetWidth) / 2;
-    row.style.left = -EXT + 'px'; row.style.width = SECW + 'px';     /* full-bleed carousel */
+    if (subEl && subMode !== mq.matches) { subMode = mq.matches; subEl.innerHTML = subMode ? subHTML.replace(/<br\s*\/?>/g, ' ') : subHTML; }   /* phones: let the sub-line wrap naturally */
+    SECW = sec.clientWidth;
+    if (mq.matches) {                                        /* phones / tablets: the strip sits in the page flow, scaled so ~3 cards show */
+      U = Math.max(0.56, Math.min(1, SECW / 640)); EXT = (SECW - 1440 * U) / 2; YOFF = (687 - 210) * U;
+      row.style.left = ''; row.style.width = ''; row.style.height = Math.round(400 * U) + 'px';
+    } else {
+      U = frame.offsetWidth / 1440; EXT = (SECW - frame.offsetWidth) / 2; YOFF = 0;
+      row.style.left = -EXT + 'px'; row.style.width = SECW + 'px'; row.style.height = '';     /* full-bleed carousel */
+    }
     render(pos);
   }
   addEventListener('resize', measure);

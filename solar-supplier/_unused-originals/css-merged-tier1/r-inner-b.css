@@ -1,0 +1,236 @@
+/* Solar Supplier v7 - responsive layer r-inner-b (loaded last on every page; everything inside media queries, desktop >= 1200px is never touched)
+   Slice: shop #catalog + qbar, trade #sectors + #clients, blog #posts, contact #contact + #map */
+
+/* ===================== tablet landscape / small laptop ===================== */
+@media (max-width:1199px){
+  #catalog .ip-grid.ip-g4{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  #sectors .sv-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  #sectors .sv-grid.c4 .sv-body h3{font-size:24px}
+  #sectors .sv-grid.c4 .sv-body p{font-size:16px}
+  .bp-ft{padding:40px 36px 36px 20px}
+  .bp-ft h2{font-size:34px}
+  .bp-fi{min-height:480px}
+  .bp-stats b{font-size:28px;white-space:nowrap}
+  .ct-panel{gap:32px;padding:44px 36px 0}
+  .ct-h{font-size:46px}
+  .mp-panel{gap:32px}
+  .mp-h{font-size:42px}
+  .ip-mp .mp-panel{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+  .mp-eta{left:18px;right:auto;bottom:18px}
+  .ip-clients .lg-stats>div{padding:6px 34px}
+}
+
+/* ===================== tablet / phone layout ===================== */
+@media (max-width:900px){
+  /* shared section frame for my sections */
+  #catalog.ip-sec,#sectors.ip-sec,#clients.ip-sec,#posts.ip-sec,#contact.ip-sec,#map.ip-sec{padding:64px 0}
+  #catalog .ip-wrap,#sectors.ip-sectors .ip-wrap,#clients .ip-wrap,#posts .ip-wrap,#contact .ip-wrap,#map .ip-wrap{width:calc(100% - 40px)}
+  #catalog .ip-head,#sectors .ip-head,#clients .ip-head{margin-bottom:34px}
+  #catalog .ip-h2,#sectors .ip-h2,#clients .ip-h2{font-size:40px}
+  #catalog .ip-lead,#sectors .ip-lead,#clients .ip-lead{font-size:17px;margin-top:14px}
+  #catalog .ip-eyebrow,#sectors .ip-eyebrow,#clients .ip-eyebrow{font-size:13px;gap:12px;letter-spacing:.16em}
+  #catalog .ip-eyebrow i,#sectors .ip-eyebrow i,#clients .ip-eyebrow i{width:36px}
+
+  /* ---- shop ---- */
+  #catalog .ip-filters{margin-bottom:28px;gap:10px}
+  #catalog .ip-filters button{height:44px;padding:0 20px;font-size:15px}
+  #catalog .ip-grid.ip-g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  #catalog .ip-prod{padding:14px 14px 20px}
+  #catalog .ip-prod .pic{height:200px}
+  #catalog .ip-prod .ptag{left:26px;top:26px}
+  #catalog .ip-prod small{margin:16px 4px 0;font-size:12px}
+  #catalog .ip-prod h3{margin:4px 4px 0;font-size:26px}
+  #catalog .ip-prod ul{margin:12px 4px 0;gap:6px}
+  #catalog .ip-prod li{padding:5px 10px;font-size:13px}
+  #catalog .ip-prod .row{margin:18px 4px 0;gap:10px;flex-wrap:wrap}
+  #catalog .ip-prod .row b{font-size:26px}
+  #catalog .ip-prod .ip-btn.sm{height:44px;padding:0 18px;font-size:15px}
+
+  /* ---- sectors ---- */
+  #sectors .lg-stats{margin-top:40px}
+
+  /* ---- clients ---- */
+  .ip-clients:before{height:200px}
+  .ip-clients .cl-leaf{width:150px}
+  #clients .ip-head{margin-bottom:26px}
+
+  /* ---- blog ---- */
+  .bp-feat{grid-template-columns:minmax(0,1fr);border-radius:28px}
+  .bp-fi{min-height:300px}
+  .bp-ft{padding:28px 24px 26px}
+  .bp-ft h2{font-size:32px}
+  .bp-ft>p{font-size:16px}
+  .bp-bar{flex-direction:column;align-items:stretch;gap:16px;margin:40px 0 26px}
+  .bp-search{width:100%}
+  .bp-bar .ip-filters button{height:42px;padding:0 18px;font-size:15px}
+  .bp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .bp-body{padding:20px 20px 22px}
+  .bp-body h3{font-size:23px}
+  .bp-im{height:210px}
+  .bp-news{grid-template-columns:auto minmax(0,1fr);gap:16px 20px;margin-top:44px;padding:26px 24px}
+  .bp-news h3{font-size:26px}
+  .bp-nf{grid-column:1/-1}
+  .bp-nf input{flex:1;min-width:0;width:auto}
+  .bp-nok{text-align:left}
+
+  /* ---- contact ---- */
+  .ct-panel{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 28px 0;border-radius:32px}
+  .ct-left{min-height:0}
+  .ct-h{font-size:42px}
+  .ct-lead{max-width:none}
+  .ct-cards{max-width:none}
+  .ct-house{display:none}
+  .ct-leaf{width:130px}
+  .ct-form{margin-bottom:28px}
+  .ct-form input,.ct-form select,.ct-form textarea{font-size:16px}
+
+  /* ---- map band ---- */
+  .ip-mp .mp-panel{grid-template-columns:minmax(0,1fr);gap:32px}
+  .mp-h{font-size:40px}
+  .mp-h em{display:inline}
+  .mp-map{height:340px}
+  .mp-leaf{width:130px;opacity:.55}
+}
+
+/* ===================== phones ===================== */
+@media (max-width:600px){
+  #catalog.ip-sec,#sectors.ip-sec,#clients.ip-sec,#posts.ip-sec,#contact.ip-sec,#map.ip-sec{padding:52px 0}
+  #catalog .ip-wrap,#sectors.ip-sectors .ip-wrap,#clients .ip-wrap,#posts .ip-wrap,#contact .ip-wrap,#map .ip-wrap{width:calc(100% - 32px)}
+  #catalog .ip-head,#sectors .ip-head,#clients .ip-head{margin-bottom:26px}
+  #catalog .ip-h2,#sectors .ip-h2,#clients .ip-h2{font-size:32px;line-height:1.12}
+  #catalog .ip-lead,#sectors .ip-lead,#clients .ip-lead{font-size:15.5px;margin-top:12px}
+  #catalog .ip-eyebrow,#sectors .ip-eyebrow,#clients .ip-eyebrow{font-size:12px;gap:10px;letter-spacing:.14em;margin-bottom:12px}
+  #catalog .ip-eyebrow i,#sectors .ip-eyebrow i,#clients .ip-eyebrow i{width:26px}
+
+  /* ---- shop: chips scroll sideways in one row, cards one per row ---- */
+  #catalog .ip-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -16px 22px;padding:2px 16px 8px;gap:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #catalog .ip-filters::-webkit-scrollbar{display:none}
+  #catalog .ip-filters button{flex:none;height:42px;padding:0 18px;font-size:14.5px}
+  #catalog .ip-grid.ip-g4{grid-template-columns:minmax(0,1fr);gap:16px}
+  #catalog .ip-prod .pic{height:190px}
+  #catalog .ip-prod h3{font-size:24px}
+  #catalog .ip-prod .row b{font-size:24px}
+  .ip-qbar{left:50%;bottom:12px;width:calc(100% - 24px);justify-content:space-between;gap:10px;padding:8px 8px 8px 18px;border-radius:30px}
+  .ip-qbar b{font-size:14.5px;line-height:1.25;min-width:0}
+  .ip-qbar .ip-btn{flex:none;height:42px;padding:0 16px;font-size:14.5px}
+
+  /* ---- sectors ---- */
+  #sectors .sv-grid.c4{grid-template-columns:minmax(0,1fr);gap:16px}
+  #sectors .sv-grid.c4 .sv-body{padding:20px 20px 22px}
+  #sectors .sv-grid.c4 .sv-body h3{font-size:22px}
+  #sectors .sv-grid.c4 .sv-body p{font-size:15px;margin-bottom:14px}
+  #sectors .sv-size{font-size:12.5px;margin-bottom:16px}
+  #sectors .sv-btn{height:44px}
+  .ip-sectors .lg-stats,.ip-clients .lg-stats{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:30px auto 0;padding:0;gap:14px}
+  .ip-sectors .lg-stats>div,.ip-clients .lg-stats>div{padding:0;gap:14px;border-left:0;width:100%}
+  .lg-stats .st-ic,.st-ic{width:52px;height:52px}
+  .st-ic svg{width:24px;height:24px}
+  .lg-stats b{font-size:24px}
+  .lg-stats p span{font-size:15px;margin-top:2px}
+  .ip-clients .lg-stats p{min-width:0}
+
+  /* ---- clients ---- */
+  .ip-clients:before{width:56vw;height:150px}
+  .ip-clients .cl-leaf{display:none}
+  .lg-wall{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .lg{width:150px;height:70px;border-radius:16px}
+  .lg img.c{max-width:80%;max-height:46px}
+  .lg-track{gap:12px}
+  .lg-row{padding:10px 0 26px;margin-bottom:-10px}
+  .lg-row.b{margin-bottom:0}
+  @keyframes lgL{to{transform:translateX(calc(-50% - 6px))}}
+  @keyframes lgR{from{transform:translateX(calc(-50% - 6px))}to{transform:none}}
+  #clients .ip-wrap>div[style*="margin-top"]{margin-top:30px!important}
+  #clients .ip-btn{height:50px;padding:0 24px;font-size:16px}
+
+  /* ---- blog ---- */
+  .bp-feat{border-radius:24px}
+  .bp-fi{min-height:220px}
+  .bp-badge{left:14px;top:14px;padding:7px 14px;font-size:11.5px}
+  .bp-ft{padding:22px 18px 22px}
+  .bp-fm{font-size:13.5px;gap:10px;flex-wrap:wrap}
+  .bp-ft h2{font-size:26px;margin-top:12px}
+  .bp-ft>p{font-size:15px;margin-top:12px}
+  .bp-stats{margin-top:20px}
+  .bp-stats div{padding:12px 0 12px 12px}
+  .bp-stats b{font-size:22px;white-space:nowrap}
+  .bp-stats span{font-size:12.5px}
+  .bp-stats div{min-width:0}
+  .bp-fa{flex-direction:column;align-items:stretch;gap:16px;margin-top:20px}
+  .bp-fb{justify-content:center;height:48px}
+  .bp-bar{margin:32px 0 22px}
+  .bp-bar .ip-filters{gap:8px}
+  .bp-bar .ip-filters button{height:40px;padding:0 15px;font-size:14px}
+  .bp-search input{height:48px;font-size:16px}
+  .bp-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .bp-card{border-radius:24px}
+  .bp-im{height:200px}
+  .bp-body{padding:18px 18px 20px}
+  .bp-body h3{font-size:22px}
+  .bp-body p{font-size:15px;margin-bottom:14px}
+  .bp-news{grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;margin-top:36px;padding:22px 18px;border-radius:24px}
+  .bp-nm{width:52px;height:52px}
+  .bp-nm svg{width:26px;height:26px}
+  .bp-news h3{font-size:24px}
+  .bp-news p{font-size:15px}
+  .bp-nf{width:100%;flex-direction:column;gap:10px}
+  .bp-nf input{flex:none;width:100%;height:50px;font-size:16px}
+  .bp-nf button{height:50px;width:100%}
+
+  /* ---- contact ---- */
+  .ct-panel{padding:26px 16px 0;gap:22px;border-radius:26px}
+  .ct-leaf{display:none}
+  .ct-eyebrow{font-size:12px;gap:10px;letter-spacing:.16em}
+  .ct-eyebrow i{width:28px}
+  .ct-h{font-size:32px;margin-top:10px;line-height:1.08}
+  .ct-lead{font-size:15.5px;margin-top:12px}
+  .ct-cards{margin-top:20px;gap:10px}
+  .ct-c{gap:12px;padding:12px 14px;border-radius:18px}
+  .ct-c:hover{transform:none}
+  .ct-ic{width:44px;height:44px}
+  .ct-ic svg{width:22px;height:22px}
+  .ct-c h3{font-size:17px}
+  .ct-c p{font-size:14.5px;overflow-wrap:anywhere}
+  .ct-c>div{min-width:0}
+  .ct-form{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 16px 18px;margin-bottom:16px;border-radius:22px}
+  .ct-form input,.ct-form select{height:48px}
+  .ct-form textarea{height:120px}
+  .ct-form label span{font-size:14px}
+  .ct-act{flex-direction:column;align-items:stretch;gap:12px;margin-top:4px}
+  .ct-send{justify-content:center;height:50px}
+  .ct-safe{justify-content:center;font-size:13px}
+
+  /* ---- map band ---- */
+  .mp-leaf{display:none}
+  .mp-eyebrow{font-size:12px;gap:10px;letter-spacing:.16em}
+  .mp-eyebrow i{width:30px}
+  .mp-h{font-size:30px;margin-top:12px}
+  .mp-row{gap:12px;margin-top:18px;padding-bottom:16px}
+  .mp-row:nth-of-type(2){margin-top:22px}
+  .mp-row+.mp-row{margin-top:16px}
+  .mp-ic{width:42px;height:42px}
+  .mp-ic svg{width:21px;height:21px}
+  .mp-row p{font-size:15.5px;min-width:0}
+  .mp-btn{width:100%;justify-content:center;height:50px;margin-top:24px;font-size:16px}
+  .ip-mp .mp-panel{gap:26px}
+  .mp-map{height:310px;border-radius:22px}
+  .mp-pop{top:12px;gap:0;padding:10px 34px 10px 12px;max-width:calc(100% - 24px);width:max-content}
+  .mp-pop img{display:none}
+  .mp-pop b{font-size:15px;white-space:normal}
+  .mp-pop p{font-size:12.5px;white-space:normal;margin-top:5px}
+  .mp-pop p,.mp-pop b{white-space:normal}
+  .mp-si{width:22px;height:22px}.mp-si svg{width:22px;height:22px}
+  .mp-x{right:6px;top:6px}
+  .mp-compass{display:none}
+  .mp-eta{left:12px;right:auto;bottom:12px;padding:8px 12px;border-radius:12px}
+  .mp-eta b{font-size:19px}
+  .mp-eta span{font-size:11.5px}
+  .mp-zm{right:12px;bottom:12px}
+}
+
+@media (max-width:380px){
+  #catalog .ip-h2,#sectors .ip-h2,#clients .ip-h2{font-size:30px}
+  .ct-h{font-size:30px}
+  .mp-h{font-size:28px}
+  .lg-stats b{font-size:22px}
+}

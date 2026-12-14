@@ -31,8 +31,9 @@
       f: [['Live', 'App Control', 'spark'], ['Auto', 'Load Shifting', 'bolt'], ['$0', '7-year Plan', 'shield']],
       d: 'The brain of your system, always in balance. Guards your bill, hour by hour.' }
   ];
+  var IDS = ['sun-peak', 'clear-glass', 'dark-sky', 'grid-link', 'power-hub', 'night-cell', 'volt-dock', 'zero-bill'];
   var AUTOPLAY = false;   /* set to true to step to the next kit every 4.6 s (paused for now) */
-  var N = P.length, TH_TOTAL = 5000, sub = 1850, ROW = 68;
+  var N = P.length, TH_TOTAL = 5000, sub = 0, ROW = 68;
   var $ = function (s, r) { return (r || sec).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || sec).querySelectorAll(s)); };
   var stage = $('.kq-stage'), U = function () { return stage.offsetWidth / 1440; };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -70,6 +71,8 @@
     rows.forEach(function (r, j) { r.classList.toggle('sel', j === i); });
     dots.forEach(function (d, j) { d.classList.toggle('sel', j === i); });
     pill.style.transform = 'translateY(calc(' + (i * ROW) + ' * var(--ku)))';
+    /* phone/tablet: the kit index is a horizontal strip, keep the selected chip in view (no effect on desktop) */
+    if (rowsEl.scrollWidth > rowsEl.clientWidth + 2) rowsEl.scrollTo({ left: Math.max(0, rows[i].offsetLeft - (rowsEl.clientWidth - rows[i].offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' });
     $('#kqAdd').setAttribute('aria-label', 'Add ' + P[i].name + ' to quote');
     newEl.classList.toggle('off', !P[i].isNew);
   }
@@ -130,9 +133,10 @@
   function addToQuote() {
     if (flying) return; flying = true;
     var land = function () {
-      count++; badge.textContent = count; badge.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: .6 }, { transform: 'scale(1)' }], { duration: 480, fill: 'forwards', easing: 'ease-out' });
+      if (window.SSQ) { SSQ.add(IDS[cur]); count = SSQ.count(); } else count++;
+      badge.textContent = count; badge.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: .6 }, { transform: 'scale(1)' }], { duration: 480, fill: 'forwards', easing: 'ease-out' });
       qChip.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22,.84)', offset: .3 }, { transform: 'scale(.92,1.08)', offset: .6 }, { transform: 'scale(1)' }], { duration: 520, easing: 'ease-out' });
-      var from = sub, to = Math.min(TH_TOTAL, sub + P[cur].price), t0 = performance.now();
+      var from = sub, to = Math.min(TH_TOTAL, window.SSQ ? SSQ.total() : sub + P[cur].price), t0 = performance.now();
       (function tick(t) { var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); setSub(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick); })(t0);
       flying = false;
     };
@@ -183,7 +187,10 @@
   layers[0].classList.add('on'); paintStatic(0);
   numEl.textContent = '01'; nameEl.textContent = P[0].name; capEl.textContent = P[0].cat + '  •  ' + P[0].variant; descEl.textContent = P[0].d; priceEl.textContent = fmt(P[0].price);
   specs.forEach(function (s, j) { s.v.textContent = P[0].f[j][0]; s.l.textContent = P[0].f[j][1]; s.ic.setAttribute('href', '#kq-' + P[0].f[j][2]); });
+  if (window.SSQ) { sub = SSQ.total(); count = SSQ.count(); if (count) { badge.textContent = count; badge.style.transform = 'scale(1)'; } }
   setSub(sub);
+  /* the picker's product card links to its detail page and follows the current kit */
+  var det = $('#kqDet'); if (det) { var upd = function () { det.href = 'product.html?id=' + IDS[cur]; }; upd(); setInterval(upd, 250); }
   if (!reduce) sec.classList.add('pre');
   var started = false;
   new IntersectionObserver(function (en) {

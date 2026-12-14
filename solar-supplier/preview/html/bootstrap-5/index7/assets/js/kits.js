@@ -59,6 +59,7 @@
     nodes.forEach(function (n, j) { n.classList.toggle('sel', j === i); n.classList.toggle('done', j < i); });
     pics.forEach(function (im, j) { im.classList.toggle('on', j === i); });
     prog.parentNode.style.setProperty('--pg', 'calc(' + (i * CELL) + ' * var(--ku))');
+    prog.parentNode.style.setProperty('--pgf', i);   /* unitless step index, used by the responsive layer */
     if (P[i].tag) newEl.textContent = P[i].tag;
     newEl.classList.toggle('off', !P[i].tag);
     $('#kpAdd').setAttribute('aria-label', 'Choose the ' + P[i].name + ' package');

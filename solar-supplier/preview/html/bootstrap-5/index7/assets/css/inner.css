@@ -736,3 +736,21 @@ body.inner{color:var(--ip-ink);font-family:'Instrument Sans',system-ui,sans-seri
 #catalog .ip-filters{justify-content:center}
 #catalog .ip-grid.ip-g4{gap:24px}
 #catalog .ip-prod .pic{height:230px}
+
+/* header: the current page is lime in the menu and in the side link too */
+.side>a.cur{color:var(--ip-lime)}
+.links a{transition:color .3s}
+.links a:hover{color:var(--ip-lime)}
+
+/* stat strip: no padding on the outer ends, so the row is centred with equal space both sides (padding stays between the stats) */
+.lg-stats>div:first-child{padding-left:0}
+.lg-stats>div:last-child{padding-right:0}
+
+/* "Who we work with" stat strip: four equal columns across the full card row, content centred in each, instead of one bunched group with wide gaps at both ends */
+.ip-sectors .lg-stats>div{flex:1 1 0;min-width:0;justify-content:center;padding:6px 20px}
+@media (min-width:601px) and (max-width:1000px){
+  .ip-sectors .lg-stats{flex-wrap:wrap;row-gap:22px}
+  .ip-sectors .lg-stats>div{flex:0 0 50%}
+  .ip-sectors .lg-stats>div:nth-child(odd){border-left:0}
+}
+@media (max-width:600px){.ip-sectors .lg-stats>div{flex:none}}

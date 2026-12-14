@@ -1,0 +1,263 @@
+/* Solar Supplier v7 - responsive layer r-home-c (loaded last on every page; everything inside media queries, desktop >= 1200px is never touched)
+   Owns: #packages (.kp-), #dayReal (.dy / .dr-), #quote + footer (.qt- / .qf-) */
+
+/* =====================================================================
+   901 - 1199px : the scaled desktop frames still apply, only lift tiny text
+   ===================================================================== */
+@media (min-width:901px) and (max-width:1199px){
+  /* packages */
+  .kp-eyebrow{font-size:max(11px,calc(13*var(--ku)))}
+  .kp-catw{font-size:max(11px,calc(12*var(--ku)))}
+  .kp-new{font-size:max(11px,calc(11*var(--ku)))}
+  .kp-desc{font-size:max(13px,calc(17*var(--ku)))}
+  .kp-sl{font-size:max(11px,calc(11*var(--ku)))}
+  .kp-sv{font-size:max(13px,calc(19*var(--ku)))}
+  .kp-pricew small{font-size:max(11px,calc(13*var(--ku)))}
+  .kp .kp-add{font-size:max(13px,calc(16*var(--ku)))}
+  .kp-qm b{font-size:max(13px,calc(15*var(--ku)))}
+  .kp-qm a{font-size:max(12px,calc(14.5*var(--ku)))}
+  .kp-nb .n{font-size:max(11px,calc(12*var(--ku)))}
+  .kp-nb .t{font-size:max(13px,calc(16*var(--ku)))}
+  .kp-leaf{width:calc(200*var(--ku))}
+
+  /* quote + footer */
+  .qt-pill{font-size:max(12px,calc(17*var(--ku)))}
+  .qt-p{font-size:max(13px,calc(18.5*var(--ku)))}
+  .qt-perks li{font-size:max(12px,calc(15.5*var(--ku)))}
+  .qt-f input,.qt-f select{font-size:max(13px,calc(16*var(--ku)))}
+  .qt .qt-btn{font-size:max(14px,calc(18*var(--ku)))}
+  .qt-ok{font-size:max(12px,calc(15*var(--ku)))}
+  .qf-brand p{font-size:max(12px,calc(16.5*var(--ku)))}
+  .qf-col h4,.qf-news h4{font-size:max(14px,calc(20*var(--ku)))}
+  .qf-col a{font-size:max(12px,calc(16.5*var(--ku)));line-height:max(18px,calc(26*var(--ku)))}
+  .qf-news>p{font-size:max(12px,calc(15.5*var(--ku)))}
+  .qf-sub input,.qf-sub button{font-size:max(12px,calc(16*var(--ku)))}
+  .qf-news .qf-sok{font-size:max(11px,calc(14*var(--ku)))}
+  .qf-ct{flex-wrap:wrap;gap:2px calc(18*var(--ku))}
+  .qf-ct a{font-size:max(12px,calc(16*var(--ku)))}
+  .qf-copy{font-size:max(12px,calc(15*var(--ku)))}
+}
+
+/* =====================================================================
+   <= 900px : real tablet / phone layouts
+   ===================================================================== */
+@media (max-width:900px){
+
+  /* ---------------- 1. Ready packages (#packages) ---------------- */
+  .kp{--ku:1px}
+  .kp .kp-stage{container-type:inline-size;width:auto;height:auto;max-width:640px;margin:0 auto;padding:64px 20px 52px;display:flex;flex-direction:column;position:relative;z-index:2}
+  .kp .kp-stage>*{position:static}
+  .kp .kp-stage>.kp-archw,.kp .kp-stage>.kp-nav{position:relative;left:auto;top:auto}
+  /* phones: heading, then the arch with the package, then the package details */
+  .kp .kp-archw{order:1}
+  .kp .kp-info{order:2}
+  .kp .kp-nav{order:3}
+  .kp-leaf{width:clamp(70px,22vw,130px)}
+
+  .kp-eyebrow{font-size:12px;gap:10px}
+  .kp-eyebrow i{width:8px;height:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--kp-acc) 20%,transparent)}
+  .kp-eyebrow span{padding-left:10px}
+  .kp .kp-h{margin-top:14px;font-size:clamp(30px,8.6vw,46px);white-space:normal;line-height:1.06}
+
+  .kp .kp-info{width:auto;margin-top:26px}
+  .kp-meta{flex-wrap:wrap;gap:8px}
+  .kp-catw{padding:6px 13px;font-size:11px;letter-spacing:.1em;white-space:normal;max-width:100%}
+  .kp-new{padding:6px 12px;font-size:11px}
+  .kp-name{margin-top:12px;font-size:clamp(38px,11.5vw,54px);white-space:normal}
+  .kp-desc{margin-top:8px;font-size:15px;line-height:1.55;white-space:normal}
+  .kp-desc br{display:none}
+  .kp-desc .kp-m{display:block}
+  .kp-specs{margin-top:20px}
+  .kp-specs li{padding:14px 6px 0 14px}
+  .kp-sl{font-size:11px;letter-spacing:.12em}
+  .kp-sv{margin-top:6px;font-size:14px;line-height:1.3;min-height:3.9em}
+  .kp-buy{flex-wrap:wrap;gap:14px 18px;margin-top:20px}
+  #kpPrice{font-size:40px}
+  .kp-pricew small{font-size:13px}
+  .kp .kp-add{flex:1 1 220px;justify-content:space-between;height:54px;padding:0 9px 0 24px;font-size:16px;gap:12px}
+  .kp-add i{width:36px;height:36px}
+  .kp-quote{margin-top:22px;gap:14px}
+  .kp-q{width:44px;height:44px}
+  .kp-badge{right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;font-size:11px}
+  .kp-qm{width:auto;flex:1;min-width:0}
+  .kp-qm b{font-size:15px}
+  .kp-qm a{font-size:14px;margin-top:3px;line-height:1.35;gap:6px}
+  .kp-qm a svg{width:15px;height:15px;flex:none}
+
+  /* arch: scaled with --ku so every inner measurement keeps its proportion */
+  .kp .kp-archw{--ku:calc(min(100cqw,440px)/584);margin:34px auto 0}
+  .kp .kp-sel{gap:16px;bottom:calc(30*var(--ku))}
+  .kp .kp-arr{width:44px;height:44px}
+  .kp .kp-cnt{font-size:24px;min-width:64px;gap:5px}
+  .kp .kp-cnt em{font-size:13px}
+
+  /* timeline: 3 compact steps */
+  .kp .kp-nav{width:100%;margin-top:34px}
+  .kp-nline{left:7px;right:7px;top:6px}
+  .kp-nline b{width:calc(var(--pgf,0)*(100% + 14px)/3)}
+  .kp-nb{padding-top:30px}
+  .kp-nb:before{width:14px;height:14px}
+  .kp-nb.sel:before{box-shadow:0 0 0 5px color-mix(in srgb,var(--kp-acc) 24%,transparent)}
+  .kp-nb .n{font-size:11px;letter-spacing:.12em}
+  .kp-nb .t{margin-top:3px;font-size:15px;white-space:normal;line-height:1.25;padding-right:6px}
+  .kp button{min-height:40px}
+  .kp .kp-arr{min-height:44px}
+
+  /* ---------------- 2. How solar works (#dayReal) ---------------- */
+  #dayReal.dy.dr{padding:0 0 8px}
+  #dayReal .dy-wrap{height:300vh}
+  #dayReal .dy-stick{--sw:100cqw;container-type:inline-size;position:sticky;top:0;height:100vh;height:100svh;justify-content:flex-start;gap:10px;padding:62px 16px 12px;overflow:hidden}
+  #dayReal .dy-top,#dayReal .dy-meters,#dayReal .dy-rail{width:var(--sw)}
+  #dayReal .dy-top{margin-bottom:6px}
+  #dayReal .dy-hint{display:none}
+  #dayReal .dy-top .ip-eyebrow{font-size:11px;gap:10px;letter-spacing:.2em}
+  #dayReal .dy-top .ip-eyebrow i{width:26px}
+  #dayReal .dy-top .ip-h2{margin-top:8px;font-size:clamp(28px,8.4vw,40px)}
+
+  /* scene: taller than the desktop 2.56:1, the desktop composition is kept (scaled by --C) and cropped around house + pole */
+  #dayReal .dy-sky{--C:132cqw;--L:-17cqw;--B:5cqw;width:var(--sw);height:clamp(247px,calc(100svh - 345px),calc(var(--sw)*1.3));border-radius:22px;border-width:3px;container-type:inline-size;box-shadow:0 16px 34px rgba(16,32,10,.28)}
+  #dayReal .dr-sky{object-position:50% 70%}
+  #dayReal .dr-wire{inset:auto;left:var(--L);bottom:var(--B);width:var(--C);height:calc(var(--C)/2.56)}
+  #dayReal .dr-pole{left:calc(var(--L) + var(--C)*.163);bottom:calc(var(--B) + var(--C)*.0117);height:calc(var(--C)*.2422)}
+  #dayReal .dr-house{left:calc(var(--L) + var(--C)*.54);bottom:calc(var(--B) + var(--C)*.0156);width:calc(var(--C)*.58)}
+
+  #dayReal .dr-pin>i{left:-5px;top:-5px;width:10px;height:10px;border-width:1.5px}
+  #dayReal .dr-pin>em{padding:4px 8px 5px;border-radius:10px;font-size:11px;letter-spacing:.02em}
+  #dayReal .dr-pin>em b{font-size:15px}
+  #dayReal .dr-pin>em:before{display:none}
+  #dayReal .dr-pin.up>em{left:8px;bottom:12px}
+  #dayReal .dr-pin.dn>em{left:8px;top:12px}
+  #dayReal .dr-pole .dr-pin.up>em{left:14px;bottom:4px}
+  #dayReal .dr-pin>em.bt{gap:7px;padding:5px 9px 5px 6px;left:auto;right:-6px;bottom:14px}
+  #dayReal .dr-pin>em.bt>div b{font-size:16px}
+  #dayReal .dr-bat{width:20px;height:36px}
+
+  #dayReal .dy-clock{left:10px;top:10px;padding:7px 14px 8px;border-radius:16px}
+  #dayReal .dy-time{font-size:24px;white-space:nowrap}
+  #dayReal .dy-phase{margin-top:4px;font-size:11px;letter-spacing:.14em}
+  #dayReal.dr .dy-cap{left:auto;right:10px;top:10px;transform:none;width:calc(100% - 158px);padding:8px 12px 9px;border-radius:16px;font-size:12px;line-height:1.38}
+  #dayReal .dy-cap b{margin-bottom:2px;font-size:11px;letter-spacing:.12em}
+
+  #dayReal .dy-meters{grid-template-columns:1fr 1fr;gap:8px}
+  #dayReal .dy-m{gap:9px;padding:9px 10px 15px;border-radius:16px;border-width:3px}
+  #dayReal .dy-mi{width:32px;height:32px;border-radius:10px}
+  #dayReal .dy-mi svg{width:18px;height:18px}
+  #dayReal .dy-m b{font-size:19px}
+  #dayReal .dy-m span.l{margin-top:2px;font-size:11.5px;line-height:1.2;white-space:normal}
+  #dayReal .dy-bar{left:10px;right:10px;bottom:6px;height:3px}
+
+  #dayReal .dy-rail{height:44px}
+  #dayReal .dy-ticks span{font-size:11px}
+
+  /* ---------------- 3. Free quote + footer (.qt) ---------------- */
+  .qt{--ku:1px}
+  .qt .qt-footbg{display:none}
+  .qt-leafimg{width:clamp(90px,26vw,150px)}
+  .qt .qt-stage{width:auto;height:auto;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+  .qt .qt-stage>*{position:static}
+  .qt .qt-copy{order:1;width:min(100% - 40px,640px);margin:64px auto 0}
+  .qt .qt-form{order:2;width:min(100% - 40px,640px);height:auto;margin:26px auto 0;padding:22px 18px 20px;gap:12px 12px;grid-template-rows:none;border-radius:26px}
+  .qt .qt-house{order:3;position:relative;left:auto;top:auto;width:min(80%,360px);height:auto;margin:26px 0 0 4%;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .qt .qt-house img{position:static;width:100%;height:auto}
+  .qt .qt-wave{order:4;position:relative;left:auto;top:auto;width:100%;height:56px;margin:-26px 0 0;vertical-align:bottom}
+  .qt .qf{order:5}
+
+  .qt-pill{height:36px;gap:10px;padding:0 18px 0 7px;font-size:15px}
+  .qt-pill svg{width:24px;height:24px;padding:5px}
+  .qt-h{margin-top:16px;font-size:clamp(32px,9.6vw,48px)}
+  .qt-h span{white-space:normal}
+  .qt-p{width:auto;max-width:520px;margin-top:14px;font-size:16px;line-height:1.55}
+  .qt-perks{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);max-width:520px}
+  .qt-perks li{flex-direction:column;gap:7px;padding:0 4px;font-size:14px;text-align:center;white-space:normal;line-height:1.25}
+  .qt-perks svg{width:26px;height:26px}
+
+  .qt-f{height:50px;gap:12px;padding:0 14px;border-radius:14px}
+  .qt-f>svg{width:21px;height:21px}
+  .qt-f input,.qt-f select{font-size:16px}
+  .qt-f select{padding-right:30px}
+  .qt-f .qt-chev{right:14px;width:20px;height:20px;margin-top:-10px}
+  .qt .qt-btn{height:52px;margin-top:4px;gap:12px;font-size:17px}
+  .qt-btn svg{width:21px;height:21px}
+  .qt-ok{position:static;grid-column:1/-1;margin:2px 0 0;font-size:14px;line-height:1.4;min-height:0}
+  .qt-ok:empty{display:none}
+
+  /* footer: 2-column grid */
+  .qt .qf{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;padding:14px max(20px,calc(50% - 320px)) 26px;background:#0d1912;pointer-events:auto}
+  .qt .qf>*{position:static;width:auto}
+  .qt .qf>.qf-div{display:none}
+  .qt.qt-foot .qt-stage{height:auto;margin-top:0}
+  .qt.qt-foot .qf{inset:auto;padding-top:44px}
+  .qf-brand{grid-column:1/-1}
+  .qf-logo{gap:10px}
+  .qf-logo svg{width:44px;height:44px}
+  .qf-logo span{font-size:28px}
+  .qf-brand p{width:auto;max-width:420px;margin-top:12px;font-size:15px}
+  .qf-soc{gap:10px;margin-top:16px}
+  .qf-soc a{width:44px;height:44px;border-radius:12px}
+  .qf-soc svg{width:22px;height:22px}
+  .qf-col h4,.qf-news h4{font-size:18px}
+  .qf-col ul{margin-top:8px}
+  .qf-col li{margin:0}
+  .qf-col a{gap:10px;min-height:40px;padding:6px 0;font-size:15px;line-height:1.3}
+  .qf-c1 a{margin-left:0}
+  .qf-ic svg{width:20px;height:20px;flex:none}
+  .qf-news{grid-column:1/-1}
+  .qf-news>p{margin-top:4px;font-size:15px}
+  .qf-sub{height:54px;gap:8px;margin-top:14px;padding:0 5px 0 16px;max-width:460px}
+  .qf-sub>svg{width:22px;height:22px}
+  .qf-sub input{font-size:16px}
+  .qf-sub button{height:44px;padding:0 20px;font-size:15px}
+  .qf-news .qf-sok{margin-top:6px;min-height:0;font-size:14px}
+  .qf-news .qf-sok:empty{display:none}
+  .qf-ct{flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+  .qf-ct a{min-height:40px;gap:10px;font-size:15px}
+  .qf-ct svg{width:22px;height:22px;flex:none}
+  .qf-hr{grid-column:1/-1;margin:0}
+  .qf-copy{grid-column:1/-1;flex-direction:column;justify-content:center;gap:10px;text-align:center;font-size:14px;line-height:1.4}
+  .qf-copy span:last-child{justify-content:center;flex-wrap:wrap}
+  .qf-copy i{height:14px;margin:0 14px}
+  .qf-copy a{display:inline-block;padding:8px 0}
+}
+
+/* ---------------- tablets 701 - 900px : packages in two columns ---------------- */
+@media (min-width:701px) and (max-width:900px){
+  .kp .kp-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;max-width:840px;padding:64px 28px 56px;align-items:start}
+  .kp .kp-eyebrow,.kp .kp-h,.kp .kp-nav{grid-column:1/-1}
+  .kp .kp-info{grid-column:1;grid-row:3}
+  .kp .kp-archw{--ku:calc(clamp(260px,38vw,340px)/584);grid-column:2;grid-row:3;margin:26px 0 0}
+  .kp .kp-nav{grid-row:4}
+  .kp .kp-info{margin-top:26px}
+  .kp-leaf{width:clamp(110px,15vw,150px)}
+}
+
+
+/* short phones: give the scene more of the pinned height */
+@media (max-width:900px) and (max-height:700px){
+  #dayReal .dy-stick{--sw:100cqw;padding-top:62px;gap:8px}
+  #dayReal .dy-top .ip-eyebrow{display:none}
+  #dayReal .dy-top{margin-bottom:2px}
+  #dayReal .dy-top .ip-h2{margin-top:0;font-size:28px}
+  #dayReal .dy-m{padding:8px 10px 14px}
+  #dayReal .dy-rail{height:38px}
+  #dayReal .dy-sky{height:clamp(247px,calc(100svh - 312px),calc(var(--sw)*1.3))}
+}
+/* narrow scene: the "Home using" label would run off the bottom, the meters below already show it */
+@container (max-width:330px){
+  #dayReal .dr-house .dr-pin.dn{display:none}
+}
+/* very narrow scene: keep only the pins that are not repeated in the meters below */
+@container (max-width:310px){
+  #dayReal .dy-cap{display:none}
+  #dayReal .dr-house .dr-pin.dn,#dayReal .dr-house .dr-pin.up:first-of-type{display:none}
+}
+
+/* ---------------- small phones ---------------- */
+@media (max-width:480px){
+  .qt .qt-form{grid-template-columns:minmax(0,1fr)}
+  .qt .qt-form .qt-f{grid-column:1/-1}
+  .kp .kp-stage{padding-top:60px}
+  .kp-nb .t{font-size:14px}
+  #dayReal .dy-m b{font-size:18px}
+  #dayReal .dy-mi{display:none}
+  #dayReal .dy-m{padding:10px 12px 16px}
+}

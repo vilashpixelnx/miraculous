@@ -60,7 +60,7 @@
 @media (max-width:560px){.ab-feats b,.ab-feats div span{white-space:normal}}
 @media (max-width:900px){
   .ab-wrap{grid-template-columns:1fr;gap:56px}
-  .ab-visual{max-width:640px;margin:0 auto;width:calc(100% - 14px)}
+  .ab-visual{order:-1;max-width:640px;margin:0 auto;width:calc(100% - 14px)}
   .ab-card{right:-2%}
   .ab-bg-leaf.b3{left:auto;right:8%}
 }

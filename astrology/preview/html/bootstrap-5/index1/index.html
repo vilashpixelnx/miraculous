@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!--
+Template Name: Reshoot - AI Beauty Photography HTML5 Template
+Version: 1.0.0
+Author: PixelNX
+-->
+<html lang="en" class="is-loading">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reshoot — AI Beauty Photography</title>
+    <meta name="description" content="Reshoot turns one skincare product photo into campaign-grade beauty shoots, styled product scenes and motion.">
+    <meta name="author" content="PixelNX">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        document.documentElement.classList.add("is-loading");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("is-loading");
+    </script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/split-type.min.js"></script>
+</head>
+
+<body class="body light">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="logo" viewBox="0 0 56 56">
+            <rect x="20" y="2" width="16" height="16" rx="4" transform="rotate(45 28 10)" fill="currentColor"/>
+            <rect x="34" y="16" width="16" height="16" rx="4" transform="rotate(45 42 24)" fill="currentColor" opacity=".55"/>
+            <rect x="6" y="16" width="16" height="16" rx="4" transform="rotate(45 14 24)" fill="currentColor" opacity=".8"/>
+            <rect x="20" y="30" width="16" height="16" rx="4" transform="rotate(45 28 38)" fill="currentColor" opacity=".35"/>
+        </symbol>
+        <symbol id="spin" viewBox="0 0 56 56">
+            <g fill="currentColor">
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity="1"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".3" transform="rotate(45 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".6" transform="rotate(90 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".2" transform="rotate(135 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".4" transform="rotate(180 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".5" transform="rotate(225 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".8" transform="rotate(270 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".1" transform="rotate(315 28 28)"/>
+            </g>
+        </symbol>
+        <symbol id="spark" viewBox="0 0 32 32">
+            <g fill="currentColor">
+                <path d="M16 4C16.8 9.5 20.5 13.2 26 14C20.5 14.8 16.8 18.5 16 24C15.2 18.5 11.5 14.8 6 14C11.5 13.2 15.2 9.5 16 4Z"/>
+                <circle cx="25" cy="25" r="2.2"/>
+                <circle cx="7" cy="7" r="1.6"/>
+            </g>
+        </symbol>
+    </svg>
+
+    <!-- Preloader -->
+    <section class="preloader" aria-hidden="true">
+        <div class="preloader__count u-h1">0</div>
+        <div class="preloader__bottom">
+            <svg class="preloader__logo"><use href="#logo"/></svg>
+            <div class="preloader__loader"><svg><use href="#spin"/></svg></div>
+        </div>
+        <div class="preloader__stack">
+            <div class="preloader__box">
+                <div class="ph" data-img="pre:3"></div>
+                <div class="ph" data-img="pre:0"></div>
+                <div class="ph" data-img="pre:2"></div>
+                <div class="ph" data-img="pre:1"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__left">
+            <a class="header__logo" href="#hero" aria-label="Reshoot home">
+                <svg><use href="#logo"/></svg>
+                <span>Reshoot</span>
+            </a>
+        </div>
+        <div class="header__main">
+            <button class="menu-btn" type="button" aria-label="Open menu">
+                <span class="menu-btn__icon"><i></i><i></i></span>
+                <span class="menu-btn__label u-btn">Menu</span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle colour theme">
+                <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg>
+                <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></svg>
+            </button>
+            <div class="prc-pill"><span id="progress" class="u-btn">100%</span></div>
+        </div>
+        <div class="header__right">
+            <a class="signin is-header-btn" href="#" aria-label="Sign in">
+                <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14.2c0-3 2.7-4.7 6-4.7s6 1.7 6 4.7z"/></svg>
+            </a>
+            <a class="btn-pill is-header-btn u-btn" href="#list" hover-stagger-wrap><div hover-stagger>Get started</div></a>
+        </div>
+    </header>
+
+    <!-- Menu -->
+    <section class="menu">
+        <div class="menu__wrap-main">
+            <nav class="menu__wrap" aria-label="Site menu">
+                <div class="menu__item">
+                    <div class="u-small-text-1 u-fonts-50">Menu</div>
+                    <div class="menu__links u-title-3">
+                        <a href="#how" hover-stagger>How it works</a>
+                        <a href="#pdp" hover-stagger>Photoshoots</a>
+                        <a href="#list" hover-stagger>Four steps</a>
+                    </div>
+                </div>
+                <div class="menu__item is-lined">
+                    <div class="u-small-text-1 u-fonts-50">Other</div>
+                    <div class="menu__links u-title-2">
+                        <a href="#" hover-stagger>Privacy Policy</a>
+                        <a href="#" hover-stagger>Terms of Service</a>
+                        <a href="#" hover-stagger>Cookie Policy</a>
+                    </div>
+                </div>
+                <div class="menu__item is-last">
+                    <div class="u-small-text-1 u-fonts-50">Social media</div>
+                    <div class="menu__row u-title-2">
+                        <a href="#" hover-stagger>Instagram</a>
+                        <a href="#" hover-stagger>Pinterest</a>
+                        <a href="#" hover-stagger>Youtube</a>
+                    </div>
+                </div>
+                <div class="menu__item is-auth">
+                    <a class="btn-pill u-btn" href="#list" hover-stagger-wrap><div hover-stagger>Get started</div></a>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <main class="page">
+
+        <!-- Section 1: Hero -->
+        <section class="hero" id="hero">
+            <div class="hero__wrap">
+                <div></div>
+                <div class="hero__copy u-small-text-2" data-hero-text>&copy;<span data-current-year>2026</span></div>
+                <div class="hero__scroll"><a class="u-small-text-2" href="#how" data-hero-text>scroll down</a></div>
+            </div>
+            <div class="hero__slider" aria-hidden="true">
+                <div class="hero__chips">
+                    <div class="hero__row">
+                        <div class="hero__chip">Jars</div>
+                        <div class="hero__chip">UGC</div>
+                        <div class="hero__chip">Vanity flatlays</div>
+                        <div class="hero__chip">Ads</div>
+                        <div class="hero__chip">Reviews</div>
+                        <div class="hero__chip">Skin closeup</div>
+                    </div>
+                    <div class="hero__row">
+                        <div class="hero__chip">Jars</div>
+                        <div class="hero__chip">UGC</div>
+                        <div class="hero__chip">Vanity flatlays</div>
+                        <div class="hero__chip">Ads</div>
+                        <div class="hero__chip">Reviews</div>
+                        <div class="hero__chip">Skin closeup</div>
+                    </div>
+                    <div class="hero__fade top"></div>
+                    <div class="hero__fade bot"></div>
+                </div>
+            </div>
+            <div class="hero__carousel__wrap" aria-hidden="true">
+                <div class="hero__carousel__in">
+                    <div class="hero__carousel__deg" data-deg="0"><div class="hero__card"><div class="ph" data-img="ringa:1"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="45"><div class="hero__card"><div class="ph" data-img="ringa:0"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="90"><div class="hero__card"><div class="ph" data-img="ringb:1"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="135"><div class="hero__card"><div class="ph" data-img="ringa:2"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="180"><div class="hero__card"><div class="ph" data-img="ringa:3"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="225"><div class="hero__card"><div class="ph" data-img="ringb:0"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="270"><div class="hero__card"><div class="ph" data-img="ringb:3"></div></div></div>
+                    <div class="hero__carousel__deg" data-deg="315"><div class="hero__card"><div class="ph" data-img="ringb:2"></div></div></div>
+                </div>
+            </div>
+            <div class="hero__center">
+                <h1 class="hero__title" data-hero-text>Your shelves,<br><span class="it">radiantly</span> re-shot.</h1>
+            </div>
+        </section>
+
+        <!-- Section 2: How it works -->
+        <section class="how" id="how">
+            <div class="how__main">
+                <div class="how__left">
+                    <div class="u-tag">How it works</div>
+                    <h2 class="how__title" data-flash>From your <span class="it">idea</span><br>to on-brand<br>images.</h2>
+                </div>
+                <div class="how__right">
+                <div class="how__col">
+                    <div class="how__item"><div class="how__phrase">Shoots images</div></div>
+                    <div class="how__item"><div class="how__phrase">Makes motion</div></div>
+                    <div class="how__item"><div class="how__phrase">Keeps the <span class="it">glow</span></div></div>
+                </div>
+                <div class="how__col" aria-hidden="true">
+                    <div class="how__item"><div class="how__phrase">Shoots images</div></div>
+                    <div class="how__item"><div class="how__phrase">Makes motion</div></div>
+                    <div class="how__item"><div class="how__phrase">Keeps the <span class="it">glow</span></div></div>
+                </div>
+                </div>
+            </div>
+            <div class="how__bottom">
+                <div class="u-tag">Trusted by</div>
+                <div class="how__marq">
+                    <div class="how__edge r"></div>
+                    <div class="how__edge l"></div>
+                    <div class="how__track">
+                        <div class="how__tile"><span class="wm a">glowly</span></div>
+                        <div class="how__tile"><span class="wm b">Kivra</span></div>
+                        <div class="how__tile"><span class="wm c">Noora</span></div>
+                        <div class="how__tile"><span class="wm d"><i></i>vel&#275;n</span></div>
+                        <div class="how__tile"><span class="wm e">oriel.</span></div>
+                        <div class="how__tile"><span class="wm b">Maisy &amp; Co</span></div>
+                        <div class="how__tile"><span class="wm a">softa</span></div>
+                        <div class="how__tile"><span class="wm c">Lirae</span></div>
+                        <div class="how__tile"><span class="wm d"><i></i>dewlab</span></div>
+                        <div class="how__tile"><span class="wm e">petal&eacute;</span></div>
+                    </div>
+                    <div class="how__track" aria-hidden="true">
+                        <div class="how__tile"><span class="wm a">glowly</span></div>
+                        <div class="how__tile"><span class="wm b">Kivra</span></div>
+                        <div class="how__tile"><span class="wm c">Noora</span></div>
+                        <div class="how__tile"><span class="wm d"><i></i>vel&#275;n</span></div>
+                        <div class="how__tile"><span class="wm e">oriel.</span></div>
+                        <div class="how__tile"><span class="wm b">Maisy &amp; Co</span></div>
+                        <div class="how__tile"><span class="wm a">softa</span></div>
+                        <div class="how__tile"><span class="wm c">Lirae</span></div>
+                        <div class="how__tile"><span class="wm d"><i></i>dewlab</span></div>
+                        <div class="how__tile"><span class="wm e">petal&eacute;</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: AI Beauty Photoshoots -->
+        <section class="ai">
+            <div id="pdp">
+                <div class="ai__top">
+                    <a class="ai__spark" href="#list" aria-label="Start a beauty photoshoot"><svg><use href="#spark"/></svg></a>
+                    <div class="ai__tag"><i></i><span class="u-title-2">AI Beauty Photoshoots</span></div>
+                    <div class="ai__title">
+                        <h3 class="u-h3" data-flash>Campaign-grade,<br>with no photo crew.</h3>
+                        <p class="u-body-2 u-fonts-64">Upload one serum and get every angle, glow, light and mood<br>ready for PDPs and launches, no studio and no retouching.</p>
+                    </div>
+                    <div class="ai__grid">
+                        <div class="ai__input"><div class="ph" data-img="base:0"></div></div>
+                        <svg class="ai__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>
+                        <div class="d2">
+                            <div class="d2__main">
+                                <div class="d2__head">
+                                    <div><b>Generated photos</b><small>Lunelle Serum &middot; 10 of 24</small></div>
+                                    <div class="d2__gen">&#10022; Generate more</div>
+                                </div>
+                                <div class="d2__grid">
+                                <div class="d2__cell sel"><div class="ph" data-img="styled:0"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="studio:0"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="styled:1"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell sel"><div class="ph" data-img="life:1"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="styled2:3"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="ringa:1"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell sel"><div class="ph" data-img="styled2:0"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="life:3"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="styled:4"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                <div class="d2__cell"><div class="ph" data-img="studio:1"></div><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai__grid-alt" aria-hidden="true">
+                        <div class="col"><div class="ph t" data-img="studio:1"></div><div class="ph" data-img="styled:0"></div></div>
+                        <div class="col md"><div class="ph" data-img="ringa:1"></div><div class="ph" data-img="life:1"></div></div>
+                        <div class="col"><div class="ph t" data-img="studio:2"></div><div class="ph" data-img="styled2:3"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Four steps -->
+        <section class="list">
+            <div class="list__wrap" id="list">
+                <div class="list__main__wrap">
+                <div class="list__main__slide">
+                    <div class="list__main__cwrap">
+                        <div class="list__main__content s1">
+                            <div class="st__top">
+                                <div class="st__title">
+                                    <h3 class="st__h" data-flash-stb>Add products<br>and <span class="it">looks.</span></h3>
+                                    <div class="st__num" data-flash-stb>01</div>
+                                </div>
+                                <div class="st__info">
+                                    <div><div class="st__tag">20+ model presets</div><p class="st__p">Stack your products, faces<br>and skin tones side by side.</p></div>
+                                    <div><div class="st__tag">Multiple pose choices</div><p class="st__p">Front, profile and close-up<br>poses from a single upload.</p></div>
+                                </div>
+                            </div>
+                            <div class="st__row">
+                        <div class="st__card w"><div class="ph" data-img="prod:0"></div><div class="st__cap"><span>Lunelle skincare set</span><span>→</span></div></div>
+                        <div class="st__card pick"><div class="ph" data-img="faces:1"></div><div class="st__chip">Selected</div></div>
+                        <div class="st__card"><div class="ph" data-img="faces:0"></div></div>
+                        <div class="st__card"><div class="ph" data-img="faces:2"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list__main__slide">
+                    <div class="list__main__cwrap">
+                        <div class="list__main__content s2">
+                            <div class="st__top">
+                                <div class="st__title">
+                                    <h3 class="st__h" data-flash-stb>AI generates<br><span class="it">options.</span></h3>
+                                    <div class="st__num" data-flash-stb>02</div>
+                                </div>
+                                <div class="st__info">
+                                    <div><div class="st__tag">Mood &amp; lighting variations</div><p class="st__p">Dream up new scenes,<br>moods and setups.</p></div>
+                                    <div><div class="st__tag">Multiple visual directions</div><p class="st__p">Explore different looks,<br>textures and styles.</p></div>
+                                </div>
+                            </div>
+                            <div class="st__row">
+                        <div class="st__card w"><div class="ph" data-img="styled:0"></div><div class="st__chip spin"><svg aria-hidden="true"><use href="#spin"/></svg>Generating&hellip;</div><div class="st__cap"><span>Lunelle Serum Collection</span><span>→</span></div></div>
+                        <div class="st__card"><div class="ph" data-img="styled:1"></div></div>
+                        <div class="st__card"><div class="ph" data-img="ringa:1"></div></div>
+                        <div class="st__card"><div class="ph" data-img="styled2:1"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list__main__slide">
+                    <div class="list__main__cwrap">
+                        <div class="list__main__content s3">
+                            <div class="st__top">
+                                <div class="st__title">
+                                    <h3 class="st__h" data-flash-stb>Choose your<br><span class="it">favorite.</span></h3>
+                                    <div class="st__num" data-flash-stb>03</div>
+                                </div>
+                                <div class="st__info">
+                                    <div><div class="st__tag">Side-by-side comparison</div><p class="st__p">Keep the versions you love<br>from every new batch.</p></div>
+                                    <div><div class="st__tag">Easy selection &amp; review</div><p class="st__p">Tap to keep, swipe to drop,<br>share picks with your team.</p></div>
+                                </div>
+                            </div>
+                            <div class="st__row">
+                        <div class="st__card w"><div class="ph" data-img="styled2:0"></div><div class="st__cap"><span>Travertine &middot; picked</span><span>→</span></div></div>
+                        <div class="st__card pick"><div class="ph" data-img="life:0" data-fy=".3"></div><div class="st__chip">Kept</div></div>
+                        <div class="st__card"><div class="ph" data-img="styled2:2"></div></div>
+                        <div class="st__card pick"><div class="ph" data-img="styled:4"></div><div class="st__chip">Kept</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list__main__slide">
+                    <div class="list__main__cwrap">
+                        <div class="list__main__content s4">
+                            <div class="st__top">
+                                <div class="st__title">
+                                    <h3 class="st__h" data-flash-stb>Ready-made<br>assets <span class="it">export.</span></h3>
+                                    <div class="st__num" data-flash-stb>04</div>
+                                </div>
+                                <div class="st__info">
+                                    <div><div class="st__tag">Optimized for PDP &amp; ads</div><p class="st__p">Export every look right to<br>your store, ads, and reels.</p></div>
+                                    <div><div class="st__tag">One-click export</div><p class="st__p">Every size and crop,<br>sent in a single click.</p></div>
+                                </div>
+                            </div>
+                            <div class="st__row">
+                        <div class="st__card w"><div class="ph" data-img="life:2" data-fy=".35"></div><div class="st__cap"><span>Summer glow campaign &middot; 24 assets</span><span>↓</span></div></div>
+                        <div class="st__card"><div class="ph" data-img="studio:1" data-fy=".2"></div></div>
+                        <div class="st__card"><div class="ph" data-img="base:1"></div></div>
+                        <div class="st__card"><div class="ph" data-img="pre:1" data-fy=".3"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

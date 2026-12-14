@@ -91,14 +91,18 @@
   /* ---- shop: "Add to quote" keeps a running total in a floating bar ---- */
   var qbar = $('#ipQbar');
   if (qbar) {
-    var n = 0, sum = 0, usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    var paintBar = function () {
+      var S = window.SSQ; if (!S) return; var n = S.count();
+      $('b', qbar).innerHTML = n + (n === 1 ? ' item' : ' items') + ' &middot; <span>' + S.usd(S.total()) + '</span>';
+      qbar.classList.toggle('show', n > 0);
+    };
     $$('.js-add').forEach(function (b) {
       b.addEventListener('click', function () {
-        n++; sum += +b.dataset.price; $('b', qbar).innerHTML = n + (n === 1 ? ' item' : ' items') + ' &middot; <span>' + usd(sum) + '</span>';
-        qbar.classList.add('show');
+        if (window.SSQ) { window.SSQ.add(b.dataset.id); paintBar(); }
         var t = b.querySelector('span'); var old = t.textContent; t.textContent = 'Added'; setTimeout(function () { t.textContent = old; }, 1200);
       });
     });
+    window.addEventListener('ssq:change', paintBar); window.addEventListener('load', paintBar);
   }
 
   /* ---- contact form (no backend: shows a thank-you) ---- */
@@ -182,4 +186,10 @@
     g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) set(def); });
     set(def);
   });
+
+  /* ---- shop: open with a category already chosen (shop.html?c=battery#catalog) ---- */
+  (function () {
+    var c = new URLSearchParams(location.search).get('c'); if (!c) return;
+    var b = $('.ip-filters button[data-f="' + c + '"]'); if (b) setTimeout(function () { b.click(); }, 60);
+  })();
 })();
