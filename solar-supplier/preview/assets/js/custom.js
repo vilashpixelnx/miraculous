@@ -135,10 +135,12 @@ $(".submitForm").on('click', function () {
   }
 });
 // AOS Animation js 
-AOS.init();
 AOS.init({
+	duration: 800,
+	once: true,          // animate on the way down only, not again when scrolling back up
+	offset: 60,
 	disable: function() {
 		var maxWidth = 1250;
 		return window.innerWidth < maxWidth;
 	}
-});;
+});

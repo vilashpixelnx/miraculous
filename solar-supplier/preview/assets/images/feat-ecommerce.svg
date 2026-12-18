@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="80" viewBox="0 0 86 80">
+  <!-- eCommerce feature icon: cart carrying a solar panel -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A8BC3E"/>
+      <stop offset="1" stop-color="#428529"/>
+    </linearGradient>
+  </defs>
+  <!-- solar panel sitting in the cart -->
+  <g transform="rotate(-8 46 18)">
+    <path d="M27 6h36l5 22H22z" fill="url(#panel)"/>
+    <path d="M39 6l-2 22M51 6l2 22M24.5 13h41M23.3 20.5h43.4" stroke="#BFDBFE" stroke-width="1.4" fill="none"/>
+  </g>
+  <!-- sun -->
+  <circle cx="74" cy="9" r="6" fill="#FBBF24"/>
+  <!-- handle -->
+  <path d="M4 12h9l5 9" fill="none" stroke="#E2E8F0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- basket -->
+  <path d="M16 24h64l-8 29H25z" fill="url(#basket)"/>
+  <path d="M33 24l2 29M48.5 24v29M64 24l-3 29M19 35h58" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.6" fill="none"/>
+  <!-- base -->
+  <path d="M25 53l-3 9h52" fill="none" stroke="#E2E8F0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- wheels -->
+  <circle cx="30" cy="71" r="6.5" fill="#E2E8F0"/><circle cx="30" cy="71" r="2.6" fill="#428529"/>
+  <circle cx="67" cy="71" r="6.5" fill="#E2E8F0"/><circle cx="67" cy="71" r="2.6" fill="#428529"/>
+</svg>

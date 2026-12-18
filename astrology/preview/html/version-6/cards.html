@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!--
+Template Name: Astrology - Tarot Reading HTML5 Template (Version 6)
+Version: 1.0.0
+Author: PixelNX
+-->
+<html lang="en" class="is-loading">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card Meanings — Arcana Tarot</title>
+    <meta name="description" content="Upright and reversed meanings for all 22 Major Arcana tarot cards, plus the four suits of the Minor Arcana.">
+    <meta name="author" content="PixelNX">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/inner.css">
+    <script>
+        document.documentElement.classList.add("is-loading");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("is-loading");
+    </script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/split-type.min.js"></script>
+</head>
+
+<body class="body light">
+
+    <!-- SVG sprite: UI icons + 22 Major Arcana symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="logo" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+            <rect x="15" y="4" width="26" height="48" rx="5"/>
+            <path d="M28 15l2.8 9.2L40 27l-9.2 2.8L28 39l-2.8-9.2L16 27l9.2-2.8z" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="spin" viewBox="0 0 56 56">
+            <g fill="currentColor">
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity="1"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".3" transform="rotate(45 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".6" transform="rotate(90 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".2" transform="rotate(135 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".4" transform="rotate(180 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".5" transform="rotate(225 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".8" transform="rotate(270 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".1" transform="rotate(315 28 28)"/>
+            </g>
+        </symbol>
+        <symbol id="spark" viewBox="0 0 32 32">
+            <g fill="currentColor">
+                <path d="M16 4C16.8 9.5 20.5 13.2 26 14C20.5 14.8 16.8 18.5 16 24C15.2 18.5 11.5 14.8 6 14C11.5 13.2 15.2 9.5 16 4Z"/>
+                <circle cx="25" cy="25" r="2.2"/>
+                <circle cx="7" cy="7" r="1.6"/>
+            </g>
+        </symbol>
+        <symbol id="crescent" viewBox="0 0 32 32">
+            <path d="M19 4a13 13 0 1 0 0 24a10 10 0 1 1 0-24z" fill="currentColor"/>
+        </symbol>
+
+        <!-- card back -->
+        <symbol id="tc-back" viewBox="0 0 58 100" fill="none" stroke="currentColor" stroke-width=".8">
+            <rect x="4" y="4" width="50" height="92" rx="3"/>
+            <rect x="7" y="7" width="44" height="86" rx="2" opacity=".45"/>
+            <circle cx="29" cy="50" r="15"/>
+            <circle cx="29" cy="50" r="19" opacity=".45" stroke-dasharray="1 2"/>
+            <path d="M29 37l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="currentColor" stroke="none"/>
+            <path d="M29 15a6 6 0 1 0 0 11a4.6 4.6 0 1 1 0-11z" fill="currentColor" stroke="none"/>
+            <path d="M29 85a6 6 0 1 0 0-11a4.6 4.6 0 1 1 0 11z" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="46" cy="12" r="1" fill="currentColor"/>
+            <circle cx="12" cy="88" r="1" fill="currentColor"/><circle cx="46" cy="88" r="1" fill="currentColor"/>
+        </symbol>
+
+        <!-- 0 The Fool -->
+        <symbol id="a-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="44" cy="18" r="6"/><path d="M44 6v4M44 26v4M32 18h4M52 18h4"/>
+            <path d="M6 54h22l8-12 7 12h15"/><circle cx="21" cy="38" r="3"/><path d="M21 41v6M17 44h8"/>
+        </symbol>
+        <!-- I The Magician -->
+        <symbol id="a-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 20c-6-8-20-8-20 0s14 8 20 0 20-8 20 0-14 8-20 0z"/>
+            <path d="M32 32v20"/><circle cx="32" cy="32" r="2.2"/><path d="M14 54h36"/>
+        </symbol>
+        <!-- II The High Priestess -->
+        <symbol id="a-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10h12M14 10v44M22 10v44M12 54h12M40 10h12M42 10v44M50 10v44M40 54h12"/>
+            <path d="M35 24.5a8 8 0 1 0 0 15a6 6 0 1 1 0-15z"/>
+        </symbol>
+        <!-- III The Empress -->
+        <symbol id="a-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="28" r="10"/><path d="M32 38v18M25 48h14"/>
+            <circle cx="20" cy="11" r="1.6" fill="currentColor"/><circle cx="32" cy="7" r="1.6" fill="currentColor"/><circle cx="44" cy="11" r="1.6" fill="currentColor"/>
+        </symbol>
+        <!-- IV The Emperor -->
+        <symbol id="a-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 22l7 10 11-14 11 14 7-10v20H14z"/><circle cx="32" cy="12" r="2"/>
+            <path d="M10 52h44M18 42v10M46 42v10"/>
+        </symbol>
+        <!-- V The Hierophant -->
+        <symbol id="a-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8v46M25 16h14M21 24h22M17 32h30M22 54h20"/>
+        </symbol>
+        <!-- VI The Lovers -->
+        <symbol id="a-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="25" cy="36" r="12"/><circle cx="39" cy="36" r="12"/>
+            <path d="M32 8l1.6 4.4L38 14l-4.4 1.6L32 20l-1.6-4.4L26 14l4.4-1.6z"/>
+        </symbol>
+        <!-- VII The Chariot -->
+        <symbol id="a-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 26h36l-4 16H18z"/><circle cx="22" cy="48" r="6"/><circle cx="42" cy="48" r="6"/>
+            <path d="M32 6l2 5 5 .6-4 3.2 1.4 5-4.4-2.8-4.4 2.8 1.4-5-4-3.2 5-.6z"/>
+        </symbol>
+        <!-- VIII Strength -->
+        <symbol id="a-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 12c-3-4-10-4-10 0s7 4 10 0 10-4 10 0-7 4-10 0z"/>
+            <path d="M32 56c-9 0-14-6-14-13 0-9 9-11 10-21 5 4 6 10 4 14 3-1 5-3 6-6 5 5 8 9 8 13 0 7-5 13-14 13z"/>
+        </symbol>
+        <!-- IX The Hermit -->
+        <symbol id="a-9" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8v48"/><path d="M28 24h14v18H28zM30 24v-4h10v4M35 14v6M26 42h18"/>
+            <path d="M35 28l1.2 3.6 3.6 1.2-3.6 1.2L35 37.6l-1.2-3.6-3.6-1.2 3.6-1.2z"/>
+        </symbol>
+        <!-- X Wheel of Fortune -->
+        <symbol id="a-10" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="6"/>
+            <path d="M32 12v14M32 38v14M12 32h14M38 32h14M18 18l10 10M36 36l10 10M46 18L36 28M28 36L18 46"/>
+        </symbol>
+        <!-- XI Justice -->
+        <symbol id="a-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10v44M22 54h20M14 18h36"/><path d="M14 18L8 32M14 18l6 14M50 18l-6 14M50 18l6 14"/>
+            <path d="M7 32a7 4 0 0 0 14 0zM43 32a7 4 0 0 0 14 0z"/>
+        </symbol>
+        <!-- XII The Hanged Man -->
+        <symbol id="a-12" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 8h44M32 8v6"/><path d="M18 14h28L32 38z"/><path d="M32 38v16M24 46h16"/>
+        </symbol>
+        <!-- XIII Death -->
+        <symbol id="a-13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="28" r="4"/><circle cx="32" cy="19" r="7"/><circle cx="40.6" cy="25.2" r="7"/><circle cx="37.3" cy="35.3" r="7"/><circle cx="26.7" cy="35.3" r="7"/><circle cx="23.4" cy="25.2" r="7"/>
+            <path d="M32 42v16M32 52l6-4"/>
+        </symbol>
+        <!-- XIV Temperance -->
+        <symbol id="a-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 6l6 10H26z"/><path d="M10 24h14l-2 9a5 5 0 0 1-10 0z"/><path d="M40 38h14l-2 9a5 5 0 0 1-10 0z"/>
+            <path d="M20 38c6 8 14 4 20 0"/>
+        </symbol>
+        <!-- XV The Devil -->
+        <symbol id="a-15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 10c2 9 8 14 16 14s14-5 16-14"/>
+            <rect x="12" y="34" width="18" height="12" rx="6"/><rect x="34" y="34" width="18" height="12" rx="6"/><path d="M24 40h16"/>
+        </symbol>
+        <!-- XVI The Tower -->
+        <symbol id="a-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 58V24h18v34M20 24h22M22 18h4v6M30 18h4v6M38 18h4v6"/><path d="M29 36h4v7h-4z"/>
+            <path d="M52 4l-8 12h6l-7 12"/>
+        </symbol>
+        <!-- XVII The Star -->
+        <symbol id="a-17" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+            <path d="M13 42l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM51 40l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+            <path d="M8 56c6-3 10 3 16 0s10 3 16 0 10 3 16 0"/>
+        </symbol>
+        <!-- XVIII The Moon -->
+        <symbol id="a-18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 10a18 18 0 1 0 0 32a14.4 14.4 0 1 1 0-32z"/>
+            <path d="M12 54h40M20 58h24"/><circle cx="50" cy="16" r="1.4" fill="currentColor"/><circle cx="46" cy="30" r="1" fill="currentColor"/>
+        </symbol>
+        <!-- XIX The Sun -->
+        <symbol id="a-19" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="10"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6"/>
+        </symbol>
+        <!-- XX Judgement -->
+        <symbol id="a-20" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 38l24-20 4 4-20 24z"/><path d="M38 18l6-10 12 12-10 6"/>
+            <path d="M10 56h44M18 56v-5h8v5M38 56v-5h8v5"/>
+        </symbol>
+        <!-- XXI The World -->
+        <symbol id="a-21" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="32" cy="32" rx="13" ry="21"/><ellipse cx="32" cy="32" rx="9" ry="17" stroke-dasharray="2 3"/>
+            <circle cx="10" cy="10" r="3"/><circle cx="54" cy="10" r="3"/><circle cx="10" cy="54" r="3"/><circle cx="54" cy="54" r="3"/>
+        </symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__left">
+            <a class="header__logo" href="index.html" aria-label="Arcana home">
+                <svg><use href="#logo"/></svg>
+                <span>Arcana</span>
+            </a>
+        </div>
+        <div class="header__main">
+            <button class="menu-btn" type="button" aria-label="Open menu">
+                <span class="menu-btn__icon"><i></i><i></i></span>
+                <span class="menu-btn__label u-btn">Menu</span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between day and night">
+                <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg>
+                <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></svg>
+            </button>
+            <div class="prc-pill"><span id="progress" class="u-btn">100%</span></div>
+        </div>
+        <div class="header__right">
+            <a class="signin is-header-btn" href="#" aria-label="Sign in">
+                <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14.2c0-3 2.7-4.7 6-4.7s6 1.7 6 4.7z"/></svg>
+            </a>
+            <a class="btn-pill is-header-btn u-btn" href="booking.html" hover-stagger-wrap><div hover-stagger>Book a reading</div></a>
+        </div>
+    </header>
+
+    <!-- Menu -->
+    <section class="menu">
+        <div class="menu__wrap-main">
+            <nav class="menu__wrap" aria-label="Site menu">
+                <div class="menu__item">
+                    <div class="u-small-text-1 u-fonts-50">Menu</div>
+                    <div class="menu__links u-title-3">
+                        <a href="index.html#daily" hover-stagger>Card of the day</a>
+                        <a href="cards.html" aria-current="page" hover-stagger>Card meanings</a>
+                        <a href="reading.html" hover-stagger>Free reading</a>
+                        <a href="index.html#readings" hover-stagger>Readings</a>
+                    </div>
+                </div>
+                <div class="menu__item is-lined">
+                    <div class="u-small-text-1 u-fonts-50">Explore</div>
+                    <div class="menu__links u-title-2">
+                        <a href="about.html" hover-stagger>About us</a>
+                        <a href="shop.html" hover-stagger>Shop decks</a>
+                        <a href="blog.html" hover-stagger>Journal</a>
+                        <a href="contact.html" hover-stagger>Contact</a>
+                    </div>
+                </div>
+                <div class="menu__item is-last">
+                    <div class="u-small-text-1 u-fonts-50">Social media</div>
+                    <div class="menu__row u-title-2">
+                        <a href="#" hover-stagger>Instagram</a>
+                        <a href="#" hover-stagger>TikTok</a>
+                        <a href="#" hover-stagger>Youtube</a>
+                    </div>
+                </div>
+                <div class="menu__item is-auth">
+                    <a class="btn-pill u-btn" href="booking.html" hover-stagger-wrap><div hover-stagger>Book a reading</div></a>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <main class="page">
+
+        <!-- Page hero -->
+        <section class="ph">
+            <div class="ph__l">
+                <div class="ph__crumb u-small-text-2"><a href="index.html">Home</a><i>/</i><span>Card meanings</span></div>
+                <h1 class="ph__h" data-hero-text>The <span class="it">22</span> cards<br>of the Major Arcana.</h1>
+                <p class="ph__p u-body-2 u-fonts-64">Every card is a chapter in the Fool&rsquo;s journey. Open any card for its upright and reversed meaning, notes on love and work, and a prompt for your journal.</p>
+            </div>
+            <div class="ph__fan" aria-hidden="true"><div class="tc" data-tc="0"></div><div class="tc" data-tc="17"></div><div class="tc" data-tc="21"></div></div>
+        </section>
+
+        <!-- Hall of the Arcana: a 3D gallery you walk by scrolling (three.js + assets/js/hall.js) -->
+        <section class="hall" id="hall" data-hall>
+            <div class="hall__stage" data-hall-stage>
+                <canvas class="hall__canvas" data-hall-canvas aria-label="A 3D gallery of the 22 Major Arcana. Use the list below to browse without it."></canvas>
+                <div class="hall__veil" aria-hidden="true"></div>
+                <div class="hall__ui">
+                    <div class="hall__arrows">
+                        <button class="hall__arrow" type="button" data-hall-prev aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+                        <button class="hall__arrow" type="button" data-hall-next aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </div>
+                    <div class="hall__hint"><span data-hint-a>Scroll to walk the hall</span><span data-hint-b>Click a card to look closer</span></div>
+                    <div class="hall__count"><b data-hall-i>01</b> / 22</div>
+                    <nav class="hall__toggle" aria-label="View"><a class="is-on" href="#hall">Gallery</a><a href="#list">List</a></nav>
+                    <div class="hall__cap">
+                        <div class="hall__kick">You are walking past</div>
+                        <div class="hall__now"><span data-hall-num>0</span><b data-hall-name>The Fool</b></div>
+                        <h2 class="hall__h">Hall of the <span class="it">Arcana</span></h2>
+                    </div>
+                </div>
+                <div class="hall__pill" data-hall-pill aria-hidden="true">Open the card</div>
+            </div>
+        </section>
+
+        <!-- Library -->
+        <section class="lib" id="list" data-lib>
+            <div class="lib__bar">
+                <div class="chips" role="group" aria-label="Filter cards">
+                    <button class="chip is-on" type="button" data-f="all">All cards <small>22</small></button>
+                    <button class="chip" type="button" data-f="1">The world <small>0&ndash;VII</small></button>
+                    <button class="chip" type="button" data-f="2">The inner path <small>VIII&ndash;XIV</small></button>
+                    <button class="chip" type="button" data-f="3">The light <small>XV&ndash;XXI</small></button>
+                </div>
+                <div class="lib__tools">
+                    <label class="search">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+                        <input type="search" placeholder="Search a name or keyword" aria-label="Search cards" data-lib-search>
+                    </label>
+                    <button class="switch" type="button" aria-pressed="false" data-lib-rev><i></i>Reversed</button>
+                </div>
+            </div>
+            <div class="lib__grid">
+                <a class="lib__item" href="card.html?n=0" data-act="1" data-q="the fool beginnings faith freedom hesitation recklessness">
+                    <div class="lib__art"><div class="tc" data-tc="0"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">0</span>
+                        <h3 class="lib__name">The Fool</h3>
+                        <p class="lib__kw is-up">Beginnings · Faith · Freedom</p>
+                        <p class="lib__kw is-rev">Hesitation · Recklessness</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=1" data-act="1" data-q="the magician will skill focus scattered energy doubt">
+                    <div class="lib__art"><div class="tc" data-tc="1"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">I</span>
+                        <h3 class="lib__name">The Magician</h3>
+                        <p class="lib__kw is-up">Will · Skill · Focus</p>
+                        <p class="lib__kw is-rev">Scattered energy · Doubt</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=2" data-act="1" data-q="the high priestess intuition silence mystery noise hidden motives">
+                    <div class="lib__art"><div class="tc" data-tc="2"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">II</span>
+                        <h3 class="lib__name">The High Priestess</h3>
+                        <p class="lib__kw is-up">Intuition · Silence · Mystery</p>
+                        <p class="lib__kw is-rev">Noise · Hidden motives</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=3" data-act="1" data-q="the empress abundance care creation depletion overgiving">
+                    <div class="lib__art"><div class="tc" data-tc="3"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">III</span>
+                        <h3 class="lib__name">The Empress</h3>
+                        <p class="lib__kw is-up">Abundance · Care · Creation</p>
+                        <p class="lib__kw is-rev">Depletion · Overgiving</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=4" data-act="1" data-q="the emperor structure authority stability rigidity control">
+                    <div class="lib__art"><div class="tc" data-tc="4"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">IV</span>
+                        <h3 class="lib__name">The Emperor</h3>
+                        <p class="lib__kw is-up">Structure · Authority · Stability</p>
+                        <p class="lib__kw is-rev">Rigidity · Control</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=5" data-act="1" data-q="the hierophant tradition learning guidance rebellion dogma">
+                    <div class="lib__art"><div class="tc" data-tc="5"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">V</span>
+                        <h3 class="lib__name">The Hierophant</h3>
+                        <p class="lib__kw is-up">Tradition · Learning · Guidance</p>
+                        <p class="lib__kw is-rev">Rebellion · Dogma</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=6" data-act="1" data-q="the lovers union choice alignment imbalance indecision">
+                    <div class="lib__art"><div class="tc" data-tc="6"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">VI</span>
+                        <h3 class="lib__name">The Lovers</h3>
+                        <p class="lib__kw is-up">Union · Choice · Alignment</p>
+                        <p class="lib__kw is-rev">Imbalance · Indecision</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=7" data-act="1" data-q="the chariot drive victory direction drift opposition">
+                    <div class="lib__art"><div class="tc" data-tc="7"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">VII</span>
+                        <h3 class="lib__name">The Chariot</h3>
+                        <p class="lib__kw is-up">Drive · Victory · Direction</p>
+                        <p class="lib__kw is-rev">Drift · Opposition</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=8" data-act="2" data-q="strength courage patience compassion self-doubt force">
+                    <div class="lib__art"><div class="tc" data-tc="8"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">VIII</span>
+                        <h3 class="lib__name">Strength</h3>
+                        <p class="lib__kw is-up">Courage · Patience · Compassion</p>
+                        <p class="lib__kw is-rev">Self-doubt · Force</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=9" data-act="2" data-q="the hermit solitude insight reflection isolation withdrawal">
+                    <div class="lib__art"><div class="tc" data-tc="9"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">IX</span>
+                        <h3 class="lib__name">The Hermit</h3>
+                        <p class="lib__kw is-up">Solitude · Insight · Reflection</p>
+                        <p class="lib__kw is-rev">Isolation · Withdrawal</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=10" data-act="2" data-q="wheel of fortune cycles change luck resistance setbacks">
+                    <div class="lib__art"><div class="tc" data-tc="10"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">X</span>
+                        <h3 class="lib__name">Wheel of Fortune</h3>
+                        <p class="lib__kw is-up">Cycles · Change · Luck</p>
+                        <p class="lib__kw is-rev">Resistance · Setbacks</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=11" data-act="2" data-q="justice truth fairness cause effect bias avoidance">
+                    <div class="lib__art"><div class="tc" data-tc="11"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XI</span>
+                        <h3 class="lib__name">Justice</h3>
+                        <p class="lib__kw is-up">Truth · Fairness · Cause &amp; effect</p>
+                        <p class="lib__kw is-rev">Bias · Avoidance</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=12" data-act="2" data-q="the hanged man pause surrender new view stalling resistance">
+                    <div class="lib__art"><div class="tc" data-tc="12"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XII</span>
+                        <h3 class="lib__name">The Hanged Man</h3>
+                        <p class="lib__kw is-up">Pause · Surrender · New view</p>
+                        <p class="lib__kw is-rev">Stalling · Resistance</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=13" data-act="2" data-q="death endings release renewal clinging stagnation">
+                    <div class="lib__art"><div class="tc" data-tc="13"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XIII</span>
+                        <h3 class="lib__name">Death</h3>
+                        <p class="lib__kw is-up">Endings · Release · Renewal</p>
+                        <p class="lib__kw is-rev">Clinging · Stagnation</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=14" data-act="2" data-q="temperance balance healing flow excess haste">
+                    <div class="lib__art"><div class="tc" data-tc="14"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XIV</span>
+                        <h3 class="lib__name">Temperance</h3>
+                        <p class="lib__kw is-up">Balance · Healing · Flow</p>
+                        <p class="lib__kw is-rev">Excess · Haste</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=15" data-act="3" data-q="the devil attachment desire shadow release awareness">
+                    <div class="lib__art"><div class="tc" data-tc="15"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XV</span>
+                        <h3 class="lib__name">The Devil</h3>
+                        <p class="lib__kw is-up">Attachment · Desire · Shadow</p>
+                        <p class="lib__kw is-rev">Release · Awareness</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=16" data-act="3" data-q="the tower upheaval revelation breakthrough fear of change delay">
+                    <div class="lib__art"><div class="tc" data-tc="16"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XVI</span>
+                        <h3 class="lib__name">The Tower</h3>
+                        <p class="lib__kw is-up">Upheaval · Revelation · Breakthrough</p>
+                        <p class="lib__kw is-rev">Fear of change · Delay</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=17" data-act="3" data-q="the star hope renewal serenity discouragement doubt">
+                    <div class="lib__art"><div class="tc" data-tc="17"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XVII</span>
+                        <h3 class="lib__name">The Star</h3>
+                        <p class="lib__kw is-up">Hope · Renewal · Serenity</p>
+                        <p class="lib__kw is-rev">Discouragement · Doubt</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=18" data-act="3" data-q="the moon intuition dreams uncertainty clarity release of fear">
+                    <div class="lib__art"><div class="tc" data-tc="18"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XVIII</span>
+                        <h3 class="lib__name">The Moon</h3>
+                        <p class="lib__kw is-up">Intuition · Dreams · Uncertainty</p>
+                        <p class="lib__kw is-rev">Clarity · Release of fear</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=19" data-act="3" data-q="the sun joy clarity success delay a dimmed spark">
+                    <div class="lib__art"><div class="tc" data-tc="19"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XIX</span>
+                        <h3 class="lib__name">The Sun</h3>
+                        <p class="lib__kw is-up">Joy · Clarity · Success</p>
+                        <p class="lib__kw is-rev">Delay · A dimmed spark</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=20" data-act="3" data-q="judgement awakening calling reckoning self-doubt ignoring the call">
+                    <div class="lib__art"><div class="tc" data-tc="20"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XX</span>
+                        <h3 class="lib__name">Judgement</h3>
+                        <p class="lib__kw is-up">Awakening · Calling · Reckoning</p>
+                        <p class="lib__kw is-rev">Self-doubt · Ignoring the call</p>
+                    </div>
+                </a>
+                <a class="lib__item" href="card.html?n=21" data-act="3" data-q="the world completion wholeness travel loose ends delay">
+                    <div class="lib__art"><div class="tc" data-tc="21"></div></div>
+                    <div class="lib__info">
+                        <span class="lib__n">XXI</span>
+                        <h3 class="lib__name">The World</h3>
+                        <p class="lib__kw is-up">Completion · Wholeness · Travel</p>
+                        <p class="lib__kw is-rev">Loose ends · Delay</p>
+                    </div>
+                </a>
+            </div>
+            <p class="lib__empty u-body-2 u-fonts-64" hidden>No card matches &ldquo;<span></span>&rdquo;. Try a word like <b>hope</b> or <b>change</b>.</p>
+        </section>
+
+        <!-- Minor Arcana suits -->
+        <section class="suits">
+            <div class="sec-head">
+                <div class="sec-head__l">
+                    <div class="u-tag u-fonts-64">Minor Arcana</div>
+                    <h2 class="sec-h" data-flash>Fifty-six cards<br>for <span class="it">everyday</span> life.</h2>
+                </div>
+                <div class="sec-head__r">
+                    <p class="u-body-2 u-fonts-64">Four suits, each with ten numbered cards<br>and four court cards: page, knight, queen, king.</p>
+                </div>
+            </div>
+            <div class="suits__grid">
+                <article class="suit">
+                    <svg class="suit__ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 56L46 8"/><path d="M40 14c3-2 7-1 8 1M33 26c-3-2-7-1-8 1M30 32c3 0 6 2 6 6M26 38c-3-1-6 0-7 3"/></svg>
+                    <div class="suit__top"><h3 class="suit__name">Wands</h3><span class="suit__el">Fire</span></div>
+                    <p class="suit__kw">Action &middot; Passion &middot; Creativity</p>
+                    <p class="suit__p">Your drive and ideas: the spark that starts projects, adventures and new chapters.</p>
+                </article>
+                <article class="suit">
+                    <svg class="suit__ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10h30c0 14-6 22-15 22S17 24 17 10z"/><path d="M32 32v14M22 54h20M26 46h12"/></svg>
+                    <div class="suit__top"><h3 class="suit__name">Cups</h3><span class="suit__el">Water</span></div>
+                    <p class="suit__kw">Emotion &middot; Love &middot; Intuition</p>
+                    <p class="suit__p">Feelings and relationships: what fills you up, what spills over and what you long for.</p>
+                </article>
+                <article class="suit">
+                    <svg class="suit__ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4l4 8v30h-8V12z"/><path d="M21 42h22M32 46v10"/><circle cx="32" cy="58" r="2"/></svg>
+                    <div class="suit__top"><h3 class="suit__name">Swords</h3><span class="suit__el">Air</span></div>
+                    <p class="suit__kw">Thought &middot; Truth &middot; Conflict</p>
+                    <p class="suit__p">The mind at work: decisions, hard conversations and the clarity that cuts through.</p>
+                </article>
+                <article class="suit">
+                    <svg class="suit__ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 14l10.6 32.6L14.9 26.4h34.2L21.4 46.6z"/></svg>
+                    <div class="suit__top"><h3 class="suit__name">Pentacles</h3><span class="suit__el">Earth</span></div>
+                    <p class="suit__kw">Work &middot; Money &middot; Home</p>
+                    <p class="suit__p">The material world: careers, health, money and the slow building of something real.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot__sky" aria-hidden="true"></div>
+        <div class="foot__cta">
+            <div class="u-tag foot__tag">Tonight&rsquo;s sky is open</div>
+            <h2 class="foot__h" data-flash>Ask your <span class="it">question</span><br>before you sleep.</h2>
+            <a class="btn-pill u-btn" href="index.html#daily" hover-stagger-wrap><div hover-stagger>Draw today&rsquo;s card</div></a>
+        </div>
+        <div class="foot__cols">
+            <div class="foot__brand">
+                <a class="header__logo" href="index.html" aria-label="Arcana home"><svg><use href="#logo"/></svg><span>Arcana</span></a>
+                <p>A modern tarot studio for quiet questions<br>and honest answers.</p>
+            </div>
+            <div class="foot__col">
+                <div class="u-small-text-1 foot__lbl">Explore</div>
+                <a href="index.html#daily">Card of the day</a>
+                <a href="cards.html">Card meanings</a>
+                <a href="reading.html">Free reading</a>
+                <a href="booking.html">Book a reading</a>
+            </div>
+            <div class="foot__col">
+                <div class="u-small-text-1 foot__lbl">Studio</div>
+                <a href="about.html">About us</a>
+                <a href="blog.html">Journal</a>
+                <a href="shop.html">Shop decks</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <form class="foot__news" action="#" onsubmit="return false">
+                <div class="u-small-text-1 foot__lbl">Weekly tarot forecast</div>
+                <p>One card for the week, every Sunday.</p>
+                <div class="foot__field">
+                    <input type="email" placeholder="Your email" aria-label="Your email" required>
+                    <button type="submit" aria-label="Subscribe">&rarr;</button>
+                </div>
+            </form>
+        </div>
+        <div class="foot__bottom u-small-text-2">
+            <span>&copy;<span data-current-year>2026</span> Arcana. All rights reserved.</span>
+            <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+            <span>For reflection &amp; entertainment</span>
+        </div>
+    </footer>
+
+    <script src="assets/js/tarot.js"></script>
+    <script src="assets/js/inner.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/hall.js"></script>
+</body>
+
+</html>

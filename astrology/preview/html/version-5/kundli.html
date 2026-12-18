@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kundli — Birth Chart — Astrology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  	<link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+      <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="kundli.html" style="color:var(--gold)">Kundli</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" >Blog</a></li>
+        <li><a href="booking.html">Consult</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+      <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative;z-index:1">
+    <div class="container">
+      <p class="section-label" style="justify-content:center;margin-bottom:16px">Vedic Astrology</p>
+      <h1 class="section-heading" style="font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:16px">
+        Birth Chart <span class="gradient-text">Kundli</span>
+      </h1>
+      <p class="section-subheading" style="text-align:center">
+        Your precise celestial map from the exact moment you entered this world. Discover your destiny.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" style="position:relative;z-index:1">
+    <div class="container">
+      <div class="kundli-layout">
+
+        <!-- Form -->
+        <div class="kundli-form glass-card">
+          <div class="section-label" style="margin-bottom:24px">Enter Your Birth Details</div>
+
+          <div class="form-group">
+            <label for="fname-k">Full Name</label>
+            <input type="text" id="fname-k" class="form-input" placeholder="Your full name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="tob">Time of Birth</label>
+              <input type="time" id="tob" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pob">Place of Birth</label>
+            <input type="text" id="pob" class="form-input" placeholder="e.g. Mumbai, India" />
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" class="form-input form-select">
+              <option value="">— Select —</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+            </select>
+          </div>
+
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:24px;line-height:1.7">
+            ✦ For accurate house cusps, birth time is essential. If unknown, use sunrise (6:00 AM) as an approximation.
+          </p>
+
+          <button class="btn btn-primary" id="generate-kundli" style="width:100%;justify-content:center">
+            ✦ Generate My Kundli
+          </button>
+
+          <!-- Result section -->
+          <div id="kundli-result" style="display:none;margin-top:36px">
+            <div class="section-label" style="margin-bottom:16px">Your Planetary Positions</div>
+            <table class="planet-table">
+              <thead>
+                <tr>
+                  <th>Planet</th>
+                  <th>Sign</th>
+                  <th>House</th>
+                  <th>Degree</th>
+                </tr>
+              </thead>
+              <tbody id="planet-tbody">
+              </tbody>
+            </table>
+
+            <div class="analysis-grid" style="margin-top:24px">
+              <div class="analysis-card glass-card">
+                <h4>Lagna (Ascendant)</h4>
+                <p>Your rising sign determines the lens through which you experience the world and how others perceive you at first meeting.</p>
+              </div>
+              <div class="analysis-card glass-card">
+                <h4>Atmakaraka</h4>
+                <p>The planet at the highest degree in your chart — your soul indicator — revealing your deepest spiritual lessons this lifetime.</p>
+              </div>
+              <div class="analysis-card glass-card">
+                <h4>Yoga Analysis</h4>
+                <p>Special planetary combinations in your chart that bestow unique talents, challenges, and life themes to your soul's journey.</p>
+              </div>
+              <div class="analysis-card glass-card">
+                <h4>Dasha Period</h4>
+                <p>Your current planetary period governs which themes and opportunities are currently most active in your unfolding destiny.</p>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-top:28px">
+              <a href="booking.html" class="btn btn-gold">✦ Get Full Expert Analysis</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart canvas -->
+        <div class="kundli-chart glass-card">
+          <div class="section-label" style="margin-bottom:20px">South Indian Chart</div>
+          <canvas id="kundli-canvas" width="300" height="300"></canvas>
+          <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;line-height:1.7;max-width:280px">
+            The South Indian chart places signs in fixed positions, making planetary movements easy to track across your lifetime.
+          </p>
+
+          <div style="margin-top:24px;width:100%">
+            <div class="section-label" style="margin-bottom:16px">What Your Chart Reveals</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:flex-start;gap:12px;font-size:0.85rem;color:var(--text-secondary)">
+                <span style="color:var(--gold);font-size:1rem;flex-shrink:0">☉</span>
+                <span><strong style="color:var(--text-primary)">Sun Sign</strong> — Your core identity, ego, and life purpose</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;font-size:0.85rem;color:var(--text-secondary)">
+                <span style="color:var(--teal);font-size:1rem;flex-shrink:0">☽</span>
+                <span><strong style="color:var(--text-primary)">Moon Sign</strong> — Your emotional nature and subconscious mind</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;font-size:0.85rem;color:var(--text-secondary)">
+                <span style="color:var(--violet-lt);font-size:1rem;flex-shrink:0">↑</span>
+                <span><strong style="color:var(--text-primary)">Rising Sign</strong> — How you appear to the world and your life path</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;font-size:0.85rem;color:var(--text-secondary)">
+                <span style="color:var(--rose);font-size:1rem;flex-shrink:0">☊</span>
+                <span><strong style="color:var(--text-primary)">Rahu/Ketu</strong> — Your karmic axis: destiny and past life lessons</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

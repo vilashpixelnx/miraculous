@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Reading — Astrology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  	<link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Success overlay -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-icon">✦</div>
+    <h2 class="section-heading gradient-text">Booking Confirmed!</h2>
+    <p style="font-family:var(--font-serif);font-style:italic;color:var(--text-secondary);text-align:center;max-width:400px">
+      The cosmos has received your intention. Our astrologer will contact you within 2 hours to confirm your session details.
+    </p>
+    <a href="index.html" class="btn btn-gold">Return Home →</a>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+      <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="kundli.html">Kundli</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" >Blog</a></li>
+        <li><a href="booking.html" style="color:var(--gold)">Consult</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+      <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative;z-index:1">
+    <div class="container">
+      <p class="section-label" style="justify-content:center;margin-bottom:16px">Private Session</p>
+      <h1 class="section-heading" style="font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:16px">
+        Book a <span class="gradient-text">Reading</span>
+      </h1>
+      <p class="section-subheading" style="text-align:center">
+        One-on-one with a master astrologer. Deeply personal. Profoundly transformative.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" style="position:relative;z-index:1">
+    <div class="container">
+      <div class="booking-layout">
+
+        <!-- Left: Services + Astrologers -->
+        <div>
+          <div class="section-label" style="margin-bottom:20px">Choose Your Service</div>
+          <div class="service-cards">
+            <div class="service-card glass-card selected" onclick="selectService(this,'Natal Chart Reading','₹1,499')">
+              <div class="svc-top">
+                <div class="svc-icon">🌙</div>
+                <div>
+                  <div class="svc-name">Natal Chart Reading</div>
+                  <div class="svc-price">₹1,499</div>
+                </div>
+              </div>
+              <div class="svc-desc">A comprehensive analysis of your birth chart covering all twelve houses, planetary positions, yogas, and their impact on your life's journey.</div>
+              <div class="svc-duration">⏱ 60 minutes · Video or Phone Call</div>
+            </div>
+
+            <div class="service-card glass-card" onclick="selectService(this,'Love & Relationships','₹1,299')">
+              <div class="svc-top">
+                <div class="svc-icon">💑</div>
+                <div>
+                  <div class="svc-name">Love & Relationships</div>
+                  <div class="svc-price">₹1,299</div>
+                </div>
+              </div>
+              <div class="svc-desc">Deep synastry analysis of two charts, revealing karmic bonds, compatibility dimensions, challenges, and the cosmic potential of your relationship.</div>
+              <div class="svc-duration">⏱ 45 minutes · Video or Phone Call</div>
+            </div>
+
+            <div class="service-card glass-card" onclick="selectService(this,'Career & Finance','₹999')">
+              <div class="svc-top">
+                <div class="svc-icon">⭐</div>
+                <div>
+                  <div class="svc-name">Career & Finance</div>
+                  <div class="svc-price">₹999</div>
+                </div>
+              </div>
+              <div class="svc-desc">Planetary transits and your 10th house analysed for current career timing, wealth yogas, favourable periods, and professional direction.</div>
+              <div class="svc-duration">⏱ 30 minutes · Video or Phone Call</div>
+            </div>
+
+            <div class="service-card glass-card" onclick="selectService(this,'Annual Forecast','₹2,499')">
+              <div class="svc-top">
+                <div class="svc-icon">🪐</div>
+                <div>
+                  <div class="svc-name">Annual Forecast</div>
+                  <div class="svc-price">₹2,499</div>
+                </div>
+              </div>
+              <div class="svc-desc">A month-by-month roadmap for the year ahead — covering major transits, Dasha periods, auspicious dates, and opportunities across all life areas.</div>
+              <div class="svc-duration">⏱ 90 minutes · Video Call + Written Report</div>
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-top:40px;margin-bottom:16px">Choose Your Astrologer</div>
+          <div class="astrologer-row">
+            <div class="astrologer-card selected" onclick="selectAstro(this,'Pt. Keshav Sharma')">
+              <div class="astro-avatar">🔮</div>
+              <div>
+                <div class="astro-name">Pt. Keshav Sharma</div>
+                <div class="astro-spec">Vedic · Jyotish · 22 yrs</div>
+                <div class="astro-rating">★★★★★ 4.9</div>
+              </div>
+            </div>
+            <div class="astrologer-card" onclick="selectAstro(this,'Dr. Priya Nair')">
+              <div class="astro-avatar">🌙</div>
+              <div>
+                <div class="astro-name">Dr. Priya Nair</div>
+                <div class="astro-spec">Western · Tarot · 15 yrs</div>
+                <div class="astro-rating">★★★★★ 4.8</div>
+              </div>
+            </div>
+            <div class="astrologer-card" onclick="selectAstro(this,'Arun Jyotishi')">
+              <div class="astro-avatar">☀️</div>
+              <div>
+                <div class="astro-name">Arun Jyotishi</div>
+                <div class="astro-spec">KP · Numerology · 11 yrs</div>
+                <div class="astro-rating">★★★★☆ 4.7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form + Summary -->
+        <div class="booking-form-card glass-card">
+          <div class="section-label" style="margin-bottom:24px">Your Details</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" class="form-input" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" class="form-input" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="pref-date">Preferred Date</label>
+              <input type="date" id="pref-date" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:4px">
+            <label for="birth-date">Your Date of Birth</label>
+            <input type="date" id="birth-date" class="form-input" />
+          </div>
+          <div class="form-row" style="margin-top:0">
+            <div class="form-group">
+              <label for="birth-time">Birth Time (approx. ok)</label>
+              <input type="time" id="birth-time" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="birth-city">Birth City</label>
+              <input type="text" id="birth-city" class="form-input" placeholder="e.g. Delhi, India" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="question">Your Question (optional)</label>
+            <textarea id="question" class="form-input form-textarea" placeholder="What would you most like guidance on? Share as much or as little as you wish…"></textarea>
+          </div>
+
+          <!-- Summary -->
+          <div class="summary-box glass-card">
+            <div class="section-label" style="margin-bottom:16px">Booking Summary</div>
+            <div class="summary-row">
+              <span>Service</span>
+              <span id="sum-service">Natal Chart Reading</span>
+            </div>
+            <div class="summary-row">
+              <span>Astrologer</span>
+              <span id="sum-astro">Pt. Keshav Sharma</span>
+            </div>
+            <div class="summary-row">
+              <span>Duration</span>
+              <span>60 minutes</span>
+            </div>
+            <div class="summary-row">
+              <span>Mode</span>
+              <span>Video / Phone Call</span>
+            </div>
+            <div class="summary-total">
+              <span class="label">Total</span>
+              <span class="amount" id="sum-price">₹1,499</span>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" onclick="submitBooking()" style="width:100%;justify-content:center;margin-top:24px;font-size:0.95rem">
+            ✦ Confirm Booking
+          </button>
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:12px">
+            100% secure · Full refund if cancelled 24h before session
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

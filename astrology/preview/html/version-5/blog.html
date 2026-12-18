@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Astrology</title>
+  <meta name="description" content="Explore astrology insights, cosmic wisdom, horoscope guides, and spiritual discoveries on the Astrology blog." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+
+  <style>
+    /* ── BLOG PAGE STYLES ── */
+
+    /* Page Hero */
+    
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <!-- Custom cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Page transition overlay -->
+  <div id="page-transition" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt="Astrology"></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="kundli.html">Kundli</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" style="color:var(--gold)">Blog</a></li>
+        <li><a href="booking.html">Consult</a></li>
+
+      </ul>
+
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+
+      <button class="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       BLOG HERO
+  ══════════════════════════════════════════════════════ -->
+  <div class="page-hero" style="position:relative;z-index:1">
+    <div class="container">
+      <p class="section-label" style="justify-content:center;margin-bottom:16px">Vedic Astrology</p>
+      <h1 class="section-heading" style="font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:16px">
+        The Astrology <span class="gradient-text">Blog</span>
+      </h1>
+      <p class="section-subheading" style="text-align:center">
+        Your precise celestial map from the exact moment you entered this world. Discover your destiny.
+      </p>
+    </div>
+  </div>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FILTER BAR
+  ══════════════════════════════════════════════════════ -->
+
+
+
+  <!-- ══════════════════════════════════════════════════════
+       BLOG GRID
+  ══════════════════════════════════════════════════════ -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-grid">
+
+        <!-- Featured Post -->
+        <a href="blog-single.html" class="blog-card-featured reveal">
+          <div class="card-img">
+            <img src="assets/images/bl1.jpg" alt="Mercury Retrograde 2026" loading="lazy" />
+            <span class="featured-badge">✦ Featured</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag violet">Planets</span>
+            <h2 class="card-title">Mercury Retrograde 2026: How to Survive and Thrive</h2>
+            <p class="card-excerpt">Mercury retrograde gets a bad reputation, but savvy stargazers know it's actually one of the most powerful periods for reflection, revision, and realignment. Here's everything you need to navigate it with grace.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">AK</div>
+                <span>Ananya Kapoor</span>
+              </div>
+              <span>·</span>
+              <span>April 8, 2026</span>
+              <span>·</span>
+              <span>8 min read</span>
+            </div>
+            <span class="card-read-more">
+              Read Article
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl2.jpg" alt="Aries Season" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Horoscope</span>
+            <h3 class="card-title">Aries Season Has Arrived — What It Means for Every Sign</h3>
+            <p class="card-excerpt">The sun blazes into Aries and the cosmic new year begins. Discover what fiery energy this season brings to your chart and how to harness the momentum.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">RS</div>
+                <span>Rahul Sharma</span>
+              </div>
+              <span>·</span>
+              <span>March 21, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl3.jpg" alt="Birth Chart" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag teal">Birth Charts</span>
+            <h3 class="card-title">Your Rising Sign: The Mask You Show the World</h3>
+            <p class="card-excerpt">Most people know their sun sign, but your ascendant shapes how others perceive you. Learn how to read your rising sign and why it changes every two hours.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">PM</div>
+                <span>Priya Mehta</span>
+              </div>
+              <span>·</span>
+              <span>March 15, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl4.jpg" alt="Tarot" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag rose">Tarot</span>
+            <h3 class="card-title">The Major Arcana Explained: A Journey of the Fool</h3>
+            <p class="card-excerpt">Walk through the 22 Major Arcana cards and their profound archetypes. From The Fool's leap of faith to The World's completion — every card holds a mirror to your soul.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">DJ</div>
+                <span>Divya Joshi</span>
+              </div>
+              <span>·</span>
+              <span>March 10, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl5.jpg" alt="Venus" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag violet">Planets</span>
+            <h3 class="card-title">Venus in Pisces: Love Without Limits</h3>
+            <p class="card-excerpt">When Venus transits dreamy Pisces, romance becomes otherworldly. Explore how this transit affects your relationships, creativity, and spiritual connections.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">AK</div>
+                <span>Ananya Kapoor</span>
+              </div>
+              <span>·</span>
+              <span>March 5, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl6.jpg" alt="Zodiac" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Zodiac Signs</span>
+            <h3 class="card-title">Scorpio Compatibility: Who Really Matches the Scorpion?</h3>
+            <p class="card-excerpt">Scorpio demands depth, loyalty, and transformation. We break down the compatibility of every sign with the most intense sign of the zodiac.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">RS</div>
+                <span>Rahul Sharma</span>
+              </div>
+              <span>·</span>
+              <span>Feb 28, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl7.jpg" alt="Vedic" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag teal">Vedic</span>
+            <h3 class="card-title">Navagraha: The Nine Planets of Vedic Astrology</h3>
+            <p class="card-excerpt">Vedic astrology recognises nine celestial bodies that govern every aspect of human life. Discover the roles of Surya, Chandra, Mangal and the other Navagrahas.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">PM</div>
+                <span>Priya Mehta</span>
+              </div>
+              <span>·</span>
+              <span>Feb 20, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Card 8 -->
+        <a href="blog-single.html" class="blog-card reveal">
+          <div class="card-img">
+            <img src="assets/images/bl8.jpg" alt="Spirituality" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag rose">Spirituality</span>
+            <h3 class="card-title">New Moon Rituals: Setting Intentions That Stick</h3>
+            <p class="card-excerpt">The new moon is your monthly cosmic reset. Learn how to craft meaningful rituals that align your intentions with the lunar cycle and manifest lasting change.</p>
+            <div class="card-meta">
+              <div class="card-meta-author">
+                <div class="meta-avatar">DJ</div>
+                <span>Divya Joshi</span>
+              </div>
+              <span>·</span>
+              <span>Feb 13, 2026</span>
+            </div>
+            <span class="card-read-more">Read Article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+      </div><!-- .blog-grid -->
+
+      <!-- Newsletter -->
+      <div class="blog-newsletter reveal">
+        <h3>✦ Receive the <span class="gradient-text">Cosmic Weekly</span></h3>
+        <p>Planetary transits, new moon rituals, and personalised insights delivered every Monday.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" aria-label="Email address" />
+          <button class="btn btn-primary" type="button">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="blog-pagination">
+        <a href="#" class="page-btn prev">← Prev</a>
+        <a href="#" class="page-btn active">1</a>
+        <a href="#" class="page-btn">2</a>
+        <a href="#" class="page-btn">3</a>
+        <span class="page-btn" style="border:none;background:none;color:var(--text-muted)">…</span>
+        <a href="#" class="page-btn">8</a>
+        <a href="#" class="page-btn next">Next →</a>
+      </div>
+
+    </div><!-- .container -->
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js" defer></script>
+
+  <script>
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

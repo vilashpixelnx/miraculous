@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot Reading — Astrology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  	<link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+      <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="kundli.html">Kundli</a></li>
+        <li><a href="tarot.html" style="color:var(--gold)">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" >Blog</a></li>
+        <li><a href="booking.html">Consult</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+      <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative;z-index:1">
+    <div class="container">
+      <p class="section-label" style="justify-content:center;margin-bottom:16px">Ancient Arcana</p>
+      <h1 class="section-heading" style="font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:16px">
+        Tarot <span class="gradient-text">Card Reading</span>
+      </h1>
+      <p class="section-subheading" style="text-align:center">
+        22 Major Arcana. Infinite wisdom. Draw and discover what the cards reveal about your path.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" style="position:relative;z-index:1">
+    <div class="container">
+
+      <!-- Spread selector -->
+      <div class="spread-selector">
+        <button class="spread-btn active" data-spread="3">3-Card Spread</button>
+        <button class="spread-btn" data-spread="5">5-Card Cross</button>
+        <button class="spread-btn" data-spread="1">Single Card</button>
+        <button class="spread-btn" data-spread="7">Week Ahead</button>
+      </div>
+
+      <!-- Position labels -->
+      <div class="spread-positions" id="spread-positions"></div>
+
+      <!-- Cards rendered by JS -->
+      <div class="tarot-spread-area" id="spread-area"></div>
+
+      <!-- Footer -->
+      <div class="tarot-footer">
+        <p class="tarot-prompt">Centre your thoughts. Focus on your question. When ready, shuffle and draw.</p>
+        <div class="tarot-actions">
+          <button class="btn btn-ghost" onclick="shuffleCards()">⟳ Shuffle</button>
+          <button class="btn btn-primary" onclick="revealAll()">✦ Reveal All Cards</button>
+        </div>
+      </div>
+
+      <!-- Reading area -->
+      <div class="tarot-reading-area glass-card" id="tarot-reading-area">
+        <div class="section-label" style="margin-bottom:20px">Your Reading</div>
+        <div id="reading-content"></div>
+        <div style="text-align:center;margin-top:28px">
+          <a href="booking.html" class="btn btn-gold">✦ Book Expert Interpretation</a>
+        </div>
+      </div>
+
+      <!-- Four suits -->
+      <div style="margin-top:96px">
+        <div class="section-header reveal" style="text-align:center;align-items:center">
+          <p class="section-label" style="justify-content:center">The Minor Arcana</p>
+          <h2 class="section-heading">The Four <span class="gradient-text">Sacred Suits</span></h2>
+          <p class="section-subheading">Each suit governs a different realm of human experience</p>
+        </div>
+        <div class="suits-row">
+          <div class="suit-card glass-card reveal">
+            <div class="suit-icon">🔥</div>
+            <div class="suit-name">Wands</div>
+            <div class="suit-desc">Fire · Passion · Creativity · Ambition · Inspired Action · Enterprise</div>
+          </div>
+          <div class="suit-card glass-card reveal">
+            <div class="suit-icon">💧</div>
+            <div class="suit-name">Cups</div>
+            <div class="suit-desc">Water · Emotion · Love · Intuition · Dreams · Relationships · Soul</div>
+          </div>
+          <div class="suit-card glass-card reveal">
+            <div class="suit-icon">⚔️</div>
+            <div class="suit-name">Swords</div>
+            <div class="suit-desc">Air · Truth · Intellect · Conflict · Communication · Clarity · Mind</div>
+          </div>
+          <div class="suit-card glass-card reveal">
+            <div class="suit-icon">🌿</div>
+            <div class="suit-name">Pentacles</div>
+            <div class="suit-desc">Earth · Abundance · Career · Body · Security · Material World · Health</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

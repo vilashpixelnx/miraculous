@@ -17,7 +17,7 @@ Author: PixelNX
     <meta name="description" content="Free Web tutorials">
     <meta name="keywords" content="HTML, CSS, JavaScript">
     <meta name="author" content="John Doe">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <!-- font-family  -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,7 @@ Author: PixelNX
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/lp-banner.css">
     <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
      <!-- Google Tag Manager -->
@@ -69,32 +70,53 @@ Author: PixelNX
         </div>
     </div>
     <!------------- Loader End ----------->
-    <!------------- Header Section start ----------->
-    <div class="ss-banner-section">
-        <div class="ss-ban-heading">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-lg-7 col-md-12 col-sm-12">
-                        <div class="ss-heading-text" data-aos="zoom-in" data-aos-duration="2000">
-                            <h1>Solar Supplier <span>HTML Template</span> Is Highly Suitable For All The Eco Friendly Businesses</h1>
-                            <div class="ss-head-btn">
-                                <a href="#demos" class="ss-btn">Go To Demo</a>
-                                <!--<a href="https://themeforest.net/item/solar-supplier-responsive-html-template/24473040?s_rank=11" class="ss-btn" target="_blank">Buy Now</a>-->
-                            </div>
-                        </div>
+    <!------------- Landing banner (lp-banner) start ----------->
+    <section class="lb" id="lpBanner">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <symbol id="lbi-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        </svg>
+        <div class="lb-stage">
+
+            <!-- mosaic: assets/images/lp-banner/N.jpg (1122x1402) - 1-7 = main demos (repeated across columns), 8-13 = inner pages. c1 = 7 cells, c2/c3 = 6, wide-screen x1-x3 = 5. JS duplicates the cells for the seamless loop -->
+            <div class="lb-grid" aria-hidden="true">
+                <div class="lb-col x3"><div class="lb-cell ph i-4"></div><div class="lb-cell ph i-10"></div><div class="lb-cell ph i-7"></div><div class="lb-cell ph i-13"></div><div class="lb-cell ph i-2"></div></div>
+                <div class="lb-col x2"><div class="lb-cell ph i-3"></div><div class="lb-cell ph i-11"></div><div class="lb-cell ph i-6"></div><div class="lb-cell ph i-8"></div><div class="lb-cell ph i-1"></div></div>
+                <div class="lb-col x1"><div class="lb-cell ph i-2"></div><div class="lb-cell ph i-9"></div><div class="lb-cell ph i-5"></div><div class="lb-cell ph i-12"></div><div class="lb-cell ph i-7"></div></div>
+                <div class="lb-col c1"><div class="lb-cell ph i-1"></div><div class="lb-cell ph i-8"></div><div class="lb-cell ph i-4"></div><div class="lb-cell ph i-2"></div><div class="lb-cell ph i-11"></div><div class="lb-cell ph i-6"></div><div class="lb-cell ph i-3"></div></div>
+                <div class="lb-col c2"><div class="lb-cell ph i-5"></div><div class="lb-cell ph i-9"></div><div class="lb-cell ph i-7"></div><div class="lb-cell ph i-3"></div><div class="lb-cell ph i-12"></div><div class="lb-cell ph i-1"></div></div>
+                <div class="lb-col c3"><div class="lb-cell ph i-7"></div><div class="lb-cell ph i-10"></div><div class="lb-cell ph i-2"></div><div class="lb-cell ph i-6"></div><div class="lb-cell ph i-13"></div><div class="lb-cell ph i-5"></div></div>
+            </div>
+
+
+            <!-- hero -->
+            <div class="lb-hero">
+                <h1 class="lb-h1 masking">
+                    <span class="lb-l"><span class="lb-ln">Build your <span class="lb-acc">solar</span></span></span>
+                    <span class="lb-l"><span class="lb-ln">business website</span></span>
+                </h1>
+                <p class="lb-p">A responsive HTML template for solar companies, installers and eco-friendly businesses, with <b>7 unique home demos</b> and inner pages.</p>
+                <div class="lb-acts">
+                    <div class="lb-cta">
+                        <a class="lb-pill" href="#demos">View Demos</a>
                     </div>
+                    <a class="lb-more" href="#features">Explore Features <span class="lb-dot"><svg aria-hidden="true"><use href="#lbi-arrow"/></svg></span></a>
                 </div>
             </div>
         </div>
-        <div class="ss-banner-img">
-            <img src="assets/images/banner-left.png" alt="ban-img" />
-        </div>
-        <div class="ss-banner-shape">
-            <img src="assets/images/shape-1.png" alt="icon" />
-            <img src="assets/images/shape-2.png" alt="icon" />
-        </div>
-    </div>
-    <!------------- Header Section end ----------->
+    </section>
+    <script>
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var lb = document.getElementById('lpBanner');
+            lb.classList.add('intro');
+            setTimeout(function () {                     /* safety: never leave the banner hidden */
+                if (!lb.classList.contains('intro')) return;
+                lb.classList.remove('intro');
+                lb.querySelector('.lb-h1').classList.remove('masking');
+            }, 4000);
+        })();
+    </script>
+    <!------------- Landing banner (lp-banner) end ----------->
     <!------------- Nav-menu Section start ----------->
     <div class="ss-menu-wrapper">
         <div class="container-fluid">
@@ -138,53 +160,12 @@ Author: PixelNX
         </div>
     </div>
     <!------------- Nav-menu Section end ----------->
-    <!------------- Resp-feature Section start ----------->
-    <div class="ss-bgcover ss-resrfeat-section" >
-        <div class="container">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="2000">
-                        <div class="ss-respfeat-icon">
-                            <img src="assets/images/fully-resp.png" alt="icon">
-                        </div>
-                        <div class="ss-respfeat-text">
-                            <h4>Fully Responsive</h4>
-                            <p>Experience seamless adaptation across all devices with our fully responsive solar supplier template.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="2000">
-                        <div class="ss-respfeat-icon">
-                            <img src="assets/images/support.png" alt="icon">
-                        </div>
-                        <div class="ss-respfeat-text">
-                            <h4>Professional Support</h4>
-                            <p>Benefit from our expert assistance with the Professional Support feature, offering dedicated help and guidance.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="2000">
-                        <div class="ss-respfeat-icon">
-                            <img src="assets/images/documentation.png" alt="icon">
-                        </div>
-                        <div class="ss-respfeat-text">
-                            <h4>Documentation</h4>
-                            <p>Step-by-step guide make setup and customization a breeze, ensuring you have all the information you need at your fingertips.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!------------- Resp-feature Section end ----------->
     <!------------- Home-page Section start ----------->
     <div class="ss-bgcover ss-demo-section" id="demos">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Home Pages</h4>
                         <h3>Different Types of Home Pages</h3>
                         <div class="bottom-line"></div>
@@ -193,55 +174,56 @@ Author: PixelNX
             </div>
             <div class="row align-items-center justify-content-center">
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-demo-img">
-                            <img src="assets/images/demo-1.png" alt="demo-img" />
+                            <img src="assets/images/demo-7.png" alt="demo-img" />
                             <div class="ss-demo-btn">
-                                <a href="./html/bootstrap-4/index1/index.html" class="ss-btn" target="_blank">Bootstrap 4</a>
-                                <a href="./html/bootstrap-5/index1/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                                <a href="./html/version-7/index.html" class="ss-btn" target="_blank">View Demo</a>
                             </div>
                         </div>
                         <div class="ss-demo-text">
                             <span class="ss-number-text">01</span>
                             <h3>Version 01</h3>
-                            <p>It features a clean, modern design to showcase your site effectively.</p>
+                            <p>Day and night solar hero with a living fog transition.</p>
+                        </div>
+                        <div class="newdemo">
+                            <p>New Demo</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-demo-img">
-                            <img src="assets/images/demo-2.png" alt="demo-img" />
+                            <img src="assets/images/demo-6.png" alt="demo-img" />
                             <div class="ss-demo-btn">
-                                <a href="./html/bootstrap-4/index2/index2.html" class="ss-btn" target="_blank">Bootstrap 4</a>
-                                <a href="./html/bootstrap-5/index2/index2.html" class="ss-btn" target="_blank">Bootstrap 5</a>
-                            </div>
-                        </div>
-                        <div class="ss-demo-text ss-demo-text2">
-                            <span class="ss-number-text">02</span>
-                            <h3>Version 02</h3>
-                            <p>Offers a dynamic design with prominent sections.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
-                        <div class="ss-demo-img">
-                            <img src="assets/images/demo-3.png" alt="demo-img" />
-                            <div class="ss-demo-btn">
-                                <a href="./html/bootstrap-4/index3/index3.html" class="ss-btn" target="_blank">Bootstrap 4</a>
-                                <a href="./html/bootstrap-5/index3/index3.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                                <a href="./html/solar-supplier/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
                             </div>
                         </div>
                         <div class="ss-demo-text">
-                            <span class="ss-number-text">03</span>
-                            <h3>Version 03</h3>
-                            <p>Experience clean, renewable energy with this innovative layout.</p>
+                            <span class="ss-number-text">02</span>
+                            <h3>Version 02</h3>
+                            <p>Transform the way you power your world with efficient layout.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
+                        <div class="ss-demo-img">
+                            <img src="assets/images/demo-5.png" alt="demo-img" />
+                            <div class="ss-demo-btn">
+                                <a href="./html/bootstrap-4/index5/index.html" class="ss-btn" target="_blank">Bootstrap 4</a>
+                                <a href="./html/bootstrap-5/index5/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                            </div>
+                        </div>
+                        <div class="ss-demo-text ss-demo-text2">
+                            <span class="ss-number-text">03</span>
+                            <h3>Version 03</h3>
+                            <p>Unlock the potential of solar energy with tailored demo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-demo-img">
                             <img src="assets/images/demo-4.png" alt="demo-img" />
                             <div class="ss-demo-btn">
@@ -257,51 +239,50 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-demo-img">
-                            <img src="assets/images/demo-5.png" alt="demo-img" />
+                            <img src="assets/images/demo-3.png" alt="demo-img" />
                             <div class="ss-demo-btn">
-                                <a href="./html/bootstrap-4/index5/index.html" class="ss-btn" target="_blank">Bootstrap 4</a>
-                                <a href="./html/bootstrap-5/index5/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
-                            </div>
-                        </div>
-                        <div class="ss-demo-text ss-demo-text2">
-                            <span class="ss-number-text">05</span>
-                            <h3>Version 05</h3>
-                            <p>Unlock the potential of solar energy with tailored demo.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
-                        <div class="ss-demo-img">
-                            <img src="assets/images/demo-6.png" alt="demo-img" />
-                            <div class="ss-demo-btn">
-                                <a href="./html/solar-supplier/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                                <a href="./html/bootstrap-4/index3/index3.html" class="ss-btn" target="_blank">Bootstrap 4</a>
+                                <a href="./html/bootstrap-5/index3/index3.html" class="ss-btn" target="_blank">Bootstrap 5</a>
                             </div>
                         </div>
                         <div class="ss-demo-text">
-                            <span class="ss-number-text">06</span>
-                            <h3>Version 06</h3>
-                            <p>Transform the way you power your world with efficient layout.</p>
+                            <span class="ss-number-text">05</span>
+                            <h3>Version 05</h3>
+                            <p>Experience clean, renewable energy with this innovative layout.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-demo-img">
-                            <img src="assets/images/demo-7.png" alt="demo-img" />
+                            <img src="assets/images/demo-2.png" alt="demo-img" />
                             <div class="ss-demo-btn">
-                                <a href="./html/bootstrap-5/index7/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                                <a href="./html/bootstrap-4/index2/index2.html" class="ss-btn" target="_blank">Bootstrap 4</a>
+                                <a href="./html/bootstrap-5/index2/index2.html" class="ss-btn" target="_blank">Bootstrap 5</a>
+                            </div>
+                        </div>
+                        <div class="ss-demo-text ss-demo-text2">
+                            <span class="ss-number-text">06</span>
+                            <h3>Version 06</h3>
+                            <p>Offers a dynamic design with prominent sections.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="ss-demoinner-wrapper" data-aos="fade-up" data-aos-duration="800">
+                        <div class="ss-demo-img">
+                            <img src="assets/images/demo-1.png" alt="demo-img" />
+                            <div class="ss-demo-btn">
+                                <a href="./html/bootstrap-4/index1/index.html" class="ss-btn" target="_blank">Bootstrap 4</a>
+                                <a href="./html/bootstrap-5/index1/index.html" class="ss-btn" target="_blank">Bootstrap 5</a>
                             </div>
                         </div>
                         <div class="ss-demo-text">
                             <span class="ss-number-text">07</span>
                             <h3>Version 07</h3>
-                            <p>Day and night solar hero with a living fog transition.</p>
-                        </div>
-                        <div class="newdemo">
-                            <p>New Demo</p>
+                            <p>It features a clean, modern design to showcase your site effectively.</p>
                         </div>
                     </div>
                 </div>
@@ -313,18 +294,59 @@ Author: PixelNX
         </div>
     </div>
     <!------------- Home-page Section end ----------->
+    <!------------- Resp-feature Section start ----------->
+    <div class="ss-bgcover ss-resrfeat-section" >
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="800">
+                        <div class="ss-respfeat-icon">
+                            <img src="assets/images/fully-resp.png" alt="icon">
+                        </div>
+                        <div class="ss-respfeat-text">
+                            <h4>Fully Responsive</h4>
+                            <p>Experience seamless adaptation across all devices with our fully responsive solar supplier template.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="800">
+                        <div class="ss-respfeat-icon">
+                            <img src="assets/images/support.png" alt="icon">
+                        </div>
+                        <div class="ss-respfeat-text">
+                            <h4>Professional Support</h4>
+                            <p>Benefit from our expert assistance with the Professional Support feature, offering dedicated help and guidance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="ss-respfeat-box" data-aos="flip-up" data-aos-duration="800">
+                        <div class="ss-respfeat-icon">
+                            <img src="assets/images/documentation.png" alt="icon">
+                        </div>
+                        <div class="ss-respfeat-text">
+                            <h4>Documentation</h4>
+                            <p>Step-by-step guide make setup and customization a breeze, ensuring you have all the information you need at your fingertips.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!------------- Resp-feature Section end ----------->
     <!------------- Adaptive Section start ----------->
     <div class="ss-bgcover ss-adaptive-section">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Adaptive</h4>
                         <h3>Fully Responsive for all devices</h3>
                         <div class="bottom-line"></div>
                     </div>
                     <div class="ss-adresp-img" data-tilt data-tilt-max="10" data-tilt-speed="1000" data-tilt-perspective="1000">
-                        <img src="assets/images/mockup-img.png">
+                        <img src="assets/images/mockup-img.webp">
                     </div>
                 </div>
             </div>
@@ -337,7 +359,7 @@ Author: PixelNX
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Pages</h4>
                         <h3>Awesome pages</h3>
                         <div class="bottom-line"></div>
@@ -346,24 +368,24 @@ Author: PixelNX
             </div>
             <div class="row align-items-center">
                 <div class="col-lg-5 col-md-12 col-sm-12">
-                    <div class="ss-page-text" data-aos="zoom-in-left" data-aos-duration="2000">
+                    <div class="ss-page-text" data-aos="zoom-in-left" data-aos-duration="800">
                         <h3>Product single page</h3>
                         <p>Showcase your solar products in detail with our dynamic Products Single Page feature. Each product is presented with high-quality images, in-depth descriptions, and key specifications to highlight its benefits.</p>
                         <p>Customizable sections allow you to include customer reviews, pricing options, and technical details, providing your visitors with all the information they need to make informed decisions.</p>
                     </div>
                 </div>
                 <div class="col-lg-7 col-md-12 col-sm-12">
-                    <div class="ss-page-img" data-aos="zoom-in-right" data-aos-duration="2000">
+                    <div class="ss-page-img" data-aos="zoom-in-right" data-aos-duration="800">
                         <img src="assets/images/product-1.png" alt="img"/>
                     </div>
                 </div>
                 <div class="col-lg-7 col-md-12 col-sm-12">
-                    <div class="ss-page-img2" data-aos="zoom-in-left" data-aos-duration="2000">
+                    <div class="ss-page-img2" data-aos="zoom-in-left" data-aos-duration="800">
                         <img src="assets/images/product-2.png" alt="img"/>
                     </div>
                 </div>
                 <div class="col-lg-5 col-md-12 col-sm-12">
-                    <div class="ss-page-text ss-page-text2" data-aos="zoom-in-right" data-aos-duration="2000">
+                    <div class="ss-page-text ss-page-text2" data-aos="zoom-in-right" data-aos-duration="800">
                         <h3>Blog single page</h3>
                         <p>Engage your audience with our Blogs Single Page feature, designed to highlight your latest posts and insights effectively. Each blog entry is presented with an appealing layout, including high-resolution images, easy-to-read text, and interactive elements. </p>
                         <p>Customize the page to include categories, tags, and author bios, creating a rich, informative experience for your readers. Keep your audience informed and drive traffic with a professional, engaging blog presentation.</p>
@@ -384,7 +406,7 @@ Author: PixelNX
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Enhancements</h4>
                         <h3>Our latest feature</h3>
                         <div class="bottom-line"></div>
@@ -393,25 +415,25 @@ Author: PixelNX
             </div>
             <div class="row align-items-center justify-content-center">
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-1.png" alt="feature-icon" />
                         </div>
-                        <h2>Bootstrap 4</h2>
+                        <h2>Bootstrap 4 & 5</h2>
                         <div class="ss-feat-number">01</div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-feat-boximg">
-                            <img src="assets/images/feat-2.png" alt="feature-icon" />
+                            <img src="assets/images/feat-ecommerce.svg" alt="feature-icon" width="86" height="80" />
                         </div>
-                        <h2>Woo Commerce</h2>
+                        <h2>E-commerce Pages</h2>
                         <div class="ss-feat-number">02</div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-3.png" alt="feature-icon" />
                         </div>
@@ -420,7 +442,7 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="800">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-4.png" alt="feature-icon" />
                         </div>
@@ -429,7 +451,7 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2200">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="900">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-5.png" alt="feature-icon" />
                         </div>
@@ -438,7 +460,7 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2200">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="900">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-6.png" alt="feature-icon" />
                         </div>
@@ -447,7 +469,7 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2200">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="900">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-7.png" alt="feature-icon" />
                         </div>
@@ -456,7 +478,7 @@ Author: PixelNX
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="2200">
+                    <div class="ss-feat-box-wrapper" data-aos="fade-up" data-aos-duration="900">
                         <div class="ss-feat-boximg">
                             <img src="assets/images/feat-8.png" alt="feature-icon" />
                         </div>
@@ -473,7 +495,7 @@ Author: PixelNX
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Compatibility mode</h4>
                         <h3>Cross browser compatible</h3>
                         <div class="bottom-line"></div>
@@ -507,7 +529,7 @@ Author: PixelNX
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 col-md-12 col-sm-12">
-                    <div class="ss-heading-sec ss-heading-support" data-aos="zoom-in" data-aos-duration="2000">
+                    <div class="ss-heading-sec ss-heading-support" data-aos="zoom-in" data-aos-duration="800">
                         <h4>Support</h4>
                         <h3>Fast and friendly support</h3>
                         <div class="bottom-line"></div>
@@ -540,7 +562,7 @@ Author: PixelNX
         </div>
     </div>
     <div class="ss-copy-text">
-        <p>© Copyright 2024, All right reserved by Solar Supplier</p>
+        <p>© Copyright <span class="ss-year">2026</span>, All right reserved by Solar Supplier</p>
     </div>
     <div class="go-top">
         <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -556,6 +578,7 @@ Author: PixelNX
     <script src="assets/js/vanilla-tilt.min.js"></script>
     <script src="assets/js/SmoothScroll.min.js"></script>
     <script src="assets/js/custom.js"></script>
+    <script src="assets/js/lp-banner.js"></script>
 </body>
 
 </html>

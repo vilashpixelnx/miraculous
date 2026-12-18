@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Landing page banner (lp-banner) - editorial archive hero with an
+   infinitely scrolling 3-column mosaic. Every class is prefixed "lb-" so
+   nothing collides with Bootstrap / style.css on the landing page.
+   ========================================================================== */
+
+@font-face{font-family:'Sora';font-style:normal;font-weight:600 800;font-display:block;src:url(../fonts/sora.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(../fonts/inter.woff2) format('woff2')}
+
+/* ---------- tokens ---------- */
+.lb{
+  --grain:url(../images/lp-banner/grain.svg);
+
+  --display:"Sora",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
+  --paper:#f5f4ef;
+  --ink:#0f0f0e;
+  --card-dark:#151515;
+  --card-cream:#f9f6f1;
+  --red:#ef5d44;
+  --yellow:#fcdd71;
+  --blue:#9fd5f7;
+
+  /* dark solar theme (old landing banner background) */
+  --bg:#081B22;
+  --fg:#ffffff;
+  --muted:rgba(255,255,255,.74);
+  --green:#428529;
+  --lime:#A8BC3E;
+  --grad:linear-gradient(90deg,#428529 0%,#A8BC3E 100%);
+  --cta:var(--grad);
+  --cta-fg:#fff;
+  --hdr:100px;        /* room for the site header (.ss-menu-wrapper) sitting on top */
+
+  /* grid (desktop values; other modes recompute from --gw) */
+  --col:205.33px;
+  --gap:13px;
+  --pitch:282.5px;
+  --r:0;
+  --loop:100s;        /* mosaic scroll: seconds for one full loop of a column (higher = slower) - keep in sync with LOOP in lp-banner.js */
+  --cell:calc(var(--pitch) - var(--gap));
+
+  /* column stagger, as fractions of the pitch (desktop: 86px / -11.5px / 86.5px) */
+  --t1:calc(var(--pitch) * .30442);
+  --t2:calc(var(--pitch) * -.04071);
+  --t3:calc(var(--pitch) * .30619);
+
+  --tm:40px;          /* side margin (tablet / mobile) */
+  --vw:100vw;         /* real viewport width (JS sets it without the scrollbar) */
+
+  --EXPO:cubic-bezier(.16,1,.3,1);
+  --QUART:cubic-bezier(.25,1,.5,1);
+  --QUINT:cubic-bezier(.22,1,.36,1);
+
+  --mode:mob;
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  background:var(--bg) url(../images/banner-bg.jpg) center/cover no-repeat;
+  color:var(--fg);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;
+}
+/* glowing curve lines from the old banner, same float animation (topbottom lives in style.css) */
+.lb::before{content:"";position:absolute;inset:0;background:url(../images/banner-bgshape.png) center/cover no-repeat;animation:topbottom 2s linear infinite alternate;pointer-events:none}
+/* soft fade under the site header so the menu stays readable over the moving tiles */
+.lb::after{content:"";position:absolute;left:0;right:0;top:0;height:180px;z-index:3;background:linear-gradient(180deg,rgba(8,27,34,1) 0%,rgba(8,27,34,.94) 48%,rgba(8,27,34,0) 100%);pointer-events:none}
+@media (max-width:575px){.lb{--hdr:176px}}   /* header stacks: logo row + buttons row */
+@media (min-width:560px) and (min-aspect-ratio:1/1){.lb{--mode:mob-l}}
+@media (min-width:600px) and (min-height:820px) and (max-aspect-ratio:21/20){.lb{--mode:tab-p}}
+@media (min-width:900px) and (min-height:540px) and (min-aspect-ratio:21/20){.lb{--mode:tab-l}}
+@media (min-width:1097px) and (min-aspect-ratio:27/25){.lb{--mode:desk}}
+
+/* ---------- local reset (style.css sets Lato + resets on *) ---------- */
+.lb *,.lb *::before,.lb *::after{box-sizing:border-box;margin:0;padding:0;font-family:inherit}
+.lb a,.lb a:hover,.lb a:focus{color:inherit;text-decoration:none}
+.lb ul{list-style:none}
+.lb button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lb svg{display:block;flex:none}
+.lb :focus-visible{outline:2px solid #3b82f6;outline-offset:3px}
+
+/* ---------- stage ---------- */
+.lb-stage{position:relative;width:100%;height:100%}
+
+/* ==========================================================================
+   MOSAIC
+   ========================================================================== */
+.lb-grid{position:absolute;z-index:1;pointer-events:none}
+.lb-col{position:absolute;top:0;width:var(--col);animation:lbColDown var(--loop) linear infinite;will-change:transform}
+.lb-col.c2,.lb-col.x1,.lb-col.x3{animation-name:lbColUp}
+.lb-col.c1{left:0;top:var(--t1)}
+.lb-col.c2{left:calc(var(--col) + var(--gap));top:var(--t2)}
+.lb-col.c3{left:calc(2 * (var(--col) + var(--gap)));top:var(--t3)}
+.lb-col.x1{left:calc(-1 * (var(--col) + var(--gap)));top:var(--t2)}
+.lb-col.x2{left:calc(-2 * (var(--col) + var(--gap)));top:var(--t1)}
+.lb-col.x3{left:calc(-3 * (var(--col) + var(--gap)));top:var(--t2)}
+.lb-col.x1,.lb-col.x2,.lb-col.x3{display:none}
+.lb.desk.ex1 .lb-col.x1,.lb.desk.ex2 .lb-col.x2,.lb.desk.ex3 .lb-col.x3{display:block}
+
+@keyframes lbColDown{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes lbColUp{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion:reduce){.lb-col{animation:none}}
+
+.lb-cell{position:relative;height:var(--cell);margin-bottom:var(--gap);border-radius:var(--r);overflow:hidden;isolation:isolate}
+
+/* solid tiles */
+.lb-cell.red{background:var(--red)}
+.lb-cell.yellow{background:var(--yellow)}
+.lb-cell.blue{background:var(--blue)}
+.lb-cell.cream{background:var(--card-cream);box-shadow:inset 0 0 0 1px #e9e6df}
+.lb-cell.dark{background:var(--card-dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.lb-cell.red::after,.lb-cell.yellow::after,.lb-cell.blue::after,.lb-cell.cream::after,.lb-cell.dark::after{
+  content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.lb-cell.dark::after{opacity:.035;mix-blend-mode:screen}
+
+/* photo tiles - assets/images/lp-banner/1..13.jpg (1122x1402, 4:5): 1-7 main demos, 8-13 inner pages */
+.lb-cell.ph{background:#d9d7d1}
+.lb-cell.ph::before{content:"";position:absolute;inset:0;background:var(--pic) center/cover no-repeat}
+.lb-cell.i-1{--pic:url(../images/lp-banner/1.jpg)}
+.lb-cell.i-2{--pic:url(../images/lp-banner/2.jpg)}
+.lb-cell.i-3{--pic:url(../images/lp-banner/3.jpg)}
+.lb-cell.i-4{--pic:url(../images/lp-banner/4.jpg)}
+.lb-cell.i-5{--pic:url(../images/lp-banner/5.jpg)}
+.lb-cell.i-6{--pic:url(../images/lp-banner/6.jpg)}
+.lb-cell.i-7{--pic:url(../images/lp-banner/7.jpg)}
+.lb-cell.i-8{--pic:url(../images/lp-banner/8.jpg)}
+.lb-cell.i-9{--pic:url(../images/lp-banner/9.jpg)}
+.lb-cell.i-10{--pic:url(../images/lp-banner/10.jpg)}
+.lb-cell.i-11{--pic:url(../images/lp-banner/11.jpg)}
+.lb-cell.i-12{--pic:url(../images/lp-banner/12.jpg)}
+.lb-cell.i-13{--pic:url(../images/lp-banner/13.jpg)}
+
+/* ==========================================================================
+   BUTTONS (pill + arrow dot)
+   ========================================================================== */
+.lb-dot{width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--bg);display:grid;place-items:center}
+.lb-dot svg{width:12px;height:12px}
+.lb-cta{display:flex;align-items:center;gap:4px}
+.lb-pill{height:63px;min-width:116px;padding:0 26px;white-space:nowrap;border-radius:22px;background:var(--cta);color:var(--cta-fg)!important;display:grid;place-items:center;font-size:16px;font-weight:600;transition:transform .35s var(--QUINT)}
+.lb-pill:hover{transform:translateY(-2px)}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.lb-hero{position:relative;z-index:2}
+.lb-h1{font-family:var(--display);font-weight:700;color:var(--fg);letter-spacing:-.045em}
+.lb-l{display:block;font-size:.95em;letter-spacing:-.05em;white-space:nowrap}
+.lb-ln{display:block}
+.lb-h1.masking .lb-l{clip-path:inset(-0.3em -0.3em 0 -0.3em)}
+.lb-h1 .lb-acc{color:var(--lime)}   /* accent word: "solar" */
+.lb-p{color:var(--muted)}
+.lb-p b{font-weight:700;color:#fff;background:var(--ss-gredient-color,linear-gradient(90deg,#A8BC3E 0%,#428529 100%));border-radius:8px;padding:1px 8px 3px;white-space:nowrap}   /* highlight pill, as on the old banner */
+.lb-acts{display:flex;align-items:center}
+.lb-acts .lb-cta{margin-right:30px}
+.lb-more{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;white-space:nowrap}
+.lb-more .lb-dot{width:32px;height:32px;transition:transform .35s var(--QUINT)}
+.lb-more .lb-dot svg{width:14px;height:14px}
+.lb-more:hover .lb-dot{transform:rotate(45deg)}
+
+/* ==========================================================================
+   DESKTOP  (1280x800 canvas, scaled to cover)
+   ========================================================================== */
+/* zoom (not transform:scale) so the moving tiles are re-rasterised at the real size and stay sharp */
+.lb.desk .lb-stage{position:absolute;left:0;top:0;zoom:var(--s,1);width:calc(var(--W,1280) * 1px);height:calc(var(--H,800) * 1px)}
+@supports not (zoom:1){.lb.desk .lb-stage{zoom:normal;transform:scale(var(--s,1));transform-origin:0 0}}
+.lb.desk .lb-grid{right:0;top:0;bottom:0;width:calc(3 * var(--col) + 2 * var(--gap))}
+.lb.desk .lb-hero{position:absolute;left:64px;top:calc((var(--H,800) - 372) * .5px);width:560px;height:372px}
+.lb.desk .lb-h1{position:absolute;left:0;top:0;font-size:70px;line-height:75px}
+.lb.desk .lb-p{position:absolute;left:0;top:182px;width:460px;font-size:18px;line-height:26.6px}
+.lb.desk .lb-acts{position:absolute;left:0;top:298px}
+
+/* ==========================================================================
+   TABLET  (shared)
+   ========================================================================== */
+.lb.tab{--tm:clamp(20px,3.2vw,40px);--h1:clamp(40px,6.6vw,60px)}
+.lb.tab .lb-hero .lb-h1{font-size:var(--h1);line-height:1.07}
+.lb.tab .lb-p{font-size:17px;line-height:1.48}
+
+/* tablet landscape: hero left, mosaic right, native px */
+.lb.tab-l{--gap:13px;--gw:min(642px,calc(var(--vw) * .5));--col:calc((var(--gw) - 2 * var(--gap)) / 3);--pitch:calc(var(--col) * 1.3125 + var(--gap));--r:0;--h1:clamp(32px,min(4.3vw,7.4vh),58px)}
+.lb.tab-l .lb-grid{right:var(--tm);top:0;bottom:0;width:var(--gw)}
+.lb.tab-l .lb-hero{position:absolute;left:calc(var(--tm) + 46px);top:var(--hdr);bottom:0;width:calc(var(--vw) - var(--gw) - 2 * var(--tm) - 92px);display:flex;flex-direction:column;justify-content:center}
+.lb.tab-l .lb-p{margin-top:26px;max-width:460px}
+.lb.tab-l .lb-acts{margin-top:28px}
+
+/* tablet portrait: hero / mosaic band */
+.lb.tab-p{--gap:12px;--gw:calc(var(--vw) - 2 * var(--tm));--col:calc((var(--gw) - 2 * var(--gap)) / 3);--pitch:calc(var(--col) * 1.3125 + var(--gap));--r:0;
+  --t1:calc(var(--pitch) * -.22);--t2:calc(var(--pitch) * -.58);--t3:calc(var(--pitch) * -.36)}
+.lb.tab-p .lb-stage{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.lb.tab-p .lb-hero{grid-row:1;padding:calc(var(--hdr) + 40px) calc(var(--tm) + 18px) 36px}
+.lb.tab-p .lb-p{margin-top:24px;max-width:540px}
+.lb.tab-p .lb-acts{margin-top:28px}
+.lb.tab-p .lb-grid{position:relative;grid-row:2;margin:0 var(--tm);width:var(--gw);height:100%;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
+
+/* ==========================================================================
+   MOBILE  (shared)
+   ========================================================================== */
+.lb.mob{--tm:12px;--h1:clamp(26px,8.5vw,44px);--fp:15px;--btn:50px;
+  --gap:9px;--gw:calc(var(--vw) - 2 * var(--tm));--col:calc((var(--gw) - 2 * var(--gap)) / 3);--pitch:calc(var(--col) * 1.3125 + var(--gap));--r:0;
+  --t1:calc(var(--pitch) * -.18);--t2:calc(var(--pitch) * -.55);--t3:calc(var(--pitch) * -.32)}
+.lb.mob .lb-stage{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.lb.mob .lb-hero{order:1;flex:none;padding:var(--hdr) calc(var(--tm) + 8px) 22px}
+.lb.mob .lb-h1{font-size:var(--h1);line-height:1.08}
+.lb.mob .lb-p{margin-top:14px;font-size:var(--fp);line-height:1.45;max-width:30em}
+.lb.mob .lb-acts{margin-top:18px;flex-wrap:wrap;row-gap:14px}
+.lb.mob .lb-acts .lb-cta{margin-right:18px}
+.lb.mob .lb-acts .lb-pill{height:var(--btn);width:auto;padding:0 26px;border-radius:18px;font-size:15px}
+.lb.mob .lb-more{font-size:15px}
+.lb.mob .lb-more .lb-dot{width:28px;height:28px}
+.lb.mob .lb-grid{position:relative;order:2;flex:1;min-height:0;margin:0 var(--tm);width:var(--gw);overflow:hidden;border-radius:var(--r) var(--r) 0 0}
+
+/* portrait phone + portrait tablet: the mosaic becomes a moving background behind the text, under a dark overlay */
+.lb.mob:not(.mob-l),.lb.tab-p{--gw:var(--vw)}
+.lb.mob:not(.mob-l) .lb-stage,.lb.tab-p .lb-stage{display:flex;flex-direction:column}
+.lb.mob:not(.mob-l) .lb-grid,.lb.tab-p .lb-grid{position:absolute;z-index:0;left:0;top:0;width:var(--gw);height:100%;margin:0;border-radius:0}
+.lb.mob:not(.mob-l) .lb-grid::after,.lb.tab-p .lb-grid::after{content:"";position:absolute;inset:0;z-index:5;
+  background:linear-gradient(180deg,rgba(8,27,34,.95) 0%,rgba(8,27,34,.89) 45%,rgba(8,27,34,.95) 100%)}
+.lb.mob:not(.mob-l) .lb-hero,.lb.tab-p .lb-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(var(--hdr) * .35)}
+
+/* below 900px the banner is not full-screen: height follows the content, with tighter top/bottom space */
+@media (max-width:899px){
+  .lb{height:auto}
+  .lb .lb-stage{height:auto}
+  .lb.mob:not(.mob-l) .lb-hero{flex:none;padding-top:calc(var(--hdr) + 8px);padding-bottom:56px}
+  .lb.tab-p .lb-hero{flex:none;padding-top:calc(var(--hdr) + 28px);padding-bottom:64px}
+  .lb.mob.mob-l .lb-hero{padding-bottom:32px}   /* .mob.mob-l outranks the later .mob-l padding shorthand */
+}
+
+/* landscape phone: hero left, mosaic right */
+.lb.mob-l{--lgw:min(46vw,440px);--gw:calc(var(--lgw) - var(--tm));--h1:clamp(22px,6svh,36px);--fp:13px;--btn:40px;
+  --t1:calc(var(--pitch) * -.1);--t2:calc(var(--pitch) * -.52);--t3:calc(var(--pitch) * -.28)}
+.lb.mob-l .lb-stage{display:grid;grid-template-columns:minmax(0,1fr) var(--lgw);padding-top:0}
+.lb.mob-l .lb-hero{grid-column:1;grid-row:1;align-self:center;padding:var(--hdr) 24px 12px calc(var(--tm) + 10px + env(safe-area-inset-left,0px))}
+.lb.mob-l .lb-p{margin-top:10px;line-height:1.4}
+.lb.mob-l .lb-acts{margin-top:14px;flex-wrap:nowrap}
+.lb.mob-l .lb-acts .lb-cta{margin-right:16px}
+.lb.mob-l .lb-acts .lb-pill{padding:0 20px;font-size:14px}
+.lb.mob-l .lb-more{font-size:14px}
+.lb.mob-l::after{height:110px}   /* short screen: keep the header fade small */
+.lb.mob-l .lb-grid{grid-column:2;grid-row:1;margin:0 var(--tm) 0 0;height:100%;border-radius:0}
+
+/* the site header (.ss-menu-wrapper, absolute top:38px) sits on top of this banner */
+.lb ~ .ss-menu-wrapper{z-index:20}
+
+/* once the banner is scrolled past, the header slides down and stays fixed (lp-banner.js adds .is-sticky).
+   No transform/backdrop-filter on the wrapper itself - the mobile slide menu inside it is position:fixed */
+.ss-menu-wrapper.is-sticky{position:fixed;top:0;max-width:none;padding:14px 0;z-index:100;animation:ssHdrDown .5s cubic-bezier(.22,1,.36,1)}
+.ss-menu-wrapper.is-sticky::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,27,34,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.06)}
+.ss-menu-wrapper.is-sticky > .container-fluid{max-width:1568px;margin:0 auto}
+@keyframes ssHdrDown{from{transform:translateY(-100%)}to{transform:none}}
+html{scroll-padding-top:110px}   /* #features / #demos links land below the fixed header */
+
+/* ==========================================================================
+   LOAD ENTRANCE - initial state (JS animates out of it)
+   ========================================================================== */
+.lb.intro .lb-p,.lb.intro .lb-acts > *,.lb.intro .lb-col{opacity:0}
+.lb.intro .lb-ln{transform:translateY(110%)}
+@media (max-width:575px){
+  .ss-menu-wrapper.is-sticky{padding:10px 0}
+  .ss-menu-wrapper.is-sticky .ss-menu-logo img{max-height:40px}
+  .ss-menu-wrapper.is-sticky .ss-mainmenu-wrapper{margin-top:8px}
+  html{scroll-padding-top:125px}
+}
+
+/* active menu item (scroll-spy in lp-banner.js) */
+.ss-navmenu ul li.active > a{color:var(--ss-secondary-color)}
+.ss-navmenu ul li > a{position:relative}
+.ss-navmenu ul li > a::after{content:"";position:absolute;left:50%;bottom:-8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ss-secondary-color);transform:scale(0);transition:transform .3s ease}
+.ss-navmenu ul li.active > a::after{transform:scale(1)}
+@media (max-width:849px){          /* slide-out menu: dot sits left of the label */
+  .ss-navmenu ul li > a::after{left:-14px;bottom:auto;top:50%;margin:-3px 0 0}
+}

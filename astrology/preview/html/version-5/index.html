@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Astrology </title>
+  <meta name="description" content="Astrology — Where ancient cosmic wisdom meets modern spiritual discovery. Horoscopes, birth charts, tarot, and personal astrology readings." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  	<link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+</head>
+<body>
+
+  <!-- Global persistent particle canvas - runs across all sections -->
+  <!-- <canvas id="particle-canvas" aria-hidden="true"></canvas> -->
+  <!-- Custom cursor -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Page transition overlay -->
+  <div id="page-transition" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+
+      <ul class="nav-links">
+         <li><a href="index.html" style="color:var(--gold)">Home</a></li>
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="kundli.html">Kundli</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" >Blog</a></li>
+        <li><a href="booking.html">Consult</a></li>
+      </ul>
+
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+
+      <button class="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════ -->
+  <section id="hero" aria-labelledby="hero-title">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Parallax decorative elements -->
+    <div class="hero-parallax-layer" aria-hidden="true">
+      <!-- <div class="planet planet-1"></div>
+      <div class="planet planet-2"></div>
+      <div class="planet planet-3"></div>
+      <div class="planet planet-4"></div>
+      <div class="ring-outer"></div>
+      <div class="ring-mid"></div> -->
+      <div class="icon icon-1">
+        <img src="assets/images/1.png" alt="1">
+      </div>
+      <div class="icon icon-2">
+        <img src="assets/images/2.png" alt="1">
+      </div>
+      <div class="icon icon-3">
+        <img src="assets/images/3.png" alt="1">
+      </div>
+      <div class="icon icon-4">
+        <img src="assets/images/ser-5.png" alt="1">
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Eyebrow tag -->
+      <div class="hero-eyebrow-wrap">
+        <p class="hero-eyebrow">Your Cosmic Journey Begins</p>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="line gradient-text">Read The Stars,</span>
+        <span class="line hero-line-2">Know Your Fate</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Ancient wisdom. Modern insight. Your personal cosmic guide to love, purpose, and destiny.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#zodiac" class="btn btn-primary">✦ Explore Your Sign</a>
+        <a href="kundli.html" class="btn btn-ghost">View Birth Chart →</a>
+      </div>
+
+      <!-- Modern stats bar -->
+      <div class="hero-stats-bar">
+        <div class="hero-stat">
+          <span class="hero-stat-num">12K+</span>
+          <span class="hero-stat-label">Readings Done</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">4.9★</span>
+          <span class="hero-stat-label">Average Rating</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">50+</span>
+          <span class="hero-stat-label">Astrologers</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">24/7</span>
+          <span class="hero-stat-label">Cosmic Guidance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FEATURES
+  ══════════════════════════════════════════════════════ -->
+  <section id="features" class="section" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-heading" id="features-heading">
+          Your Complete <span class="gradient-text">Cosmic Toolkit</span>
+        </h2>
+        <p class="section-subheading">
+          Unravel the mysteries written across the heavens, crafted for the modern seeker.
+        </p>
+      </div>
+
+      <div class="features-grid" data-stagger>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-1.png" alt="servic"></div>
+          <h3>Daily Horoscope</h3>
+          <p>Personalised cosmic insights for every day. Know what the universe has aligned for you before you even step outside.</p>
+          <br />
+          <a href="horoscope.html" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Read Today's →</a>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-2.png" alt="servic"></div>
+          <h3>Birth Chart (Kundli)</h3>
+          <p>A precise celestial map of the exact moment you entered this world. Discover your rising sign, planetary houses, and yogas.</p>
+          <br />
+          <a href="kundli.html" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Generate Chart →</a>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-3.png" alt="servic"></div>
+          <h3>Tarot Reading</h3>
+          <p>Draw from the ancient archetypes of the Major and Minor Arcana. Let the cards reveal what the future holds in store.</p>
+          <br />
+          <a href="tarot.html" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Draw Cards →</a>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-4.png" alt="servic"></div>
+          <h3>Compatibility</h3>
+          <p>Are you cosmically aligned with your partner? Discover your elemental harmony, synastry, and love potential.</p>
+          <br />
+          <a href="compatibility.html" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Check Match →</a>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-5.png" alt="servic"></div>
+          <h3>AI Astrologer</h3>
+          <p>Ask your deepest questions and receive guidance powered by the fusion of ancient astrology and modern artificial intelligence.</p>
+          <br />
+          <a href="#ai-chat" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Chat Now →</a>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon"><img src="assets/images/ser-6.png" alt="servic"></div>
+          <h3>Live Consultation</h3>
+          <p>Book a one-on-one session with our master astrologers for an in-depth, personalised reading on any life question.</p>
+          <br />
+          <a href="booking.html" class="btn btn-ghost" style="padding:10px 22px;font-size:0.78rem;">Book Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ZODIAC WHEEL
+  ══════════════════════════════════════════════════════ -->
+  <section id="zodiac" class="section" aria-labelledby="zodiac-heading">
+    <div class="container">
+      <div class="zodiac-layout">
+        <!-- Wheel -->
+        <div class="zodiac-wheel-wrap" aria-label="Interactive zodiac wheel">
+          <canvas id="zodiac-canvas" role="img" aria-label="Zodiac wheel — drag to rotate"></canvas>
+        </div>
+
+        <!-- Info Panel — Enhanced -->
+        <div class="zodiac-info-panel glass-card">
+
+          <!-- Header -->
+          <div class="zp-header">
+            <p class="section-label">Interactive Zodiac</p>
+            <h2 class="section-heading" id="zodiac-heading">
+              Explore the <span class="gradient-text">12 Signs</span>
+            </h2>
+            <p class="section-subheading">Drag the wheel to discover each celestial sign.</p>
+          </div>
+
+          <!-- Active sign hero block -->
+          <div class="zp-sign-hero">
+            <div class="zp-sign-emoji-wrap">
+              <div class="zp-sign-emoji" id="sign-symbol"><img src="assets/images/" alt=""></div>
+              <div class="zp-sign-glow"></div>
+            </div>
+            <div class="zp-sign-text">
+              <div class="zp-sign-name" id="sign-name">Aries</div>
+              <div class="zp-sign-dates" id="sign-dates">Mar 21 – Apr 19 · Fire · Mars</div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="zp-desc sign-desc" id="sign-desc">
+            Fearless pioneers who charge into the unknown with boundless courage and infectious enthusiasm.
+          </p>
+
+          <!-- Trait pills -->
+          <div class="sign-traits" id="sign-traits">
+            <span class="trait-pill">Bold</span>
+            <span class="trait-pill">Brave</span>
+            <span class="trait-pill">Energetic</span>
+          </div>
+
+          <!-- Energy meters -->
+          <div class="zp-meters">
+            <div class="zp-meter-row">
+              <span class="zp-meter-label">Strength</span>
+              <div class="zp-meter-track"><div class="zp-meter-fill" id="meter-strength" style="width:88%"></div></div>
+              <span class="zp-meter-val" id="mval-strength">88</span>
+            </div>
+            <div class="zp-meter-row">
+              <span class="zp-meter-label">Passion</span>
+              <div class="zp-meter-track"><div class="zp-meter-fill" id="meter-passion" style="width:95%"></div></div>
+              <span class="zp-meter-val" id="mval-passion">95</span>
+            </div>
+            <div class="zp-meter-row">
+              <span class="zp-meter-label">Intuition</span>
+              <div class="zp-meter-track"><div class="zp-meter-fill" id="meter-intuition" style="width:62%"></div></div>
+              <span class="zp-meter-val" id="mval-intuition">62</span>
+            </div>
+          </div>
+
+          <!-- Compatible signs quick row -->
+          <div class="zp-compat">
+            <span class="zp-compat-label">Best Match</span>
+            <div class="zp-compat-signs" id="zp-compat-signs">
+              <span class="zp-compat-sign">♌ Leo</span>
+              <span class="zp-compat-sign">♐ Sagittarius</span>
+              <span class="zp-compat-sign">♊ Gemini</span>
+            </div>
+          </div>
+
+          <a href="horoscope.html" class="btn btn-primary zp-cta">Read Full Horoscope ✦</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       DAILY HOROSCOPE CARDS
+  ══════════════════════════════════════════════════════ -->
+  <section id="horoscope" class="section" aria-labelledby="horoscope-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Daily Cosmic Guide</p>
+        <h2 class="section-heading" id="horoscope-heading">
+          Today's <span class="gradient-text">Horoscope</span>
+        </h2>
+        <p class="section-subheading">What do the stars hold for you today?</p>
+      </div>
+
+     
+      <div class="horoscope-grid">
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♈</span>
+            <div><div class="horo-sign-name">Aries</div><div class="horo-dates">Mar 21 – Apr 19</div></div>
+          </div>
+          <p class="horo-text">Passion ignites with the Mars-Venus trine. A bold declaration of feeling could transform a relationship forever. Trust your instincts.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="92%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">92%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♉</span>
+            <div><div class="horo-sign-name">Taurus</div><div class="horo-dates">Apr 20 – May 20</div></div>
+          </div>
+          <p class="horo-text">Venus, your ruling planet, blesses partnerships. Slow down and let love bloom organically — the best connections cannot be rushed.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="78%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">78%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♊</span>
+            <div><div class="horo-sign-name">Gemini</div><div class="horo-dates">May 21 – Jun 20</div></div>
+          </div>
+          <p class="horo-text">Mercury sparks electrifying conversations today. Someone unexpected may capture your imagination — keep your heart and mind open.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="85%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">85%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♋</span>
+            <div><div class="horo-sign-name">Cancer</div><div class="horo-dates">Jun 21 – Jul 22</div></div>
+          </div>
+          <p class="horo-text">The full moon illuminates your heart's deepest desires. Emotional breakthroughs await if you dare to be vulnerable and authentic.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="95%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">95%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♌</span>
+            <div><div class="horo-sign-name">Leo</div><div class="horo-dates">Jul 23 – Aug 22</div></div>
+          </div>
+          <p class="horo-text">Your solar energy is magnetic today. Admirers are drawn to your warmth and radiance — let your authentic self shine without reservation.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="88%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">88%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♍</span>
+            <div><div class="horo-sign-name">Virgo</div><div class="horo-dates">Aug 23 – Sep 22</div></div>
+          </div>
+          <p class="horo-text">Practical love takes centre stage. Small gestures of care and devotion speak louder than grand declarations for you and your partner.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="72%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">72%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♎</span>
+            <div><div class="horo-sign-name">Libra</div><div class="horo-dates">Sep 23 – Oct 22</div></div>
+          </div>
+          <p class="horo-text">Balance is your superpower in love today. Navigate a delicate situation with grace and you'll find a resolution that honours both hearts.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="80%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">80%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♏</span>
+            <div><div class="horo-sign-name">Scorpio</div><div class="horo-dates">Oct 23 – Nov 21</div></div>
+          </div>
+          <p class="horo-text">Pluto stirs the depths of your soul. Transformative passion is near — surrender to the intensity and allow love to rebirth within you.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="90%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">90%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♐</span>
+            <div><div class="horo-sign-name">Sagittarius</div><div class="horo-dates">Nov 22 – Dec 21</div></div>
+          </div>
+          <p class="horo-text">Jupiter expands every horizon before you today. Your infectious optimism draws someone special into your orbit — pursue the opportunity.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="82%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">82%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♑</span>
+            <div><div class="horo-sign-name">Capricorn</div><div class="horo-dates">Dec 22 – Jan 19</div></div>
+          </div>
+          <p class="horo-text">Saturn rewards your discipline with concrete results. Commitment and loyalty are deeply appreciated — a meaningful bond deepens today.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="68%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">68%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♒</span>
+            <div><div class="horo-sign-name">Aquarius</div><div class="horo-dates">Jan 20 – Feb 18</div></div>
+          </div>
+          <p class="horo-text">Uranus sparks a revolutionary breakthrough. Someone is captivated by your brilliant mind — let your unique vision shine without restraint.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="76%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">76%</span>
+          </div>
+        </div>
+
+        <div class="horo-card glass-card">
+          <div class="horo-card-top">
+            <span class="horo-emoji">♓</span>
+            <div><div class="horo-sign-name">Pisces</div><div class="horo-dates">Feb 19 – Mar 20</div></div>
+          </div>
+          <p class="horo-text">Neptune opens a portal to your deepest creative self. A soul-deep connection is being forged — trust the invisible threads that guide you.</p>
+          <div class="horo-score-row">
+            <span class="score-label">Love</span>
+            <div class="score-bar"><div class="score-fill" data-width="87%"></div></div>
+            <span style="font-size:0.75rem;color:var(--accent-gold)">87%</span>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <a href="horoscope.html" class="btn btn-ghost">View Detailed Insights →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TAROT
+  ══════════════════════════════════════════════════════ -->
+  <section id="tarot" class="section" aria-labelledby="tarot-heading">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center;align-items:center;">
+        <p class="section-label" style="justify-content:center;">Ancient Arcana</p>
+        <h2 class="section-heading" id="tarot-heading">
+          Three-Card <span class="gradient-text">Tarot Spread</span>
+        </h2>
+        <p class="section-subheading">Past · Present · Future — click a card to reveal its wisdom</p>
+      </div>
+
+      <!-- Position labels above cards -->
+      <div class="tarot-positions">
+        <span>Past</span>
+        <span>Guidance</span>
+        <span>Present</span>
+        <span>Challenge</span>
+        <span>Future</span>
+      </div>
+
+      <!-- Cards row — no overlap, fixed height container -->
+      <div class="tarot-deck">
+        <div class="tarot-card float-card" data-pos="past">
+          <div class="tarot-inner">
+            <div class="tarot-back"><div class="tarot-back-pattern"></div><span class="tarot-back-icon"><img src="assets/images/card-1.png" alt="card"></span></div>
+            <div class="tarot-face">
+              <div class="tarot-face-num">XVII</div>
+              <div class="tarot-icon"><img src="assets/images/card-1.png" alt="card"></span></div>
+              <div class="tarot-name">The Star</div>
+              <div class="tarot-meaning">Hope · Renewal · Serenity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-card float-card" data-pos="guidance">
+          <div class="tarot-inner">
+            <div class="tarot-back"><div class="tarot-back-pattern"></div><span class="tarot-back-icon"><img src="assets/images/card-2.png" alt="card"></span></div>
+            <div class="tarot-face">
+              <div class="tarot-face-num">XI</div>
+              <div class="tarot-icon"><img src="assets/images/card-2.png" alt="card"></div>
+              <div class="tarot-name">Justice</div>
+              <div class="tarot-meaning">Truth · Balance · Karma</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-card tarot-card--center float-card" data-pos="present">
+          <div class="tarot-inner">
+            <div class="tarot-back"><div class="tarot-back-pattern"></div><span class="tarot-back-icon"><img src="assets/images/card-3.png" alt="card"></span></div>
+            <div class="tarot-face">
+              <div class="tarot-face-num">XIX</div>
+              <div class="tarot-icon"><img src="assets/images/card-3.png" alt="card"></div>
+              <div class="tarot-name">The Sun</div>
+              <div class="tarot-meaning">Joy · Clarity · Success</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-card float-card" data-pos="challenge">
+          <div class="tarot-inner">
+            <div class="tarot-back"><div class="tarot-back-pattern"></div><span class="tarot-back-icon"><img src="assets/images/card-4.png" alt="card"></span></div>
+            <div class="tarot-face">
+              <div class="tarot-face-num">XVI</div>
+              <div class="tarot-icon"><img src="assets/images/card-4.png" alt="card"></div>
+              <div class="tarot-name">The Tower</div>
+              <div class="tarot-meaning">Change · Upheaval · Breakthrough</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-card float-card" data-pos="future">
+          <div class="tarot-inner">
+            <div class="tarot-back"><div class="tarot-back-pattern"></div><span class="tarot-back-icon"><img src="assets/images/card-5.png" alt="card"></span></div>
+            <div class="tarot-face">
+              <div class="tarot-face-num">XVIII</div>
+              <div class="tarot-icon"><img src="assets/images/card-5.png" alt="card"></div>
+              <div class="tarot-name">The Moon</div>
+              <div class="tarot-meaning">Intuition · Mystery · Depth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt + Buttons — clearly below deck -->
+      <div class="tarot-footer">
+        <p class="tarot-prompt">Focus on your question. When ready — reveal your destiny.</p>
+        <div class="tarot-actions">
+          <button id="tarot-reveal-btn" class="btn btn-primary">✦ Reveal All Cards</button>
+          <a href="tarot.html" class="btn btn-ghost">Full Tarot Reading →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       COMPATIBILITY
+  ══════════════════════════════════════════════════════ -->
+  <section id="compatibility" class="section" aria-labelledby="compat-heading">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center;align-items:center;">
+        <p class="section-label" style="justify-content:center;">Cosmic Match</p>
+        <h2 class="section-heading" id="compat-heading">
+          Check Your <span class="gradient-text">Compatibility</span>
+        </h2>
+        <p class="section-subheading">Are you written in the stars together?</p>
+      </div>
+
+      <div class="compat-tool glass-card">
+<div class="section-label" style="margin-bottom:24px">Calculate Your Match</div>
+        <!-- Sign Selector Row -->
+        <div class="compat-selectors">
+          <div class="compat-select-wrap">
+            <label for="sign-1">Your Sign</label>
+            <div class="compat-select-inner">
+              <span class="compat-select-icon" id="icon-1">☿</span>
+              <select id="sign-1" class="compat-select">
+                <option value="">— Select —</option>
+                <option value="Aries">♈ Aries</option>
+                <option value="Taurus">♉ Taurus</option>
+                <option value="Gemini">♊ Gemini</option>
+                <option value="Cancer">♋ Cancer</option>
+                <option value="Leo">♌ Leo</option>
+                <option value="Virgo">♍ Virgo</option>
+                <option value="Libra">♎ Libra</option>
+                <option value="Scorpio">♏ Scorpio</option>
+                <option value="Sagittarius">♐ Sagittarius</option>
+                <option value="Capricorn">♑ Capricorn</option>
+                <option value="Aquarius">♒ Aquarius</option>
+                <option value="Pisces">♓ Pisces</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="compat-heart-wrap">
+            <div class="compat-heart-ring">
+              <span class="compat-divider">♥</span>
+            </div>
+          </div>
+
+          <div class="compat-select-wrap">
+            <label for="sign-2">Their Sign</label>
+            <div class="compat-select-inner">
+              <span class="compat-select-icon" id="icon-2">☿</span>
+              <select id="sign-2" class="compat-select">
+                <option value="">— Select —</option>
+                <option value="Aries">♈ Aries</option>
+                <option value="Taurus">♉ Taurus</option>
+                <option value="Gemini">♊ Gemini</option>
+                <option value="Cancer">♋ Cancer</option>
+                <option value="Leo">♌ Leo</option>
+                <option value="Virgo">♍ Virgo</option>
+                <option value="Libra">♎ Libra</option>
+                <option value="Scorpio">♏ Scorpio</option>
+                <option value="Sagittarius">♐ Sagittarius</option>
+                <option value="Capricorn">♑ Capricorn</option>
+                <option value="Aquarius">♒ Aquarius</option>
+                <option value="Pisces">♓ Pisces</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button id="compat-btn" class="btn btn-primary compat-cta">Calculate Cosmic Match ✦</button>
+
+        <!-- Result Panel -->
+        <div class="compat-result" id="compat-result">
+          <div class="compat-result-inner">
+            <!-- Score ring -->
+            <div class="compat-score-wrap">
+              <svg class="compat-ring-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="70" r="56" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+                <circle id="compat-arc-path" cx="70" cy="70" r="56"
+                  stroke="url(#cGrad)" stroke-width="10" stroke-linecap="round"
+                  transform="rotate(-90 70 70)"
+                  style="stroke-dasharray:352;stroke-dashoffset:352;transition:stroke-dashoffset 1.4s cubic-bezier(0.23,1,0.32,1)"/>
+                <defs>
+                  <linearGradient id="cGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#7c52ff"/>
+                    <stop offset="100%" stop-color="#00d4c8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="compat-score-center">
+                <div class="compat-percentage gradient-text" id="compat-pct">0%</div>
+                <div class="compat-score-label">Match</div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="compat-stats">
+              <div class="compat-verdict" id="compat-label">Cosmic Connection</div>
+              <div class="compat-bars">
+                <div class="cbar-row"><span>Love</span><div class="cbar"><div class="cbar-fill" id="cb-love"></div></div></div>
+                <div class="cbar-row"><span>Trust</span><div class="cbar"><div class="cbar-fill" id="cb-trust"></div></div></div>
+                <div class="cbar-row"><span>Passion</span><div class="cbar"><div class="cbar-fill" id="cb-passion"></div></div></div>
+                <div class="cbar-row"><span>Harmony</span><div class="cbar"><div class="cbar-fill" id="cb-harmony"></div></div></div>
+              </div>
+              <a href="compatibility.html" class="btn btn-ghost" style="margin-top:20px;">View Full Report →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       AI ASTROLOGY CHAT
+  ══════════════════════════════════════════════════════ -->
+  <section id="ai-chat" class="section" aria-labelledby="chat-heading">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center;align-items:center;">
+        <p class="section-label" style="justify-content:center;">AI Astrologer</p>
+        <h2 class="section-heading" id="chat-heading">
+          Ask The <span class="gradient-text">Cosmos</span>
+        </h2>
+        <p class="section-subheading">Our AI astrologer answers your deepest questions about love, purpose & destiny.</p>
+      </div>
+
+      <div class="chat-container reveal">
+        <div class="chat-window" id="chat-window">
+
+          <div class="chat-message ai">
+            <div class="chat-avatar ai-avatar">★</div>
+            <div class="chat-bubble ai-bubble">
+              Welcome, seeker. I am Astrology, your cosmic guide. The stars are aligned and waiting to illuminate your path. What wisdom do you seek today?
+            </div>
+          </div>
+
+          <div class="chat-message ai">
+            <div class="chat-avatar ai-avatar">★</div>
+            <div class="chat-bubble ai-bubble">
+              You may ask about your sun sign, love compatibility, career timing, or anything your heart desires to understand about the celestial blueprint of your life.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chat-input"
+                 placeholder="Ask the cosmos anything…"
+                 aria-label="Chat with AI astrologer" />
+          <button class="chat-send-btn" id="chat-send" aria-label="Send message">✦</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       BOOKING CTA
+  ══════════════════════════════════════════════════════ -->
+  <section id="booking-cta" class="section">
+    <div class="booking-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="booking-inner">
+        <p class="section-label" style="justify-content:center; margin-bottom:20px;">Private Session</p>
+        <h2 class="section-heading">
+          Unlock Your <span class="gradient-text">Personal Reading</span>
+        </h2>
+        <p class="section-subheading" style="margin-bottom:48px;">
+          One-on-one with a master astrologer. Deeply personal. Profoundly transformative.
+        </p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-primary">✦ Book My Reading</a>
+          <a href="#ai-chat" class="btn btn-ghost">Try AI Chat First →</a>
+        </div>
+        <p style="margin-top:32px;font-size:0.8rem;color:var(--text-muted);">
+          <span data-count="12400" data-suffix="+">12400+</span> readings delivered · 4.9★ average rating
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+     <!-- <script src="assets/js/smoke.js"></script> -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/zodiac-wheel.js"></script>
+  <script src="assets/js/gsap-animations.js"></script>
+</body>
+</html>

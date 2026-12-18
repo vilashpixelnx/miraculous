@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!--
+Template Name: Astrology - Tarot Reading HTML5 Template (Version 6)
+Version: 1.0.0
+Author: PixelNX
+-->
+<html lang="en" class="is-loading">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a Reading — Arcana Tarot</title>
+    <meta name="description" content="Book a personal tarot reading by email, video or live call with a certified Arcana reader.">
+    <meta name="author" content="PixelNX">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/inner.css">
+    <script>
+        document.documentElement.classList.add("is-loading");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("is-loading");
+    </script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/split-type.min.js"></script>
+</head>
+
+<body class="body light">
+
+    <!-- SVG sprite: UI icons + 22 Major Arcana symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="logo" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+            <rect x="15" y="4" width="26" height="48" rx="5"/>
+            <path d="M28 15l2.8 9.2L40 27l-9.2 2.8L28 39l-2.8-9.2L16 27l9.2-2.8z" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="spin" viewBox="0 0 56 56">
+            <g fill="currentColor">
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity="1"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".3" transform="rotate(45 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".6" transform="rotate(90 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".2" transform="rotate(135 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".4" transform="rotate(180 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".5" transform="rotate(225 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".8" transform="rotate(270 28 28)"/>
+                <rect x="25" y="4" width="6" height="14" rx="3" opacity=".1" transform="rotate(315 28 28)"/>
+            </g>
+        </symbol>
+        <symbol id="spark" viewBox="0 0 32 32">
+            <g fill="currentColor">
+                <path d="M16 4C16.8 9.5 20.5 13.2 26 14C20.5 14.8 16.8 18.5 16 24C15.2 18.5 11.5 14.8 6 14C11.5 13.2 15.2 9.5 16 4Z"/>
+                <circle cx="25" cy="25" r="2.2"/>
+                <circle cx="7" cy="7" r="1.6"/>
+            </g>
+        </symbol>
+        <symbol id="crescent" viewBox="0 0 32 32">
+            <path d="M19 4a13 13 0 1 0 0 24a10 10 0 1 1 0-24z" fill="currentColor"/>
+        </symbol>
+
+        <!-- card back -->
+        <symbol id="tc-back" viewBox="0 0 58 100" fill="none" stroke="currentColor" stroke-width=".8">
+            <rect x="4" y="4" width="50" height="92" rx="3"/>
+            <rect x="7" y="7" width="44" height="86" rx="2" opacity=".45"/>
+            <circle cx="29" cy="50" r="15"/>
+            <circle cx="29" cy="50" r="19" opacity=".45" stroke-dasharray="1 2"/>
+            <path d="M29 37l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="currentColor" stroke="none"/>
+            <path d="M29 15a6 6 0 1 0 0 11a4.6 4.6 0 1 1 0-11z" fill="currentColor" stroke="none"/>
+            <path d="M29 85a6 6 0 1 0 0-11a4.6 4.6 0 1 1 0 11z" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="46" cy="12" r="1" fill="currentColor"/>
+            <circle cx="12" cy="88" r="1" fill="currentColor"/><circle cx="46" cy="88" r="1" fill="currentColor"/>
+        </symbol>
+
+        <!-- 0 The Fool -->
+        <symbol id="a-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="44" cy="18" r="6"/><path d="M44 6v4M44 26v4M32 18h4M52 18h4"/>
+            <path d="M6 54h22l8-12 7 12h15"/><circle cx="21" cy="38" r="3"/><path d="M21 41v6M17 44h8"/>
+        </symbol>
+        <!-- I The Magician -->
+        <symbol id="a-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 20c-6-8-20-8-20 0s14 8 20 0 20-8 20 0-14 8-20 0z"/>
+            <path d="M32 32v20"/><circle cx="32" cy="32" r="2.2"/><path d="M14 54h36"/>
+        </symbol>
+        <!-- II The High Priestess -->
+        <symbol id="a-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10h12M14 10v44M22 10v44M12 54h12M40 10h12M42 10v44M50 10v44M40 54h12"/>
+            <path d="M35 24.5a8 8 0 1 0 0 15a6 6 0 1 1 0-15z"/>
+        </symbol>
+        <!-- III The Empress -->
+        <symbol id="a-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="28" r="10"/><path d="M32 38v18M25 48h14"/>
+            <circle cx="20" cy="11" r="1.6" fill="currentColor"/><circle cx="32" cy="7" r="1.6" fill="currentColor"/><circle cx="44" cy="11" r="1.6" fill="currentColor"/>
+        </symbol>
+        <!-- IV The Emperor -->
+        <symbol id="a-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 22l7 10 11-14 11 14 7-10v20H14z"/><circle cx="32" cy="12" r="2"/>
+            <path d="M10 52h44M18 42v10M46 42v10"/>
+        </symbol>
+        <!-- V The Hierophant -->
+        <symbol id="a-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8v46M25 16h14M21 24h22M17 32h30M22 54h20"/>
+        </symbol>
+        <!-- VI The Lovers -->
+        <symbol id="a-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="25" cy="36" r="12"/><circle cx="39" cy="36" r="12"/>
+            <path d="M32 8l1.6 4.4L38 14l-4.4 1.6L32 20l-1.6-4.4L26 14l4.4-1.6z"/>
+        </symbol>
+        <!-- VII The Chariot -->
+        <symbol id="a-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 26h36l-4 16H18z"/><circle cx="22" cy="48" r="6"/><circle cx="42" cy="48" r="6"/>
+            <path d="M32 6l2 5 5 .6-4 3.2 1.4 5-4.4-2.8-4.4 2.8 1.4-5-4-3.2 5-.6z"/>
+        </symbol>
+        <!-- VIII Strength -->
+        <symbol id="a-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 12c-3-4-10-4-10 0s7 4 10 0 10-4 10 0-7 4-10 0z"/>
+            <path d="M32 56c-9 0-14-6-14-13 0-9 9-11 10-21 5 4 6 10 4 14 3-1 5-3 6-6 5 5 8 9 8 13 0 7-5 13-14 13z"/>
+        </symbol>
+        <!-- IX The Hermit -->
+        <symbol id="a-9" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8v48"/><path d="M28 24h14v18H28zM30 24v-4h10v4M35 14v6M26 42h18"/>
+            <path d="M35 28l1.2 3.6 3.6 1.2-3.6 1.2L35 37.6l-1.2-3.6-3.6-1.2 3.6-1.2z"/>
+        </symbol>
+        <!-- X Wheel of Fortune -->
+        <symbol id="a-10" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="6"/>
+            <path d="M32 12v14M32 38v14M12 32h14M38 32h14M18 18l10 10M36 36l10 10M46 18L36 28M28 36L18 46"/>
+        </symbol>
+        <!-- XI Justice -->
+        <symbol id="a-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10v44M22 54h20M14 18h36"/><path d="M14 18L8 32M14 18l6 14M50 18l-6 14M50 18l6 14"/>
+            <path d="M7 32a7 4 0 0 0 14 0zM43 32a7 4 0 0 0 14 0z"/>
+        </symbol>
+        <!-- XII The Hanged Man -->
+        <symbol id="a-12" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 8h44M32 8v6"/><path d="M18 14h28L32 38z"/><path d="M32 38v16M24 46h16"/>
+        </symbol>
+        <!-- XIII Death -->
+        <symbol id="a-13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="28" r="4"/><circle cx="32" cy="19" r="7"/><circle cx="40.6" cy="25.2" r="7"/><circle cx="37.3" cy="35.3" r="7"/><circle cx="26.7" cy="35.3" r="7"/><circle cx="23.4" cy="25.2" r="7"/>
+            <path d="M32 42v16M32 52l6-4"/>
+        </symbol>
+        <!-- XIV Temperance -->
+        <symbol id="a-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 6l6 10H26z"/><path d="M10 24h14l-2 9a5 5 0 0 1-10 0z"/><path d="M40 38h14l-2 9a5 5 0 0 1-10 0z"/>
+            <path d="M20 38c6 8 14 4 20 0"/>
+        </symbol>
+        <!-- XV The Devil -->
+        <symbol id="a-15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 10c2 9 8 14 16 14s14-5 16-14"/>
+            <rect x="12" y="34" width="18" height="12" rx="6"/><rect x="34" y="34" width="18" height="12" rx="6"/><path d="M24 40h16"/>
+        </symbol>
+        <!-- XVI The Tower -->
+        <symbol id="a-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 58V24h18v34M20 24h22M22 18h4v6M30 18h4v6M38 18h4v6"/><path d="M29 36h4v7h-4z"/>
+            <path d="M52 4l-8 12h6l-7 12"/>
+        </symbol>
+        <!-- XVII The Star -->
+        <symbol id="a-17" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+            <path d="M13 42l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM51 40l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+            <path d="M8 56c6-3 10 3 16 0s10 3 16 0 10 3 16 0"/>
+        </symbol>
+        <!-- XVIII The Moon -->
+        <symbol id="a-18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 10a18 18 0 1 0 0 32a14.4 14.4 0 1 1 0-32z"/>
+            <path d="M12 54h40M20 58h24"/><circle cx="50" cy="16" r="1.4" fill="currentColor"/><circle cx="46" cy="30" r="1" fill="currentColor"/>
+        </symbol>
+        <!-- XIX The Sun -->
+        <symbol id="a-19" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="10"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6"/>
+        </symbol>
+        <!-- XX Judgement -->
+        <symbol id="a-20" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 38l24-20 4 4-20 24z"/><path d="M38 18l6-10 12 12-10 6"/>
+            <path d="M10 56h44M18 56v-5h8v5M38 56v-5h8v5"/>
+        </symbol>
+        <!-- XXI The World -->
+        <symbol id="a-21" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="32" cy="32" rx="13" ry="21"/><ellipse cx="32" cy="32" rx="9" ry="17" stroke-dasharray="2 3"/>
+            <circle cx="10" cy="10" r="3"/><circle cx="54" cy="10" r="3"/><circle cx="10" cy="54" r="3"/><circle cx="54" cy="54" r="3"/>
+        </symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__left">
+            <a class="header__logo" href="index.html" aria-label="Arcana home">
+                <svg><use href="#logo"/></svg>
+                <span>Arcana</span>
+            </a>
+        </div>
+        <div class="header__main">
+            <button class="menu-btn" type="button" aria-label="Open menu">
+                <span class="menu-btn__icon"><i></i><i></i></span>
+                <span class="menu-btn__label u-btn">Menu</span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between day and night">
+                <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg>
+                <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></svg>
+            </button>
+            <div class="prc-pill"><span id="progress" class="u-btn">100%</span></div>
+        </div>
+        <div class="header__right">
+            <a class="signin is-header-btn" href="#" aria-label="Sign in">
+                <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14.2c0-3 2.7-4.7 6-4.7s6 1.7 6 4.7z"/></svg>
+            </a>
+            <a class="btn-pill is-header-btn u-btn" href="booking.html" hover-stagger-wrap><div hover-stagger>Book a reading</div></a>
+        </div>
+    </header>
+
+    <!-- Menu -->
+    <section class="menu">
+        <div class="menu__wrap-main">
+            <nav class="menu__wrap" aria-label="Site menu">
+                <div class="menu__item">
+                    <div class="u-small-text-1 u-fonts-50">Menu</div>
+                    <div class="menu__links u-title-3">
+                        <a href="index.html#daily" hover-stagger>Card of the day</a>
+                        <a href="cards.html" hover-stagger>Card meanings</a>
+                        <a href="reading.html" hover-stagger>Free reading</a>
+                        <a href="index.html#readings" hover-stagger>Readings</a>
+                    </div>
+                </div>
+                <div class="menu__item is-lined">
+                    <div class="u-small-text-1 u-fonts-50">Explore</div>
+                    <div class="menu__links u-title-2">
+                        <a href="about.html" hover-stagger>About us</a>
+                        <a href="shop.html" hover-stagger>Shop decks</a>
+                        <a href="blog.html" hover-stagger>Journal</a>
+                        <a href="contact.html" hover-stagger>Contact</a>
+                    </div>
+                </div>
+                <div class="menu__item is-last">
+                    <div class="u-small-text-1 u-fonts-50">Social media</div>
+                    <div class="menu__row u-title-2">
+                        <a href="#" hover-stagger>Instagram</a>
+                        <a href="#" hover-stagger>TikTok</a>
+                        <a href="#" hover-stagger>Youtube</a>
+                    </div>
+                </div>
+                <div class="menu__item is-auth">
+                    <a class="btn-pill u-btn" href="booking.html" hover-stagger-wrap><div hover-stagger>Book a reading</div></a>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <main class="page">
+
+        <!-- Page hero -->
+        <section class="ph">
+            <div class="ph__l">
+                <div class="ph__crumb u-small-text-2"><a href="index.html">Home</a><i>/</i><span>Book a reading</span></div>
+                <h1 class="ph__h" data-hero-text>Book a reading<br>with a <span class="it">real</span> reader.</h1>
+                <p class="ph__p u-body-2 u-fonts-64">Four short steps. Free rescheduling up to 12 hours before, and a full refund if a reading doesn&rsquo;t feel right.</p>
+            </div>
+            <div class="ph__fan" aria-hidden="true"><div class="tc" data-tc="6"></div><div class="tc" data-tc="10"></div><div class="tc" data-tc="19"></div></div>
+        </section>
+
+        <!-- Booking -->
+        <section class="bk" data-booking>
+            <form class="bk__form" action="#" novalidate>
+                <fieldset class="bk__step">
+                    <legend><span class="it">01</span>Choose your reading</legend>
+                    <div class="bk__opts is-3">
+                        <label class="opt">
+                            <input type="radio" name="plan" value="single" data-price="19" data-label="Single card" data-format="Email &middot; 24h">
+                            <span class="opt__in">
+                                <span class="opt__art"><span class="tc" data-tc="back"></span></span>
+                                <b>Single card</b><small>Email &middot; 24h</small><em class="it">$19</em>
+                            </span>
+                        </label>
+                        <label class="opt">
+                            <input type="radio" name="plan" value="three" data-price="49" data-label="Three-card spread" data-format="Video &middot; 48h" checked>
+                            <span class="opt__in">
+                                <span class="opt__art three"><span class="tc" data-tc="back"></span><span class="tc" data-tc="17"></span><span class="tc" data-tc="back"></span></span>
+                                <b>Three-card spread</b><small>Video &middot; 48h</small><em class="it">$49</em>
+                            </span>
+                        </label>
+                        <label class="opt">
+                            <input type="radio" name="plan" value="celtic" data-price="99" data-label="Celtic Cross live" data-format="Live call &middot; 45 min">
+                            <span class="opt__in">
+                                <span class="opt__art cross"><span class="tc" data-tc="back"></span><span class="tc" data-tc="back"></span></span>
+                                <b>Celtic Cross live</b><small>Live &middot; 45 min</small><em class="it">$99</em>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="bk__step">
+                    <legend><span class="it">02</span>Choose a reader</legend>
+                    <div class="bk__opts is-2">
+                        <label class="opt is-row">
+                            <input type="radio" name="reader" value="mira" data-label="Mira Solenne" checked>
+                            <span class="opt__in"><span class="av g1"><img src="assets/images/readers/mira.webp" alt=""></span><span class="opt__txt"><b>Mira Solenne</b><small>Tarot &amp; lunar cycles</small></span><span class="opt__rate">&#9733; 4.9</span></span>
+                        </label>
+                        <label class="opt is-row">
+                            <input type="radio" name="reader" value="theo" data-label="Theo Vance">
+                            <span class="opt__in"><span class="av g2"><img src="assets/images/readers/theo.webp" alt=""></span><span class="opt__txt"><b>Theo Vance</b><small>Career &amp; life direction</small></span><span class="opt__rate">&#9733; 4.8</span></span>
+                        </label>
+                        <label class="opt is-row">
+                            <input type="radio" name="reader" value="ana" data-label="Ana Lucero">
+                            <span class="opt__in"><span class="av g3"><img src="assets/images/readers/ana.webp" alt=""></span><span class="opt__txt"><b>Ana Lucero</b><small>Love &amp; relationships</small></span><span class="opt__rate">&#9733; 5.0</span></span>
+                        </label>
+                        <label class="opt is-row">
+                            <input type="radio" name="reader" value="june" data-label="June Okafor">
+                            <span class="opt__in"><span class="av g4"><img src="assets/images/readers/june.webp" alt=""></span><span class="opt__txt"><b>June Okafor</b><small>Healing &amp; shadow work</small></span><span class="opt__rate">&#9733; 4.9</span></span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="bk__step">
+                    <legend><span class="it">03</span>Pick a day &amp; time</legend>
+                    <div class="bk__days" role="radiogroup" aria-label="Day" data-bk-days></div>
+                    <div class="bk__times" role="radiogroup" aria-label="Time" data-bk-times>
+                        <button class="chip" type="button" data-t="10:00 am">10:00 am</button>
+                        <button class="chip" type="button" data-t="11:30 am">11:30 am</button>
+                        <button class="chip" type="button" data-t="1:00 pm" disabled>1:00 pm</button>
+                        <button class="chip" type="button" data-t="3:30 pm">3:30 pm</button>
+                        <button class="chip" type="button" data-t="5:00 pm">5:00 pm</button>
+                        <button class="chip" type="button" data-t="6:30 pm" disabled>6:30 pm</button>
+                        <button class="chip" type="button" data-t="8:00 pm">8:00 pm</button>
+                        <button class="chip" type="button" data-t="9:30 pm">9:30 pm</button>
+                    </div>
+                    <p class="bk__tz u-fonts-50">Times shown in your local time zone.</p>
+                </fieldset>
+
+                <fieldset class="bk__step">
+                    <legend><span class="it">04</span>Your details</legend>
+                    <div class="bk__row">
+                        <div class="field"><label for="bk-name">Your name</label><input class="input" id="bk-name" type="text" placeholder="First name is fine" required></div>
+                        <div class="field"><label for="bk-mail">Email</label><input class="input" id="bk-mail" type="email" placeholder="you@example.com" required></div>
+                    </div>
+                    <div class="field"><label for="bk-q">Your question <span class="u-fonts-50">(optional)</span></label><textarea class="input" id="bk-q" rows="4" placeholder="A sentence or two is plenty. Your reader will see this before the session."></textarea></div>
+                    <label class="check"><input type="checkbox" checked><i></i>Send me the weekly card every Sunday</label>
+                </fieldset>
+            </form>
+
+            <aside class="bk__sum" data-bk-sum>
+                <div class="bk__sum-in">
+                    <div class="u-tag bk__lbl">Your booking</div>
+                    <dl class="bk__lines">
+                        <div><dt>Reading</dt><dd data-s="plan">Three-card spread</dd></div>
+                        <div><dt>Format</dt><dd data-s="format">Video &middot; 48h</dd></div>
+                        <div><dt>Reader</dt><dd data-s="reader">Mira Solenne</dd></div>
+                        <div><dt>Day</dt><dd data-s="day">Choose a day</dd></div>
+                        <div><dt>Time</dt><dd data-s="time">Choose a time</dd></div>
+                    </dl>
+                    <div class="bk__total"><span>Total</span><b class="it" data-s="price">$49</b></div>
+                    <button class="bk__go" type="button" data-bk-go>Confirm booking</button>
+                    <p class="bk__msg" data-bk-msg>Free rescheduling up to 12 hours before.</p>
+                </div>
+                <div class="bk__done" hidden>
+                    <svg aria-hidden="true"><use href="#spark"/></svg>
+                    <h3 class="it">You&rsquo;re booked.</h3>
+                    <p data-bk-done>We&rsquo;ve sent the details to your inbox.</p>
+                    <a class="btn-pill u-btn" href="index.html">Back to home</a>
+                </div>
+            </aside>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot__sky" aria-hidden="true"></div>
+        <div class="foot__cta">
+            <div class="u-tag foot__tag">Tonight&rsquo;s sky is open</div>
+            <h2 class="foot__h" data-flash>Ask your <span class="it">question</span><br>before you sleep.</h2>
+            <a class="btn-pill u-btn" href="index.html#daily" hover-stagger-wrap><div hover-stagger>Draw today&rsquo;s card</div></a>
+        </div>
+        <div class="foot__cols">
+            <div class="foot__brand">
+                <a class="header__logo" href="index.html" aria-label="Arcana home"><svg><use href="#logo"/></svg><span>Arcana</span></a>
+                <p>A modern tarot studio for quiet questions<br>and honest answers.</p>
+            </div>
+            <div class="foot__col">
+                <div class="u-small-text-1 foot__lbl">Explore</div>
+                <a href="index.html#daily">Card of the day</a>
+                <a href="cards.html">Card meanings</a>
+                <a href="reading.html">Free reading</a>
+                <a href="booking.html">Book a reading</a>
+            </div>
+            <div class="foot__col">
+                <div class="u-small-text-1 foot__lbl">Studio</div>
+                <a href="about.html">About us</a>
+                <a href="blog.html">Journal</a>
+                <a href="shop.html">Shop decks</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <form class="foot__news" action="#" onsubmit="return false">
+                <div class="u-small-text-1 foot__lbl">Weekly tarot forecast</div>
+                <p>One card for the week, every Sunday.</p>
+                <div class="foot__field">
+                    <input type="email" placeholder="Your email" aria-label="Your email" required>
+                    <button type="submit" aria-label="Subscribe">&rarr;</button>
+                </div>
+            </form>
+        </div>
+        <div class="foot__bottom u-small-text-2">
+            <span>&copy;<span data-current-year>2026</span> Arcana. All rights reserved.</span>
+            <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+            <span>For reflection &amp; entertainment</span>
+        </div>
+    </footer>
+
+    <script src="assets/js/tarot.js"></script>
+    <script src="assets/js/inner.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

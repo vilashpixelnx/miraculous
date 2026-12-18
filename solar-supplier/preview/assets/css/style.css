@@ -337,7 +337,7 @@ p{
 /*-------------- Banner section css End ----------*/
 /*-------------- Resp-feature section css start ----------*/
 .ss-resrfeat-section{
-  padding: 97px 0 80px;
+  padding: 40px 0 80px;
 }
 .ss-respfeat-box{
   text-align: center;
@@ -395,7 +395,7 @@ p{
 }
 /*-------------- Home-page section css start ----------*/
 .ss-bgcover.ss-demo-section {
-  padding: 18px 0 14px;
+  padding: 100px 0 0;
 }
 .ss-heading-sec {
   text-align: center;
@@ -859,7 +859,7 @@ p{
 /*-------------- support section css end ----------*/
 /*-------------- Footer section css start ----------*/
 .ss-footer-section{
-  background-image: url('../images/footer-bg.png');
+  background-image: url('../images/footer-bg.webp');
   padding: 116px 0 150px;
   position: relative;
 }

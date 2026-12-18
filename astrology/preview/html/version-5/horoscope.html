@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Horoscope — Astrology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  	<link rel="shortcut icon" type="image/ico" href="assets/images/favicon.png" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+      <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+        <li><a href="horoscope.html" style="color:var(--gold)">Horoscope</a></li>
+        <li><a href="kundli.html">Kundli</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="compatibility.html">Compatibility</a></li>
+        <li><a href="blog.html" >Blog</a></li>
+        <li><a href="booking.html">Consult</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book a Reading</a>
+      <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative;z-index:1">
+    <div class="container">
+      <p class="section-label" style="justify-content:center;margin-bottom:16px">Daily Cosmic Guide</p>
+      <h1 class="section-heading" style="font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:16px">
+        Today's <span class="gradient-text">Horoscope</span>
+      </h1>
+      <p class="section-subheading" style="text-align:center">What do the stars hold for all twelve signs today?</p>
+    </div>
+  </div>
+
+  <section class="section" style="position:relative;z-index:1">
+    <div class="container">
+
+      <!-- Filter -->
+      <div class="sign-filter">
+        <button class="sign-filter-btn active" data-sign="all">All Signs</button>
+        <button class="sign-filter-btn" data-sign="fire">🔥 Fire</button>
+        <button class="sign-filter-btn" data-sign="earth">🌱 Earth</button>
+        <button class="sign-filter-btn" data-sign="air">💨 Air</button>
+        <button class="sign-filter-btn" data-sign="water">💧 Water</button>
+      </div>
+
+      <!-- Aries -->
+      <div class="full-horo-card glass-card reveal" data-element="fire">
+        <div class="full-horo-header">
+          <div class="big-emoji">♈</div>
+          <div class="horo-title-group">
+            <h3>Aries</h3>
+            <div class="sign-dates-small">Mar 21 – Apr 19 · Ruled by Mars</div>
+            <span class="element-badge fire">Fire Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Today Mars, your ruling planet, forms a powerful trine with Jupiter, igniting your ambition and creative drive. A bold idea you've been nurturing is ready to be voiced — the universe is listening. In relationships, your directness will be refreshing rather than abrasive. Financially, an unexpected opportunity may arise before evening. Trust your instincts; they are cosmically sharpened today.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">92%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">88%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">76%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="92%"></div></div><span class="horo-ebar-val">92</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="78%"></div></div><span class="horo-ebar-val">78</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 7</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Crimson Red</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Ruby</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 3–5 PM</div>
+        </div>
+      </div>
+
+      <!-- Taurus -->
+      <div class="full-horo-card glass-card reveal" data-element="earth">
+        <div class="full-horo-header">
+          <div class="big-emoji">♉</div>
+          <div class="horo-title-group">
+            <h3>Taurus</h3>
+            <div class="sign-dates-small">Apr 20 – May 20 · Ruled by Venus</div>
+            <span class="element-badge earth">Earth Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Venus graces your financial sector with golden light today. A long-term investment or creative project begins to bear fruit — your patience is finally being rewarded by the cosmos. In love, slow down and allow genuine connection to deepen organically. The universe rewards your steadfastness now. A conversation with a trusted mentor could unlock a path you hadn't previously considered.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">78%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">94%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">82%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="74%"></div></div><span class="horo-ebar-val">74</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="88%"></div></div><span class="horo-ebar-val">88</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 6</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Forest Green</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Emerald</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 10 AM–12 PM</div>
+        </div>
+      </div>
+
+      <!-- Gemini -->
+      <div class="full-horo-card glass-card reveal" data-element="air">
+        <div class="full-horo-header">
+          <div class="big-emoji">♊</div>
+          <div class="horo-title-group">
+            <h3>Gemini</h3>
+            <div class="sign-dates-small">May 21 – Jun 20 · Ruled by Mercury</div>
+            <span class="element-badge air">Air Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Mercury's swift transit ignites your already razor-sharp mind today. Ideas flow like quicksilver — write them down before they escape. A conversation you've been avoiding becomes not just necessary but transformative. Your natural wit opens doors that diligence alone cannot. In love, someone unexpected captures your imagination deeply. Remain open to connections that defy your usual type.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">85%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">91%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">70%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="86%"></div></div><span class="horo-ebar-val">86</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="80%"></div></div><span class="horo-ebar-val">80</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 5</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Bright Yellow</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Citrine</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 8–10 AM</div>
+        </div>
+      </div>
+
+      <!-- Cancer -->
+      <div class="full-horo-card glass-card reveal" data-element="water">
+        <div class="full-horo-header">
+          <div class="big-emoji">♋</div>
+          <div class="horo-title-group">
+            <h3>Cancer</h3>
+            <div class="sign-dates-small">Jun 21 – Jul 22 · Ruled by Moon</div>
+            <span class="element-badge water">Water Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">The full moon in your sign amplifies every emotion you carry today, turning them into your greatest superpower. What you feel deeply, you can now heal or transmit as medicine to others. A creative project reaches an emotional peak. In relationships, allow yourself to be seen in your full vulnerability — this is not weakness but divine strength. Home and family bring unexpected joy.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">95%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">68%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">85%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="72%"></div></div><span class="horo-ebar-val">72</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="90%"></div></div><span class="horo-ebar-val">90</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 2</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Pearl White</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Moonstone</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 7–9 PM</div>
+        </div>
+      </div>
+
+      <!-- Leo -->
+      <div class="full-horo-card glass-card reveal" data-element="fire">
+        <div class="full-horo-header">
+          <div class="big-emoji">♌</div>
+          <div class="horo-title-group">
+            <h3>Leo</h3>
+            <div class="sign-dates-small">Jul 23 – Aug 22 · Ruled by Sun</div>
+            <span class="element-badge fire">Fire Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">The Sun, your cosmic ruler, blazes in a magnificent position today. You radiate charisma and magnetic warmth that draws admirers and opportunities alike. Leadership roles suit you perfectly right now — step forward without hesitation. A creative endeavour receives recognition from someone who truly matters. In love, your generous heart creates lasting impressions. Shine without apology.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">88%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">96%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">90%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="95%"></div></div><span class="horo-ebar-val">95</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="88%"></div></div><span class="horo-ebar-val">88</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 1</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Royal Gold</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Sunstone</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 12–2 PM</div>
+        </div>
+      </div>
+
+      <!-- Virgo -->
+      <div class="full-horo-card glass-card reveal" data-element="earth">
+        <div class="full-horo-header">
+          <div class="big-emoji">♍</div>
+          <div class="horo-title-group">
+            <h3>Virgo</h3>
+            <div class="sign-dates-small">Aug 23 – Sep 22 · Ruled by Mercury</div>
+            <span class="element-badge earth">Earth Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Your meticulous nature uncovers an error others have completely overlooked, making you invaluable today. Mercury sharpens your already exceptional analytical powers — use them to solve a lingering problem. In relationships, small acts of thoughtful devotion speak louder than grand gestures ever could. A health routine deserves attention and perhaps a meaningful adjustment today.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">72%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">97%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">88%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="80%"></div></div><span class="horo-ebar-val">80</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="74%"></div></div><span class="horo-ebar-val">74</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 5</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Navy Blue</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Sapphire</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 9–11 AM</div>
+        </div>
+      </div>
+
+      <!-- Libra -->
+      <div class="full-horo-card glass-card reveal" data-element="air">
+        <div class="full-horo-header">
+          <div class="big-emoji">♎</div>
+          <div class="horo-title-group">
+            <h3>Libra</h3>
+            <div class="sign-dates-small">Sep 23 – Oct 22 · Ruled by Venus</div>
+            <span class="element-badge air">Air Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Venus graces your partnerships with exceptional harmony today. A negotiation or difficult conversation finds the perfect resolution through your natural diplomacy. Aesthetics and beauty surround you — allow yourself to indulge in what delights your senses. In love, mutual respect deepens into something truly beautiful and lasting. An artistic or collaborative project gains important momentum.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">90%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">82%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">78%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="78%"></div></div><span class="horo-ebar-val">78</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="84%"></div></div><span class="horo-ebar-val">84</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 6</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Rose Pink</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Rose Quartz</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 4–6 PM</div>
+        </div>
+      </div>
+
+      <!-- Scorpio -->
+      <div class="full-horo-card glass-card reveal" data-element="water">
+        <div class="full-horo-header">
+          <div class="big-emoji">♏</div>
+          <div class="horo-title-group">
+            <h3>Scorpio</h3>
+            <div class="sign-dates-small">Oct 23 – Nov 21 · Ruled by Pluto</div>
+            <span class="element-badge water">Water Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Pluto activates your deepest instincts today, gifting you with an almost supernatural perception. You see through illusion with crystalline clarity — trust this gift completely. A hidden truth reveals itself, changing your understanding of a significant situation. In relationships, intensity is your greatest gift right now; don't suppress it. Financial transformation is building powerfully beneath the surface.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">90%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">86%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">74%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="88%"></div></div><span class="horo-ebar-val">88</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="82%"></div></div><span class="horo-ebar-val">82</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 9</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Deep Crimson</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Obsidian</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 9–11 PM</div>
+        </div>
+      </div>
+
+      <!-- Sagittarius -->
+      <div class="full-horo-card glass-card reveal" data-element="fire">
+        <div class="full-horo-header">
+          <div class="big-emoji">♐</div>
+          <div class="horo-title-group">
+            <h3>Sagittarius</h3>
+            <div class="sign-dates-small">Nov 22 – Dec 21 · Ruled by Jupiter</div>
+            <span class="element-badge fire">Fire Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Jupiter expands every possibility before you today with extraordinary generosity. A philosophical conversation opens a door to entirely new perspectives you hadn't imagined. Travel, education, or cultural expansion calls strongly to your wandering spirit. In love, your infectious optimism draws someone special into your orbit. An opportunity that seems too good should be pursued anyway — it's genuinely real.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">82%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">88%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">93%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="94%"></div></div><span class="horo-ebar-val">94</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="92%"></div></div><span class="horo-ebar-val">92</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 3</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Royal Purple</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Turquoise</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 2–4 PM</div>
+        </div>
+      </div>
+
+      <!-- Capricorn -->
+      <div class="full-horo-card glass-card reveal" data-element="earth">
+        <div class="full-horo-header">
+          <div class="big-emoji">♑</div>
+          <div class="horo-title-group">
+            <h3>Capricorn</h3>
+            <div class="sign-dates-small">Dec 22 – Jan 19 · Ruled by Saturn</div>
+            <span class="element-badge earth">Earth Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Saturn rewards your extraordinary discipline today with concrete, measurable results. A professional milestone arrives exactly as you planned. Your reputation for reliability attracts a valuable new alliance or partnership. In love, commitment and loyalty are being noticed and deeply appreciated. A financial decision made with careful deliberation will yield excellent returns in the months ahead.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">68%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">96%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">80%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="82%"></div></div><span class="horo-ebar-val">82</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="76%"></div></div><span class="horo-ebar-val">76</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 8</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Charcoal Black</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Garnet</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 6–8 AM</div>
+        </div>
+      </div>
+
+      <!-- Aquarius -->
+      <div class="full-horo-card glass-card reveal" data-element="air">
+        <div class="full-horo-header">
+          <div class="big-emoji">♒</div>
+          <div class="horo-title-group">
+            <h3>Aquarius</h3>
+            <div class="sign-dates-small">Jan 20 – Feb 18 · Ruled by Uranus</div>
+            <span class="element-badge air">Air Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Uranus sparks a revolutionary breakthrough in your thinking today. An unconventional solution you've been quietly developing gets its moment of recognition. Humanitarian efforts you've poured your heart into receive meaningful support. In love, someone is captivated by your uniquely brilliant mind and authentic vision. A technology or innovation project takes an exciting and unexpected leap forward.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">76%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">92%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">84%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="86%"></div></div><span class="horo-ebar-val">86</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="80%"></div></div><span class="horo-ebar-val">80</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 11</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Electric Blue</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Amethyst</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 11 PM–1 AM</div>
+        </div>
+      </div>
+
+      <!-- Pisces -->
+      <div class="full-horo-card glass-card reveal" data-element="water">
+        <div class="full-horo-header">
+          <div class="big-emoji">♓</div>
+          <div class="horo-title-group">
+            <h3>Pisces</h3>
+            <div class="sign-dates-small">Feb 19 – Mar 20 · Ruled by Neptune</div>
+            <span class="element-badge water">Water Sign</span>
+          </div>
+        </div>
+        <p class="horo-body">Neptune, your mystical ruler, opens a portal to your deepest creative and spiritual self today. A dream or vision from last night carries a profound message worth decoding with care. Your empathy reaches extraordinary heights — use it to heal someone who cannot heal themselves. In love, a soul-deep connection is either being forged or powerfully deepened. Trust the invisible threads.</p>
+        <div class="horo-stats-row">
+          <div class="horo-stat"><div class="stat-val">87%</div><div class="stat-key">Love</div></div>
+          <div class="horo-stat"><div class="stat-val">74%</div><div class="stat-key">Career</div></div>
+          <div class="horo-stat"><div class="stat-val">90%</div><div class="stat-key">Wellness</div></div>
+        </div>
+        <div class="horo-energy-bars">
+          <div class="horo-ebar"><span class="horo-ebar-label">Energy</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="70%"></div></div><span class="horo-ebar-val">70</span></div>
+          <div class="horo-ebar"><span class="horo-ebar-label">Luck</span><div class="horo-ebar-track"><div class="horo-ebar-fill" data-w="92%"></div></div><span class="horo-ebar-val">92</span></div>
+        </div>
+        <div class="lucky-row">
+          <div class="lucky-item">🔢 <strong>Lucky Number:</strong> 7</div>
+          <div class="lucky-item">🎨 <strong>Lucky Color:</strong> Sea Blue</div>
+          <div class="lucky-item">💎 <strong>Power Stone:</strong> Aquamarine</div>
+          <div class="lucky-item">⏰ <strong>Peak Hour:</strong> 5–7 AM</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px">
+        <a href="booking.html" class="btn btn-gold">✦ Get Your Personal Reading</a>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="assets/images/logo1.svg" alt=""></a>
+          <p>Where ancient cosmic wisdom meets modern spiritual discovery. Let the stars illuminate your path.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="horoscope.html">Daily Horoscope</a></li>
+            <li><a href="kundli.html">Birth Chart</a></li>
+            <li><a href="tarot.html">Tarot Reading</a></li>
+            <li><a href="compatibility.html">Compatibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="booking.html">Personal Reading</a></li>
+            <li><a href="#">Numerology</a></li>
+            <li><a href="#">Vastu Shastra</a></li>
+            <li><a href="#">Career Guidance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Astrology</a></li>
+            <li><a href="#">Our Astrologers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Astrology. All Right Reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

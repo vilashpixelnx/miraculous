@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Your quote | Solar Supplier</title>
+    <meta name="description" content="Review the equipment in your quote, see your estimated savings and send your request to Solar Supplier.">
+    <meta name="author" content="Kamlesh Yadav">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/hero.css">
+    <link rel="stylesheet" href="assets/css/inner.css">
+    <link rel="stylesheet" href="assets/css/sections.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body class="inner ip ip-solid">
+    <!-- ===== HEADER / NAVIGATION : START ===== -->
+<header class="bar">
+                <a class="logo" href="index.html" aria-label="Solar Supplier">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="color-mix(in srgb,#6d8f2a calc((1 - var(--k))*100%),#d8ee8e)" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg>
+                    Solar Supplier
+                </a>
+                <ul class="links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="trade.html">For Business</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li class="only-m"><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="side"><a href="contact.html">Contact</a><a class="qbag" href="quote.html" aria-label="Your quote, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><i class="qn">0</i></a><a class="cta" href="contact.html"><span class="l">Get an Instant Quote</span><span class="s">Get a Quote</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
+            </header>
+    <!-- ===== HEADER / NAVIGATION : END ===== -->
+    <!-- ===== QUOTE SUMMARY + FORM : START ===== -->
+    <section class="qr" id="quotePage">
+        <div class="pd-wrap">
+            <a class="qr-back" id="qrBack" href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a>
+            <div class="qr-head"><div class="ip-eyebrow" style="justify-content:center"><i></i>Your quote<i></i></div><h1>Review your <em>quote</em></h1>
+                <div class="qr-steps"><span><b>1</b>Choose equipment</span><i></i><span class="on"><b>2</b>Review and send</span><i></i><span><b>3</b>We reply in 24 hours</span></div></div>
+            <div class="qr-main" id="qrMain">
+                <div class="qr-grid">
+                    <div><div class="qr-list" id="qrList"></div><a class="qr-more" href="shop.html"><span>Add more equipment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                    <aside class="qr-side"><div class="qr-sum"><h2>Summary <span style="font-size:16px;font-weight:600;color:var(--ip-sub);font-family:'Instrument Sans',sans-serif" id="qrCount"></span></h2>
+                        <div class="qr-row"><span>Equipment</span><b id="qrSub">$0</b></div>
+                        <div class="qr-row"><span>Installation</span><b id="qrInst">Quoted after site visit</b></div>
+                        <div class="qr-row cr"><span>Est. 30% federal tax credit</span><b id="qrCredit">-$0</b></div>
+                        <div class="qr-row tot"><span>Estimated net cost</span><b id="qrNet">$0</b></div>
+                        <div class="qr-free"><p id="qrFreeT"></p><div class="qr-bar"><i id="qrBar"></i></div></div>
+                        <p class="qr-note">This is an estimate for the equipment only. Your final price is confirmed after a free site visit. Tax credit eligibility depends on your tax situation.</p></div></aside>
+                </div>
+                <form class="qr-form" id="qrForm" novalidate>
+                    <h2>Where should we send it?</h2><p>Tell us a little about you and your roof. A solar advisor will reply within 24 hours.</p>
+                    <div class="qr-fg">
+                        <label><span>Full name <i>*</i></span><input type="text" name="name" placeholder="Jane Smith" autocomplete="name" required></label>
+                        <label><span>Phone <i>*</i></span><input type="tel" name="phone" placeholder="(555) 010-0000" autocomplete="tel" required></label>
+                        <label><span>Email <i>*</i></span><input type="email" name="email" placeholder="jane@email.com" autocomplete="email" required></label>
+                        <label class="w2"><span>Installation address <i>*</i></span><input type="text" name="address" placeholder="Street, city, ZIP" autocomplete="street-address" required></label>
+                        <label><span>Roof type</span><select name="roof"><option value="">Not sure</option><option>Asphalt shingle</option><option>Tile</option><option>Metal</option><option>Flat</option><option>Ground mount</option></select></label>
+                        <label><span>Average monthly power bill</span><select name="bill"><option value="">Choose one</option><option>Under $100</option><option>$100 to $200</option><option>$200 to $350</option><option>Over $350</option></select></label>
+                        <label class="w3"><span>Notes</span><textarea name="notes" placeholder="Anything we should know, like shade, a battery you want, or an EV."></textarea></label>
+                    </div>
+                    <div class="qr-send"><button type="submit"><span>Request my quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p>No payment now. We never share your details.</p></div>
+                    <p class="qr-err" id="qrErr" role="alert"></p>
+                </form>
+            </div>
+            <div class="qr-empty" id="qrEmpty" hidden><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div><h2>Your quote is empty</h2><p>Pick the panels, inverter, battery or charger you like and they will show up here, ready to send.</p><div class="qr-acts"><a class="p" href="shop.html"><span>Browse the shop</span></a><a class="s" href="contact.html"><span>Talk to our team</span></a></div></div>
+            <div class="qr-done" id="qrDone" hidden><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thank you, <span id="qrName"></span>!</h2><p>Your quote request is in. A solar advisor will contact you within 24 hours to confirm details and book your free site visit.</p><span class="qr-ref">Reference <span id="qrRef"></span></span><div class="qr-snap" id="qrSnap"></div><div class="qr-acts"><button class="p" type="button" id="qrPrint"><span>Print or save as PDF</span></button><a class="s" href="shop.html"><span>Back to the shop</span></a></div></div>
+        </div>
+    </section>
+    <!-- ===== QUOTE SUMMARY + FORM : END ===== -->
+
+    <!-- ===== FREE QUOTE + FOOTER : START ===== -->
+    <section class="qt qt-foot" id="quote" aria-label="Get a free solar quote">
+        <svg class="qt-defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="qt-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+                <symbol id="qt-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.2-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14v4a2 2 0 0 1-2 2C9.8 19.6 4.4 14.2 4 7a2 2 0 0 1 1-3z"/></symbol>
+                <symbol id="qt-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+                <symbol id="qt-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+                <symbol id="qt-grid" viewBox="0 0 24 24"><path d="M4 6l2-3h12l2 3v9H4zM4 11h16M9 6l-1 9M15 6l1 9M12 15v5M8 21h8"/></symbol>
+                <symbol id="qt-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+                <symbol id="qt-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+                <symbol id="qt-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6z"/></symbol>
+                <symbol id="qt-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 10v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4M5 14v4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4"/></symbol>
+                <symbol id="qt-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+                <symbol id="qt-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.6"/></symbol>
+                <symbol id="qt-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+                <symbol id="qt-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/></symbol>
+                <symbol id="qt-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 3.5V11l6 3.5V5h4v16zM7 17h2M12 17h2"/></symbol>
+                <symbol id="qt-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M8 10v4M12 10v4"/></symbol>
+                <symbol id="qt-lf" viewBox="0 0 120 70"><path d="M2 66C0 30 32 4 116 2 118 40 86 68 2 66z"/><path d="M2 66C40 40 74 22 112 6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></symbol>
+                <linearGradient id="qtWaveS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bcef2c" stop-opacity=".15"/><stop offset=".35" stop-color="#bcef2c" stop-opacity=".95"/><stop offset=".75" stop-color="#d8ee8e" stop-opacity=".55"/><stop offset="1" stop-color="#bcef2c" stop-opacity=".9"/></linearGradient>
+            </defs>
+        </svg>
+        <div class="qt-footbg" aria-hidden="true"></div>
+        <img loading="lazy" decoding="async" class="qt-leafimg" src="https://dummyimage.com/500x195/" alt="Leaf decoration" width="500" height="195" draggable="false">
+
+        <div class="qt-stage">
+            <svg class="qt-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18V100H0Z"/><path class="line" d="M0 46C220 40 360 6 600 8S900 46 1160 40S1380 24 1440 18" fill="none" stroke="url(#qtWaveS)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
+            <div class="qt-house" aria-hidden="true"><img loading="lazy" decoding="async" src="https://dummyimage.com/800x372/" alt="Solar home" width="800" height="372" draggable="false"></div>
+
+            <div class="qt-copy">
+                <span class="qt-pill qt-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-bolt"/></svg>Solar Quote</span>
+                <h2 class="qt-h qt-rv">Get Your Free <span><em>Solar Quote</em> Today.</span></h2>
+                <p class="qt-p qt-rv">Tell us about your home or business and we’ll send a custom solar plan and savings estimate within 24 hours.</p>
+                <ul class="qt-perks qt-rv"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-coins"/></svg>Lower Bills</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Clean Energy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-shield"/></svg>Expert Support</li></ul>
+            </div>
+
+            <form class="qt-form qt-rv" id="qtForm" novalidate>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-user"/></svg><input type="text" name="name" placeholder="Full name" autocomplete="name" required aria-label="Full name"></label>
+                <label class="qt-f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required aria-label="Phone number"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" name="email" placeholder="Email address" autocomplete="email" required aria-label="Email address"></label>
+                <label class="qt-f qt-full"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-pin"/></svg><input type="text" name="location" placeholder="Your location" autocomplete="address-level2" aria-label="Your location"></label>
+                <label class="qt-f qt-full qt-sel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-grid"/></svg>
+                    <select name="interest" aria-label="I’m looking for" required><option value="" selected disabled>I’m looking for</option><option>Residential solar</option><option>Commercial solar</option><option>Industrial solar</option><option>Farm and agriculture solar</option><option>Battery and storage</option><option>EV charger</option></select>
+                    <svg class="qt-chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-chev"/></svg></label>
+                <button class="qt-btn qt-full" type="submit"><span>Request Free Solar Quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-arrow"/></svg></button>
+                <p class="qt-ok" id="qtOk" role="status" aria-live="polite"></p>
+            </form>
+
+            <!-- ===== FOOTER : START ===== -->
+            <footer class="qf">
+                <div class="qf-brand qt-rv">
+                    <a class="qf-logo" href="index.html" aria-label="Solar Supplier"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d8ee8e" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="20" r="7.2" fill="#d8ee8e" stroke="none"/><path d="M20 3.5v4.6M20 31.9v4.6M3.5 20h4.6M31.9 20h4.6M8.3 8.3l3.3 3.3M28.4 28.4l3.3 3.3M8.3 31.7l3.3-3.3M28.4 11.6l3.3-3.3"/></g></svg><span>Solar <b>Supplier</b></span></a>
+                    <p>Clean, reliable solar and battery systems that take your electricity bill to zero.</p>
+                    <div class="qf-soc">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8v3h2.4V21z" fill="currentColor"/></svg></a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/></svg></a>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6.1l-4.8-6.3L5.2 21h-3l7-8L2.3 3h6.2l4.3 5.7zM16.4 19h1.7L7.6 4.8H5.8z" fill="currentColor"/></svg></a>
+                    </div>
+                </div>
+                <i class="qf-div qf-d1"></i>
+                <nav class="qf-col qf-c1 qt-rv" aria-label="Company"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Our Cases</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <nav class="qf-col qf-c2 qt-rv" aria-label="Solutions"><h4>Solutions</h4><ul class="qf-ic">
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-home"/></svg>Residential Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-building"/></svg>Commercial Solar</a></li>
+                    <li><a href="trade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-factory"/></svg>Industrial Solar</a></li>
+                    <li><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-leaf"/></svg>Battery &amp; Storage</a></li></ul></nav>
+                <i class="qf-div qf-d2"></i>
+                <div class="qf-news qt-rv"><h4>Stay Updated</h4><p>Get solar tips, offers and updates.</p>
+                    <form class="qf-sub" id="qfSub" novalidate><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg><input type="email" placeholder="Enter your email" required aria-label="Your email"><button type="submit">Subscribe</button></form>
+                    <p class="qf-sok" id="qfOk" role="status" aria-live="polite"></p>
+                    <div class="qf-ct"><a href="tel:+15550102030"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-phone"/></svg>+1 (555) 010-2030</a><a href="mailto:hello@solarsupplier.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#qt-mail"/></svg>hello@solarsupplier.com</a></div>
+                </div>
+                <hr class="qf-hr">
+                <div class="qf-copy"><span>© 2026 Solar Supplier. All rights reserved.</span><span><a href="contact.html">Privacy Policy</a><i></i><a href="contact.html">Terms of Service</a></span></div>
+            </footer>
+            <!-- ===== FOOTER : END ===== -->
+        </div>
+    </section>
+    <!-- ===== FREE QUOTE + FOOTER : END ===== -->
+    <!-- ===== SCRIPTS ===== -->
+    <script src="assets/js/quote-store.js" defer></script>
+    <script src="assets/js/inner.js" defer></script>
+    <script src="assets/js/quotepage.js" defer></script>
+    <script src="assets/js/quote.js" defer></script>
+</body>
+
+</html>

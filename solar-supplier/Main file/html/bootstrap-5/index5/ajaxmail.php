@@ -17,8 +17,8 @@ if(isset($_POST) && !empty($_POST)){
 	}
 	
 	if($sendMessage != ''){
-		$fromEmail = 'support@templatebundle.com';
-		$toEmail = 'vikas.mukati@himanshusofttech.com';
+		$fromEmail = 'noreply@example.com';
+		$toEmail = 'your-email@example.com';
 		
 		$headers = "MIME-Version: 1.0" . "\r\n";
 		$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
