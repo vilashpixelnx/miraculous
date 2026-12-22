@@ -149,11 +149,12 @@ textarea.input{height:auto;padding:1rem 1.2rem;line-height:1.5;resize:vertical}
 .cs__nav small{font-size:.75rem;color:var(--fonts-50)}
 .cs__nav span{font-size:1.2rem;font-weight:500;transition:opacity .2s}
 .cs__nav a:hover span{opacity:.6}
-.rel{padding:6rem 2rem 8rem;border-top:1px solid var(--lines)}
+/* related cards: same content width as the home page sections */
+.rel{padding:6rem var(--gut) 8rem;border-top:1px solid var(--lines)}
 
 /* dark call-to-action panel */
 .ask{padding:0 0 2rem}
-.ask__panel{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6rem;padding:5rem 6rem;border-radius:3rem;background:var(--ink);color:var(--moon);overflow:hidden}
+.ask__panel{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6rem;padding:5rem 6rem;border-radius:0;background:var(--ink);color:var(--moon);overflow:hidden}
 .ask__panel::before{content:"";position:absolute;left:-8rem;bottom:-16rem;width:40rem;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#d9b46a33,transparent);pointer-events:none}
 .ask__cards{position:relative;display:flex;padding:0 2rem}
 .ask__cards .tc{flex:none;width:8rem;margin:0 -1.2rem;box-shadow:0 1.2rem 2.4rem #00000059}
@@ -332,7 +333,7 @@ textarea.input{height:auto;padding:1rem 1.2rem;line-height:1.5;resize:vertical}
 /* ---------- Shop ---------- */
 .store{padding:4rem 2rem 6rem}
 .store__count{font-size:.9rem}
-.store__grid{row-gap:3rem}
+.store__grid{grid-template-columns:repeat(5,1fr);row-gap:3rem}
 .prod[hidden]{display:none}
 button.prod__add{border:0}
 .art-deck.is-pocket{width:6.5rem}
@@ -372,10 +373,13 @@ button.prod__add{border:0}
 .bag__go:hover{background:var(--gold-2)}
 
 /* ---------- Journal ---------- */
-.blog{padding:4rem 2rem 8rem}
-.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:center;margin-bottom:5rem;text-decoration:none}
+.blog{padding:4rem var(--gut) 8rem}
+/* blog hero: keep the fanned cards clear of the right edge */
+.ph--blog .ph__fan{margin-right:3rem}
+/* featured post: beige panel, text left, square cover right (kept small so it stays sharp) */
+.feat{display:grid;grid-template-columns:1fr 30rem;gap:4rem;align-items:center;margin-bottom:5rem;padding:3.5rem 3.5rem 3.5rem 4.5rem;border-radius:2rem;background:var(--secondbg);text-decoration:none}
 .feat[hidden],.post[hidden]{display:none}
-.feat .post__cover{aspect-ratio:1.5/1}
+.feat .post__cover{order:2;aspect-ratio:1/1}
 .feat .post__cards .tc{width:9.5rem;margin:0 .6rem}
 .feat:hover .post__cards{transform:translateY(-.6rem) scale(1.04)}
 .feat__body{display:flex;flex-direction:column;align-items:flex-start;gap:1.3rem}
@@ -383,8 +387,7 @@ button.prod__add{border:0}
 .feat__t{font-size:3.4rem;line-height:1.04;font-weight:400;letter-spacing:-.1rem;transition:opacity .2s}
 .feat:hover .feat__t{opacity:.7}
 .feat__by{display:flex;align-items:center;gap:.9rem}
-.blog__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 1.25rem}
-.blog__grid .post__cover{aspect-ratio:1.25/1}
+.blog__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem 1.25rem}
 .post__cover.c4{background:linear-gradient(160deg,#f0dcc0,#e2c39c)}
 .post__cover.c5{background:linear-gradient(160deg,#d6e2db,#a9c2b6)}
 .post__cover.c6{background:linear-gradient(160deg,#3a2e52,#1d1729)}
@@ -396,7 +399,9 @@ button.prod__add{border:0}
 .ah__h{max-width:64rem;font-size:5.2rem;line-height:1;font-weight:400;letter-spacing:-.18rem}
 .ah__h .it{font-size:1.06em}
 .ah__meta{display:flex;align-items:center;gap:.9rem;text-align:left}
-.ah__cover{margin:0 2rem;height:34rem}
+/* cover sits at the top of the article column, 16:9 and below its native size so it stays sharp */
+.ah__cover{aspect-ratio:16/9;margin-bottom:3.5rem}
+.ah__cover .post__img{object-position:center 72%}
 .ah__sky{opacity:.5}
 .ah__cover .post__cards .tc{width:11rem;margin:0 1.2rem}
 .art{display:grid;grid-template-columns:1fr 42rem 1fr;gap:4rem;padding:6rem 2rem}
@@ -561,7 +566,8 @@ a.ct__big:hover{color:var(--flash-a)}
 .rp-mini em{display:block;margin-top:.5rem;font-style:normal;font-size:.8rem;color:var(--accent)}
 
 /* ---------- Product single (product.html) ---------- */
-.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:5rem;padding:9rem 2rem 6rem}
+/* product block stays narrower than the page: at most 1200px, centred */
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:5rem;padding:9rem max(2rem,calc((100% - 1200px) / 2)) 6rem}
 .pd__gallery{display:flex;flex-direction:column;gap:.9rem}
 .pd__main{position:relative;aspect-ratio:1;border-radius:2.4rem;overflow:hidden;background:var(--secondbg)}
 .pd__main img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--eo)}
@@ -571,6 +577,10 @@ a.ct__big:hover{color:var(--flash-a)}
 .pd__thumbs button.is-on,.pd__thumbs button:hover{border-color:var(--accent);opacity:1}
 .pd__thumbs img{width:100%;height:100%;object-fit:cover;transform:scale(1.6)}
 .pd__thumbs button:first-child img{transform:none}
+/* transparent cut-out product: tinted panel, whole product visible */
+.pd__main.is-cut,.pd__thumbs.is-cut button{background:var(--prod-glow)}
+.pd__main.is-cut img{object-fit:contain;padding:11%;filter:drop-shadow(0 1.6rem 1.6rem #221c3338)}
+.pd__thumbs.is-cut img{object-fit:contain;padding:8%}
 .pd__info{position:sticky;top:7rem;align-self:start}
 .pd__h{margin-top:.8rem;font-size:4.8rem;line-height:.98;font-weight:400;letter-spacing:-.16rem}
 .pd__rate{display:flex;align-items:center;gap:.6rem;margin-top:1rem;font-size:.9rem}
@@ -595,7 +605,12 @@ a.ct__big:hover{color:var(--flash-a)}
 .pd__acc .mod__n,.cr-cur__list .mod__n{color:var(--accent)}
 .pd__acc .mod__body p,.cr-cur__list .mod__body p{color:var(--fonts-64)}
 .cr-cur__list .mod__m{color:var(--fonts-50)}
-.pd-more{background:var(--secondbg)}
+.pd-info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding:0 max(2rem,calc((100% - 1200px) / 2)) 7rem}
+.pd-info__c{display:flex;flex-direction:column;gap:.7rem;padding:2rem;border-radius:1.6rem;background:var(--secondbg)}
+.pd-info__n{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.6rem;line-height:1;color:var(--accent)}
+.pd-info__c h3{font-size:1.2rem;font-weight:500}
+.pd-info__c p{font-size:.92rem;line-height:1.5;color:var(--fonts-64)}
+.pd-more{padding-left:var(--gut);padding-right:var(--gut);background:var(--secondbg)}
 .pd-more .prod__art{background:var(--mainbg)}
 
 /* ---------- Course (course.html) ---------- */

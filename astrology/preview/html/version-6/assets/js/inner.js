@@ -96,6 +96,11 @@ are rendered by main.js. Each block returns early when its page is absent.
 
     var rel = [];
     C.forEach(function (o, i) { if (i !== n && o.el === c.el && rel.length < 6) rel.push(libItem(i)); });
+    /* most elements have only 4 other cards: top the row up to 6 with the next cards in the deck */
+    for (var k = 1; rel.length < 6 && k < C.length; k++) {
+      var j = (n + k) % C.length;
+      if (C[j].el !== c.el) rel.push(libItem(j));
+    }
     $("[data-c-rel]").innerHTML = rel.join("");
 
     var kw = $("[data-c-kw]"), lead = $("[data-c-msg]"), btns = $$("[data-c-side]");
@@ -169,6 +174,9 @@ are rendered by main.js. Each block returns early when its page is absent.
         go.textContent = "Shuffle the deck";
       });
     });
+    /* ?spread=one|three|love|celtic arrives with that spread chosen (links from the home page steps) */
+    var want = qs.get("spread"), pre = want && $('[data-sp="' + want + '"]', rd);
+    if (pre) pre.click();
     $$("[data-rd-idea]", rd).forEach(function (b) {
       b.addEventListener("click", function () { qIn.value = b.dataset.rdIdea; qIn.focus(); });
     });
@@ -428,7 +436,7 @@ are rendered by main.js. Each block returns early when its page is absent.
   })();
 
   /* ------------------------------------------------------------------
-     10. Reader profile: fill from ?r=mira|theo|ana|june
+     10. Reader profile: fill from ?r=mira|theo|ana|jonah
      ------------------------------------------------------------------ */
   var READERS = {
     mira: { name: "Mira Solenne", role: "Tarot & lunar cycles", rate: "4.9", count: "1.2k", since: 2012, price: "$2.40", status: ["on", "Online now"], sig: 18,
@@ -440,9 +448,9 @@ are rendered by main.js. Each block returns early when its page is absent.
     ana: { name: "Ana Lucero", role: "Love & relationships", rate: "5.0", count: "2.1k", since: 2010, price: "$2.90", status: ["busy", "In a session"], sig: 6,
       lang: "English, Spanish", style: "Warm, intuitive", tags: ["Love & soulmates", "Family ties", "Healing after a breakup"], revs: 389,
       bio: "Ana has spent fifteen years reading for matters of the heart. Her sessions feel like a long talk with a wise friend: honest, tender and never fearful." },
-    june: { name: "June Okafor", role: "Healing & shadow work", rate: "4.9", count: "640", since: 2018, price: "$2.10", status: ["", "Back at 6 pm"], sig: 17,
+    jonah: { name: "Jonah Okafor", role: "Healing & shadow work", rate: "4.9", count: "640", since: 2018, price: "$2.10", status: ["", "Back at 6 pm"], sig: 17,
       lang: "English", style: "Calm, reflective", tags: ["Shadow work", "Grief & letting go", "Self-worth"], revs: 121,
-      bio: "June is a trained counsellor who came to tarot through journaling. She reads slowly and leaves room for silence, especially for grief, change and learning to trust yourself." }
+      bio: "Jonah is a trained counsellor who came to tarot through journaling. He reads slowly and leaves room for silence, especially for grief, change and learning to trust yourself." }
   };
   var QUOTES = [
     ["%s read The Star for me after a hard year. I still keep the recording on my phone.", "Hannah R.", "Three-card spread"],
@@ -493,30 +501,36 @@ are rendered by main.js. Each block returns early when its page is absent.
      11. Product single: fill from ?p=, options, quantity and add to bag
      ------------------------------------------------------------------ */
   var PRODUCTS = {
-    deck: { name: "Arcana Deck", cat: "Decks", price: 48, img: "deck", badge: "Bestseller", rate: "4.9", revs: 312,
+    deck: { name: "Arcana Deck", cat: "Decks", price: 48, img: "deck", cut: 1, badge: "Bestseller", rate: "4.9", revs: 312,
       desc: "78 cards with gilded edges, matte linen finish and a 120-page guidebook written in plain, kind language.",
       opt: ["Edition", [["Standard", 0], ["Gilded box", 12]]], details: "78 cards, 70 x 120 mm. 350 gsm card stock with gold-foiled edges. Guidebook, 120 pages. Rigid magnetic box.", care: "Keep away from damp. Wipe the edges with a dry cloth; never use water on the gilding." },
-    incense: { name: "Moon Incense Set", cat: "Rituals", price: 14, img: "incense", badge: "New", rate: "4.8", revs: 96,
+    incense: { name: "Moon Incense Set", cat: "Rituals", price: 14, img: "incense", cut: 1, badge: "New", rate: "4.8", revs: 96,
       desc: "Twenty hand-rolled sticks and a brass holder engraved with the phases of the moon.",
       opt: ["Scent", [["Lavender", 0], ["Sandalwood", 0], ["Amber", 2]]], details: "20 sticks, about 45 minutes each. Natural resins, no synthetic fragrance. Brass holder, 26 cm.", care: "Burn on a heat-safe surface in a ventilated room. Never leave burning unattended." },
-    crystal: { name: "Crystal Ritual Set", cat: "Crystals", price: 22, img: "crystal", badge: "", rate: "4.9", revs: 141,
+    crystal: { name: "Crystal Ritual Set", cat: "Crystals", price: 22, img: "crystal", cut: 1, badge: "", rate: "4.9", revs: 141,
       desc: "Amethyst, rose quartz, citrine and labradorite in a brass bowl, chosen by hand for your reading table.",
       opt: ["Set", [["Four stones", 0], ["Seven stones", 14]]], details: "Four tumbled stones, 2 to 4 cm each, with a 12 cm brass bowl and a card on each stone's meaning.", care: "Cleanse under moonlight. Keep amethyst out of strong sunlight to protect its colour." },
-    cloth: { name: "Night Sky Cloth", cat: "Rituals", price: 29, img: "cloth", badge: "", rate: "4.9", revs: 87,
+    cloth: { name: "Night Sky Cloth", cat: "Rituals", price: 29, img: "cloth", cut: 1, badge: "", rate: "4.9", revs: 87,
       desc: "A soft velvet reading cloth embroidered with a gold sun, crescent moons and fringed edges.",
       opt: ["Size", [["60 x 60 cm", 0], ["90 x 90 cm", 10]]], details: "Cotton velvet with metallic embroidery and a short gold fringe. Folds into its own pouch.", care: "Hand wash cold, dry flat. Iron on the reverse side only." },
-    heart: { name: "Rose Quartz Heart", cat: "Crystals", price: 18, img: "crystal", badge: "", rate: "4.8", revs: 64,
+    heart: { name: "Rose Quartz Heart", cat: "Crystals", price: 18, img: "heart", cut: 1, badge: "", rate: "4.8", revs: 64,
       desc: "A polished rose quartz heart for love readings and gentle self-care rituals.",
       opt: ["Size", [["4 cm", 0], ["6 cm", 8]]], details: "Natural rose quartz, hand polished. Each stone is unique in tone and pattern.", care: "Cleanse under moonlight or with sound. Avoid harsh cleaners." },
-    candle: { name: "Full Moon Candle", cat: "Rituals", price: 16, img: "candle", badge: "Hand-poured", rate: "4.9", revs: 203,
+    candle: { name: "Full Moon Candle", cat: "Rituals", price: 16, img: "candle", cut: 1, badge: "Hand-poured", rate: "4.9", revs: 203,
       desc: "Beeswax candle in an engraved glass with the moon's phases, poured by hand in small batches.",
       opt: ["Scent", [["Unscented", 0], ["Lavender", 0], ["Rose", 0]]], details: "Pure beeswax, cotton wick, about 30 hours of burn time. Glass is reusable.", care: "Trim the wick to 5 mm before each use and burn for at least an hour at a time." },
-    journal: { name: "Tarot Journal", cat: "Rituals", price: 24, img: "journal", badge: "", rate: "4.9", revs: 118,
+    journal: { name: "Tarot Journal", cat: "Rituals", price: 24, img: "journal", cut: 1, badge: "", rate: "4.9", revs: 118,
       desc: "120 guided pages for daily pulls, spreads and reflections, bound in plum linen with gold foil.",
       opt: ["Cover", [["Plum", 0], ["Ink", 0]]], details: "A5, 120 pages of 120 gsm paper. Spread templates, moon calendar and a ribbon marker.", care: "Store flat. The linen cover can be spot-cleaned with a damp cloth." },
-    pocket: { name: "Pocket Deck", cat: "Decks", price: 26, img: "deck", badge: "", rate: "4.7", revs: 75,
+    pocket: { name: "Pocket Deck", cat: "Decks", price: 26, img: "pocket", cut: 1, badge: "", rate: "4.7", revs: 75,
       desc: "The full Arcana Deck at travel size, packed in a slim tin for readings on the go.",
-      opt: ["Finish", [["Matte", 0], ["Gilded", 6]]], details: "78 cards, 50 x 86 mm, in a 1 cm tin. Mini guide included.", care: "Keep the tin closed when travelling to protect the edges." }
+      opt: ["Finish", [["Matte", 0], ["Gilded", 6]]], details: "78 cards, 50 x 86 mm, in a 1 cm tin. Mini guide included.", care: "Keep the tin closed when travelling to protect the edges." },
+    pouch: { name: "Velvet Card Pouch", cat: "Rituals", price: 19, img: "pouch", cut: 1, badge: "", rate: "4.9", revs: 58,
+      desc: "A drawstring pouch in deep purple velvet, embroidered with a gold sun and the phases of the moon, sized for a full tarot deck.",
+      opt: ["Colour", [["Plum", 0], ["Midnight", 0]]], details: "Cotton velvet with satin lining, 12 x 16 cm. Gold drawstring with tassels. Fits decks up to 75 x 125 mm.", care: "Spot clean only. Keep the embroidery away from rough surfaces." },
+    oracle: { name: "Moon Phase Oracle", cat: "Decks", price: 36, img: "oracle", cut: 1, badge: "New", rate: "4.8", revs: 44,
+      desc: "44 oracle cards that follow the moon's rhythm, with a gold-foil box and an illustrated guidebook for each phase.",
+      opt: ["Edition", [["Standard", 0], ["With cloth", 14]]], details: "44 cards, 70 x 120 mm, gold-foiled midnight backs. 96-page guidebook. Rigid lift-off box.", care: "Shuffle gently and store in the box to keep the corners crisp." }
   };
   (function () {
     var box = $("[data-product]");
@@ -529,6 +543,8 @@ are rendered by main.js. Each block returns early when its page is absent.
     set("rate", p.rate); set("revs", "(" + p.revs + " reviews)"); set("optname", p.opt[0]);
     var badge = $("[data-p-badge]"); if (p.badge) badge.textContent = p.badge; else badge.remove();
     $("[data-p-img]").src = src; $("[data-p-img]").alt = p.name;
+    /* transparent cut-out products sit on a tinted panel instead of filling it */
+    if (p.cut) { $(".pd__main", box).classList.add("is-cut"); $("[data-p-thumbs]", box).classList.add("is-cut"); }
     var thumbs = $$("[data-p-thumbs] button");
     thumbs.forEach(function (b, i) {
       var img = $("img", b); img.src = src;
@@ -563,7 +579,7 @@ are rendered by main.js. Each block returns early when its page is absent.
 
     $("[data-p-more]").innerHTML = Object.keys(PRODUCTS).filter(function (k) { return k !== id; }).slice(0, 4).map(function (k) {
       var o = PRODUCTS[k];
-      return '<article class="prod"><div class="prod__art"><a class="prod__link" href="product.html?p=' + k + '" aria-hidden="true" tabindex="-1"></a><img class="prod__img" src="assets/images/shop/' + o.img + '.webp" alt="' + o.name + '" loading="lazy"></div>' +
+      return '<article class="prod"><div class="prod__art"><a class="prod__link" href="product.html?p=' + k + '" aria-hidden="true" tabindex="-1"></a><img class="prod__img' + (o.cut ? " is-cut" : "") + '" src="assets/images/shop/' + o.img + '.webp" alt="' + o.name + '" loading="lazy"></div>' +
         '<div class="prod__body"><div><h3 class="prod__name"><a href="product.html?p=' + k + '">' + o.name + '</a></h3><p class="prod__cat">' + o.cat + "</p></div>" +
         '<div class="prod__buy"><span class="prod__price">$' + o.price + "</span></div></div></article>";
     }).join("");
